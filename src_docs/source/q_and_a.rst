@@ -15,18 +15,43 @@ My device is no going in to sleep after fully charged
 - Check in reported voltage of the battery in the web interface. If this is higher than 4.15V the device believes its being charged. In that case adjust the voltage factor under hardware so the voltage drops below 4.15V.
 - Check if the `always on` option is activated in the web interface.
 
+.. _led-indication:
+
 What does the flashing led mean?
 --------------------------------
 
-On an ESP32c3 or ESP32s3 there is a multicolor LED and the colors means the following:
+The LED shows which mode the device is in. Targets with a multicolor (RGB) LED, for example the ESP32-C3 Zero, ESP32-S3 Zero and
+Cuckoo, use colors. Targets with a single color LED use solid light or blinking instead.
 
-- Blue = Configuration mode
-- White = WiFi setup mode
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 25
 
-On other devices there is only a single color led.
+   * - State
+     - RGB LED
+     - Single color LED
+   * - Starting up
+     - White
+     - Solid
+   * - Configuration mode (web UI active)
+     - Blue
+     - Slow blinking
+   * - Gravity mode (measuring and pushing data)
+     - Green
+     - Solid
+   * - WiFi setup mode (access point)
+     - Red
+     - Fast blinking
+   * - Failed to connect to wifi in configuration mode
+     - Red
+     - Fast blinking
 
-- Slow Blinking = Config Mode
-- Solid = WiFi setup mode  
+Some notes:
+
+- The LED is turned off when the device goes into deep sleep.
+- The option **Disable LED in gravity mode** keeps the LED off in gravity mode to save battery, the other states are still shown.
+- The LED is disabled in the firmware for the ESP8266 and the ESP32-C3 Mini targets since the LED pin collides with the gyro.
+  On these targets no LED indication is available.
 
 My device reports an invalid temperature
 ----------------------------------------

@@ -6,12 +6,13 @@ Configuration
 In the ``measurement mode`` the UI is not enabled and the device will go into deep sleep once the sensors has 
 been read and data has been transmitted.
 
-The device can operate in modes and must be in ``configuration mode`` in order for the web 
-server to be active. The device (esp) LED will flash slowly or show blue color when the device 
-is in ``configuration mode``. 
+The device can operate in modes and must be in ``configuration mode`` in order for the web
+server to be active. The device (esp) LED will flash slowly or show blue color when the device
+is in ``configuration mode``.
 
-If the LED is constant or show white color then the device is in ``wifi setup mode`` where access is done through 
-the Access Point provided by the software. It can also be triggered when pressing the reset button multiple times. 
+If the LED flashes fast or show red color then the device is in ``wifi setup mode`` where access is done through
+the Access Point provided by the software. The same indication is used if the device fails to connect to wifi in
+``configuration mode``. See :ref:`led-indication` for all LED states. It can also be triggered when pressing the reset button multiple times. 
 This mode is only used for configuring the wifi settings since sensors are not active in this mode. It can also 
 be used as a failsafe mode if the sensors cause startup issues.
 
@@ -177,6 +178,11 @@ Device - Hardware
 * **Battery saving:**
 
   If this option is checked the sleep interval will be changed to 1 hour when estimated battery charge drops below 30%. Default = on.
+
+* **Disable LED in gravity mode:**
+
+  When enabled the LED is kept off while the device is in gravity mode (measuring and pushing data) to save battery. The LED is
+  still used in configuration mode and wifi setup mode. Default = off. See :ref:`led-indication`.
 
 * **DS18B20 Resolution:**
 

@@ -152,7 +152,7 @@ WIFI settings can be found under Device - WIFI in the menu.
 Finding the device adress
 =========================
 
-Once the wifi network settings have been added then the device will reboot and connect to your network. If the blue led is flashing then it's up and running and is ready to be configured. 
+Once the wifi network settings have been added then the device will reboot and connect to your network. If the blue led is lit (or flashing slowly on devices with a single color led) then it's up and running and is ready to be configured. See :ref:`led-indication` for the meaning of the led states.
 
 If your computer supports mDNS the address you saw before can be used in your web browser to connect to the device. Windows does not have the best support for mDNS so if you are having issues 
 with finding the network name you can try the following:
