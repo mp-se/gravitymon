@@ -32,6 +32,12 @@
       </p>
     </div>
 
+    <div class="col-md-12">
+      <div class="alert alert-warning mb-0" role="alert">
+        {{ t('device_gyro.axis_warning') }}
+      </div>
+    </div>
+
     <div class="col-md-12" v-if="!deviceCalibrated">
       <div class="alert alert-warning mb-0" role="alert">
         {{ t('device_gyro.axis_need_calibration') }}

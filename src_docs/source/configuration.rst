@@ -253,10 +253,10 @@ or 15 seconds for the gyro.
 
   Use **Clear gyro axis calibration** to remove the axis calibration, the angle is then calculated as before.
 
-  .. note::
+  .. warning::
 
-    The axis calibration will change the angles that the device reports, so the gravity formula needs to be created
-    again after this has been done or changed.
+    The axis calibration changes the angles that the device reports, so the gravity formula has to be created
+    again after the axis calibration has been made, changed or cleared. Otherwise the gravity will be wrong.
 
 Device - WIFI
 +++++++++++++

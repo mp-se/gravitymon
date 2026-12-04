@@ -83,6 +83,9 @@
               <div class="alert alert-success" role="alert">
                 {{ t('device_gyro.axis_s3_ready') }}
               </div>
+              <div class="alert alert-warning" role="alert">
+                {{ t('device_gyro.axis_warning') }}
+              </div>
             </template>
             <div v-else class="alert alert-warning" role="alert">
               {{ fit ? t('device_gyro.axis_err_' + fit.error) : '' }}
