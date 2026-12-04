@@ -250,7 +250,8 @@ export const useConfigStore = defineStore('config', {
         this.formula_calibration_temp = json.formula_calibration_temp
         this.ignore_low_angles = json.ignore_low_angles
         this.formula_calculation_data = json.formula_calculation_data
-        this.gyro_calibration_data = json.gyro_calibration_data
+        // The axis fields are not available in firmware before axis calibration was added
+        this.gyro_calibration_data = { ...{ nx: 0, ny: 0, nz: 0, bx: 0, by: 0, bz: 0 }, ...json.gyro_calibration_data }
         this.dark_mode = json.dark_mode
 
         loadCallbacks.forEach((callback) => callback(json, this))

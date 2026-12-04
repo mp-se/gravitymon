@@ -344,11 +344,13 @@ describe('DeviceGyroView (action tests)', () => {
     expect(result).toBe(false)
   })
 
-  it('calibrationValues shows JSON for gyro_type 1', () => {
+  it('calibrationValues shows the offsets in the same style as the axis calibration', async () => {
+    const { config } = await import('@/modules/pinia')
+    // config.gyro_type defaults to 1 in setup.js mock, set the data before the
+    // mount since the test store is not reactive
+    Object.assign(config.gyro_calibration_data, { ax: 1, ay: 2, az: 3, gx: 4, gy: 5, gz: 6 })
     const wrapper = mountView()
-    // config.gyro_type defaults to 1 in setup.js mock
-    const val = wrapper.vm.calibrationValues
-    expect(typeof val).toBe('string')
+    expect(wrapper.vm.calibrationValues).toBe('a=(1, 2, 3) g=(4, 5, 6)')
   })
 
   it('ispindel imports calibration data from iSpindel config', async () => {

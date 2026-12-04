@@ -33,6 +33,10 @@
 #include <web_gravitymon.hpp>
 
 constexpr auto PARAM_ANGLE = "angle";
+constexpr auto PARAM_VALID = "valid";
+constexpr auto PARAM_ACCEL_X = "ax";
+constexpr auto PARAM_ACCEL_Y = "ay";
+constexpr auto PARAM_ACCEL_Z = "az";
 constexpr auto PARAM_TEMP = "temp";
 constexpr auto PARAM_ISPINDEL_CONFIG = "ispindel_config";
 constexpr auto PARAM_GRAVITYMON1_CONFIG = "gravitymon1_config";
@@ -255,6 +259,13 @@ void GravitymonWebServer::webHandleGyro(AsyncWebServerRequest *request) {
   if (myGyro.hasValue()) angle = myGyro.getAngle();
 
   obj[PARAM_ANGLE] = serialized(String(angle, DECIMALS_TILT));
+
+  // Acceleration in g, used by the UI to do the axis calibration. Only valid
+  // when the device is not moving.
+  obj[PARAM_VALID] = myGyro.hasValue();
+  obj[PARAM_ACCEL_X] = serialized(String(myGyro.getAccelX(), 5));
+  obj[PARAM_ACCEL_Y] = serialized(String(myGyro.getAccelY(), 5));
+  obj[PARAM_ACCEL_Z] = serialized(String(myGyro.getAccelZ(), 5));
 
   response->setLength();
   request->send(response);

@@ -224,7 +224,39 @@ or 15 seconds for the gyro.
 
 * **Calibration values:** 
 
-  These are calibration data for the gyro. Place the device flat on a table and press the button to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt.
+  These are calibration data for the gyro, applies to MPU-6050/6500. Place the device flat on a table and press **Calibrate gyro** to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt. Use **Clear gyro calibration** to remove the values, this will also remove the axis calibration.
+
+  The ICM-42670-P is calibrated from the factory so no calibration is needed, the page will show this instead of the values.
+
+* **Axis calibration:**
+
+  The gyro is never mounted perfectly straight inside the case, and the device is round so there is no defined
+  position when it is placed on a table. The result is that the angle depends on how the device is rolled, a
+  sensor that is mounted 2.5 degrees off will show angles that differ 5 degrees between two positions that are
+  half a turn apart. The axis calibration finds the long axis of the case as seen by the gyro and the bias
+  of the accelerometer, the angle is then calculated for the case and not for the gyro so it will be
+  the same regardless of how the device is rolled. This is optional and works with all gyro types.
+
+  For the MPU-6050/6500, do the normal gyro calibration first, the axis calibration cannot be used before that.
+  Running the gyro calibration again will remove the axis calibration. Press **Calibrate gyro axis** to start the
+  guide, it has three steps:
+
+  1. **Level positions:** Place the device on a flat and level table, wait until it is still and press
+     **Take reading**. Roll the device about a quarter of a turn around its long axis and take another reading.
+     Repeat until there are at least 4 readings that cover a full turn (3 is the minimum).
+  2. **Reverse direction (optional):** Turn the device around so it points in the opposite direction and take a
+     few more readings. A table that is not level will add its slope as a constant offset to the angle, with these
+     readings the slope is measured and removed. This step can be skipped.
+  3. **Result:** The table shows the angle for each reading with and without the calibration. The variation in angle
+     should be close to zero after the calibration. Press **Done** and then **Save** on the page to store it on
+     the device.
+
+  Use **Clear gyro axis calibration** to remove the axis calibration, the angle is then calculated as before.
+
+  .. note::
+
+    The axis calibration will change the angles that the device reports, so the gravity formula needs to be created
+    again after this has been done or changed.
 
 Device - WIFI
 +++++++++++++

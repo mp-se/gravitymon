@@ -67,14 +67,94 @@
             :help="t('device_gyro.swap_xy_help')"
           ></BsInputSwitch>
         </div>
-        <div class="col-md-6">
+      </div>
+
+      <!-- Section 1: Gyro calibration -->
+      <div class="row gy-2">
+        <div class="col-md-12">
+          <hr />
+          <p class="h5">{{ t('device_gyro.calibration_section') }}</p>
+        </div>
+        <div class="col-md-6" v-if="config.gyro_type == 1">
           <BsInputReadonly
             v-model="calibrationValues"
             :label="t('device_gyro.calibration_label')"
             :help="t('device_gyro.calibration_help')"
           ></BsInputReadonly>
         </div>
+        <div class="col-md-12" v-else>
+          <p class="mb-0">{{ t('device_gyro.calibration_factory') }}</p>
+        </div>
+        <div class="col-md-12">
+          <button
+            @click="calibrate"
+            type="button"
+            class="btn btn-secondary"
+            v-show="config.gyro_type == 1"
+            :disabled="
+              global.disabled ||
+              !status.self_check.gyro_connected ||
+              status.wifi_setup ||
+              config.gyro_type == 2
+            "
+          >
+            <span
+              class="spinner-border spinner-border-sm"
+              role="status"
+              aria-hidden="true"
+              v-show="global.disabled"
+            ></span>
+            &nbsp;{{ t('device_gyro.calibrate_gyro') }}&nbsp;<span
+              v-if="badge.deviceGyroCalibratedBadge()"
+              class="badge text-bg-danger rounded-circle"
+              >1</span
+            ></button
+          >&nbsp;
+
+          <template v-if="config.gyro_type == 1">
+            <button
+              @click.prevent="clearCalibration()"
+              type="button"
+              class="btn btn-secondary"
+              :disabled="global.disabled || !isGyroCalibrated()"
+            >
+              <span
+                class="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+                v-show="global.disabled"
+              ></span>
+              &nbsp;{{ t('device_gyro.clear_calibration') }}</button
+            >&nbsp;
+          </template>
+
+          <template v-if="status.ispindel_config">
+            <button
+              @click="ispindel"
+              type="button"
+              class="btn btn-secondary"
+              :disabled="global.disabled"
+            >
+              <span
+                class="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+                v-show="global.disabled"
+              ></span>
+              &nbsp;{{ t('device_gyro.import_ispindel') }}&nbsp;<span
+                v-if="badge.deviceMigrateIspindelBadge()"
+                class="badge text-bg-danger rounded-circle"
+                >1</span
+              >
+            </button>
+          </template>
+        </div>
       </div>
+
+      <!-- Section 2: Axis calibration -->
+      <GyroAxisCalibrationFragment v-if="config.gyro_type == 1 || config.gyro_type == 2" />
+
+      <!-- Save and restart -->
       <div class="row gy-2">
         <div class="col-md-12">
           <hr />
@@ -107,70 +187,7 @@
               v-show="global.disabled"
             ></span>
             &nbsp;{{ t('device_gyro.restart') }}</button
-          >&nbsp;
-
-          <template v-if="config.gyro_type == 1">
-            <button
-              @click.prevent="clearCalibration()"
-              type="button"
-              class="btn btn-secondary"
-              :disabled="global.disabled || !isGyroCalibrated()"
-            >
-              <span
-                class="spinner-border spinner-border-sm"
-                role="status"
-                aria-hidden="true"
-                v-show="global.disabled"
-              ></span>
-              &nbsp;{{ t('device_gyro.clear_calibration') }}</button
-            >&nbsp;
-          </template>
-
-          <button
-            @click="calibrate"
-            type="button"
-            class="btn btn-secondary"
-            v-show="config.gyro_type == 1"
-            :disabled="
-              global.disabled ||
-              !status.self_check.gyro_connected ||
-              status.wifi_setup ||
-              config.gyro_type == 2
-            "
           >
-            <span
-              class="spinner-border spinner-border-sm"
-              role="status"
-              aria-hidden="true"
-              v-show="global.disabled"
-            ></span>
-            &nbsp;{{ t('device_gyro.calibrate_gyro') }}&nbsp;<span
-              v-if="badge.deviceGyroCalibratedBadge()"
-              class="badge text-bg-danger rounded-circle"
-              >1</span
-            ></button
-          >&nbsp;
-
-          <template v-if="status.ispindel_config">
-            <button
-              @click="ispindel"
-              type="button"
-              class="btn btn-secondary"
-              :disabled="global.disabled"
-            >
-              <span
-                class="spinner-border spinner-border-sm"
-                role="status"
-                aria-hidden="true"
-                v-show="global.disabled"
-              ></span>
-              &nbsp;{{ t('device_gyro.import_ispindel') }}&nbsp;<span
-                v-if="badge.deviceMigrateIspindelBadge()"
-                class="badge text-bg-danger rounded-circle"
-                >1</span
-              >
-            </button>
-          </template>
         </div>
       </div>
     </form>
@@ -181,6 +198,7 @@
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isGyroCalibrated } from '@/modules/utils'
+import GyroAxisCalibrationFragment from '@/fragments/GyroAxisCalibrationFragment.vue'
 import { validateCurrentForm } from '@mp-se/espframework-ui-components'
 import { global, config, status } from '@/modules/pinia'
 import * as badge from '@/modules/badge'
@@ -197,7 +215,10 @@ const gyroOptions = ref([
 ])
 
 const calibrationValues = computed(() => {
-  if (config.gyro_type == 1) return JSON.stringify(config.gyro_calibration_data)
+  if (config.gyro_type == 1) {
+    const { ax, ay, az, gx, gy, gz } = config.gyro_calibration_data
+    return `a=(${ax}, ${ay}, ${az}) g=(${gx}, ${gy}, ${gz})`
+  }
 
   return t('device_gyro.calibration_not_needed')
 })
@@ -243,6 +264,8 @@ const clearCalibration = async () => {
   config.gyro_calibration_data.gx = 0
   config.gyro_calibration_data.gy = 0
   config.gyro_calibration_data.gz = 0
+  // The axis calibration depends on the offsets so its no longer valid
+  Object.assign(config.gyro_calibration_data, { nx: 0, ny: 0, nz: 0, bx: 0, by: 0, bz: 0 })
   await config.saveAll()
 }
 

@@ -281,7 +281,7 @@ This is what I have used during my testing but it has a different orientation co
 that allows you to use the Y axis for tilt detection. The boards I used is pin compatible with the order board so current iSpindle PCB can be used.
   
 .. note::
-  The ICM gyro does not have any calibration feature since they are calibrated from the factory. So mounting the at the correct angle is important.
+  The ICM gyro does not have any calibration feature since they are calibrated from the factory. So mounting the at the correct angle is important. If the sensor is not mounted straight the axis calibration under Device - Gyro can be used to correct for this.
 
 .. note::
   The ICM gyro boards that can be bought only support +3.3V power supply and most iSpindel boards use +5V to supply the gyro. 
