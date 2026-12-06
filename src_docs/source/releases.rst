@@ -8,7 +8,7 @@ v2.6.0
 
 New features
 ++++++++++++
-- Added axis calibration for the gyro. A guide in the gyro page takes a few readings while rolling the device on a table and calculates the real axis of the case and the accelerometer bias, the angle will then be the same regardless of how the device is rolled or how the gyro is mounted. The result is stored in the `gyro_calibration_data` setting together with the gyro offsets. Doing a new gyro calibration on the MPU-6050/6500 will clear it. The gravity formula needs to be recreated after doing this calibration.
+- Added axis calibration for the gyro. A guide in the gyro page takes a few readings while rolling the device on a table and calculates the real axis of the case and the accelerometer bias, the angle will then be the same regardless of how the device is rolled or how the gyro is mounted. The result is stored in the `gyro_calibration_data` setting together with the gyro offsets. Doing a new gyro calibration on the MPU-6050/6500 will clear it. It is recommended to recreate the gravity formula after doing this calibration. Contributed by georgjr2 (pull request #291).
 - The /api/gyro endpoint now also returns the acceleration (ax, ay, az in g) and if the reading is valid.
 - The build now fails if the firmware image is larger than the app partition. Before it was possible to build and flash an image that was too large and would not boot.
 - Merged the UI project into the main project to avoid having two separate repositories. The UI is now built into the firmware and will be served from the device itself. This simplifies the build process and ensures that the UI is always in sync with the firmware version.

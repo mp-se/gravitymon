@@ -237,6 +237,11 @@ or 15 seconds for the gyro.
   of the accelerometer, the angle is then calculated for the case and not for the gyro so it will be
   the same regardless of how the device is rolled. This is optional and works with all gyro types.
 
+  The device can also roll in the fermenter during fermentation, for example when krausen or CO2 bubbles stick to
+  it or when the wort is moving. Without the axis calibration the reported angle then changes even though the
+  real tilt is the same. In one test with four readings a quarter of a turn apart the variation went from 13.6 to
+  0.9 degrees after the calibration.
+
   For the MPU-6050/6500, do the normal gyro calibration first, the axis calibration cannot be used before that.
   Running the gyro calibration again will remove the axis calibration. Press **Calibrate gyro axis** to start the
   guide, it has three steps:
@@ -255,8 +260,9 @@ or 15 seconds for the gyro.
 
   .. warning::
 
-    The axis calibration changes the angles that the device reports, so the gravity formula has to be created
-    again after the axis calibration has been made, changed or cleared. Otherwise the gravity will be wrong.
+    The axis calibration changes the angles that the device reports, also the angle where the device floats at rest.
+    It is recommended to create the gravity formula again after the axis calibration has been made, changed or
+    cleared, otherwise the gravity can be off.
 
 Device - WIFI
 +++++++++++++
