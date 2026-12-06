@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "A calibração falhou inesperadamente",
     "axis_title": "Calibração do eixo",
     "axis_intro": "O sensor nunca fica montado perfeitamente reto dentro da caixa, por isso o ângulo muda quando o dispositivo é rodado. Esta calibração encontra o eixo real da caixa para que o ângulo seja o mesmo independentemente da rotação.",
-    "axis_warning": "A calibração do eixo altera os ângulos que o dispositivo reporta. A fórmula de gravidade tem de ser criada novamente depois de a calibração do eixo ser feita, alterada ou limpa, caso contrário a gravidade ficará errada.",
+    "axis_warning": "A calibração do eixo altera os ângulos que o dispositivo reporta. Recomenda-se criar novamente a fórmula de gravidade depois de a calibração do eixo ser feita, alterada ou limpa, caso contrário a gravidade pode ficar errada.",
     "axis_start": "Calibrar eixo do giroscópio",
     "axis_wizard_title": "Calibração do eixo",
     "axis_step_of": "Passo {n} de {total}",

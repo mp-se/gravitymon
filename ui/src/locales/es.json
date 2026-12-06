@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "La calibración falló inesperadamente",
     "axis_title": "Calibración del eje",
     "axis_intro": "El sensor nunca está montado perfectamente recto dentro de la carcasa, así que el ángulo cambia cuando se hace rodar el dispositivo. Esta calibración encuentra el eje real de la carcasa para que el ángulo sea el mismo sin importar cómo ruede.",
-    "axis_warning": "La calibración del eje cambia los ángulos que informa el dispositivo. La fórmula de gravedad debe crearse de nuevo después de hacer, cambiar o borrar la calibración del eje, de lo contrario la gravedad será incorrecta.",
+    "axis_warning": "La calibración del eje cambia los ángulos que informa el dispositivo. Se recomienda crear de nuevo la fórmula de gravedad después de hacer, cambiar o borrar la calibración del eje, ya que de lo contrario la gravedad puede ser incorrecta.",
     "axis_start": "Calibrar eje del giroscopio",
     "axis_wizard_title": "Calibración del eje",
     "axis_step_of": "Paso {n} de {total}",

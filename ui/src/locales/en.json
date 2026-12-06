@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Calibration failed unexpectedly",
     "axis_title": "Axis calibration",
     "axis_intro": "The sensor is never mounted perfectly straight inside the case, so the angle changes when the device is rolled. This calibration finds the real axis of the case so the angle is the same regardless of roll.",
-    "axis_warning": "The axis calibration changes the angles that the device reports. The gravity formula has to be created again after the axis calibration has been made, changed or cleared, otherwise the gravity will be wrong.",
+    "axis_warning": "The axis calibration changes the angles that the device reports. It is recommended to create the gravity formula again after the axis calibration has been made, changed or cleared, otherwise the gravity can be off.",
     "axis_start": "Calibrate gyro axis",
     "axis_wizard_title": "Axis calibration",
     "axis_step_of": "Step {n} of {total}",

@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibratie onverwacht mislukt",
     "axis_title": "Askalibratie",
     "axis_intro": "De sensor zit nooit helemaal recht in de behuizing, daarom verandert de hoek als het apparaat rolt. Deze kalibratie vindt de echte as van de behuizing zodat de hoek hetzelfde is, ongeacht het rollen.",
-    "axis_warning": "De askalibratie verandert de hoeken die het apparaat meldt. De gravity-formule moet opnieuw worden gemaakt nadat de askalibratie is uitgevoerd, gewijzigd of gewist, anders klopt de gravity niet.",
+    "axis_warning": "De askalibratie verandert de hoeken die het apparaat meldt. Het wordt aangeraden de gravity-formule opnieuw te maken nadat de askalibratie is uitgevoerd, gewijzigd of gewist, anders kan de gravity afwijken.",
     "axis_start": "Gyro-as kalibreren",
     "axis_wizard_title": "Askalibratie",
     "axis_step_of": "Stap {n} van {total}",

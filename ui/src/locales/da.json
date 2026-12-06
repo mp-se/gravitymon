@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibrering mislykkedes uventet",
     "axis_title": "Aksekalibrering",
     "axis_intro": "Sensoren sidder aldrig helt lige i kabinettet, så vinklen ændres, når enheden rulles. Denne kalibrering finder kabinettets rigtige akse, så vinklen bliver den samme uanset rulning.",
-    "axis_warning": "Aksekalibreringen ændrer de vinkler, som enheden rapporterer. Tyngdeformlen skal oprettes igen, når aksekalibreringen er foretaget, ændret eller ryddet, ellers bliver gravity forkert.",
+    "axis_warning": "Aksekalibreringen ændrer de vinkler, som enheden rapporterer. Det anbefales at oprette tyngdeformlen igen, når aksekalibreringen er foretaget, ændret eller ryddet, ellers kan gravity blive forkert.",
     "axis_start": "Kalibrer gyroakse",
     "axis_wizard_title": "Aksekalibrering",
     "axis_step_of": "Trin {n} af {total}",
