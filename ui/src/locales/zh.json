@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "校准意外失败",
     "axis_title": "轴校准",
     "axis_intro": "传感器在外壳内从来不会安装得完全笔直，所以设备滚动时角度会发生变化。此校准会找出外壳的真实轴线，使角度不受滚动影响。",
-    "axis_warning": "轴校准会改变设备报告的角度。建议在进行、更改或清除轴校准之后重新创建比重公式，否则比重可能不准确。",
+    "axis_warning": "轴校准会改变设备报告的角度。建议在进行、更改或清除轴校准之后重新创建 Gravity 公式，否则 Gravity 值可能不准确。",
     "axis_start": "校准陀螺仪轴",
     "axis_wizard_title": "轴校准",
     "axis_step_of": "第 {n} 步，共 {total} 步",

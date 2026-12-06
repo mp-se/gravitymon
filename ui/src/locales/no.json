@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibrering mislyktes uventet",
     "axis_title": "Aksekalibrering",
     "axis_intro": "Sensoren sitter aldri helt rett i huset, så vinkelen endres når enheten rulles. Denne kalibreringen finner den virkelige aksen til huset slik at vinkelen blir den samme uansett rulling.",
-    "axis_warning": "Aksekalibreringen endrer vinklene som enheten rapporterer. Det anbefales å opprette gravitasjonsformelen på nytt etter at aksekalibreringen er gjort, endret eller fjernet, ellers kan gravity bli feil.",
+    "axis_warning": "Aksekalibreringen endrer vinklene som enheten rapporterer. Det anbefales å opprette Gravity-formelen på nytt etter at aksekalibreringen er gjort, endret eller fjernet, ellers kan Gravity bli feil.",
     "axis_start": "Kalibrer gyroakse",
     "axis_wizard_title": "Aksekalibrering",
     "axis_step_of": "Trinn {n} av {total}",

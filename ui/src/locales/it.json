@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Calibrazione fallita in modo imprevisto",
     "axis_title": "Calibrazione dell'asse",
     "axis_intro": "Il sensore non è mai montato perfettamente dritto all'interno della custodia, quindi l'angolo cambia quando il dispositivo viene fatto rotolare. Questa calibrazione trova l'asse reale della custodia in modo che l'angolo sia lo stesso indipendentemente dalla rotazione.",
-    "axis_warning": "La calibrazione dell'asse modifica gli angoli riportati dal dispositivo. Si consiglia di creare di nuovo la formula di gravità dopo aver eseguito, modificato o cancellato la calibrazione dell'asse, altrimenti la gravità potrebbe risultare errata.",
+    "axis_warning": "La calibrazione dell'asse modifica gli angoli riportati dal dispositivo. Si consiglia di creare di nuovo la formula di Gravity dopo aver eseguito, modificato o cancellato la calibrazione dell'asse, altrimenti il valore di Gravity potrebbe risultare errato.",
     "axis_start": "Calibra l'asse del giroscopio",
     "axis_wizard_title": "Calibrazione dell'asse",
     "axis_step_of": "Passo {n} di {total}",

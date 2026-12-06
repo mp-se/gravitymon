@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Échec inattendu de la calibration",
     "axis_title": "Calibration de l'axe",
     "axis_intro": "Le capteur n'est jamais monté parfaitement droit dans le boîtier, l'angle change donc quand l'appareil est roulé. Cette calibration trouve l'axe réel du boîtier afin que l'angle soit le même quel que soit le roulis.",
-    "axis_warning": "La calibration de l'axe modifie les angles rapportés par l'appareil. Il est recommandé de recréer la formule de densité après avoir effectué, modifié ou effacé la calibration de l'axe, sinon la densité peut être faussée.",
+    "axis_warning": "La calibration de l'axe modifie les angles rapportés par l'appareil. Il est recommandé de recréer la formule de Gravity après avoir effectué, modifié ou effacé la calibration de l'axe, sinon la valeur de Gravity peut être faussée.",
     "axis_start": "Calibrer l'axe du gyroscope",
     "axis_wizard_title": "Calibration de l'axe",
     "axis_step_of": "Étape {n} sur {total}",

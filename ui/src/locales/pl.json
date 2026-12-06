@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibracja nie powiodła się nieoczekiwanie",
     "axis_title": "Kalibracja osi",
     "axis_intro": "Czujnik nigdy nie jest zamontowany idealnie prosto w obudowie, więc kąt zmienia się, gdy urządzenie jest obracane. Ta kalibracja znajduje rzeczywistą oś obudowy, dzięki czemu kąt jest taki sam niezależnie od obrotu.",
-    "axis_warning": "Kalibracja osi zmienia kąty raportowane przez urządzenie. Zaleca się ponowne utworzenie wzoru gęstości po wykonaniu, zmianie lub wyczyszczeniu kalibracji osi, w przeciwnym razie gęstość może być błędna.",
+    "axis_warning": "Kalibracja osi zmienia kąty raportowane przez urządzenie. Zaleca się ponowne utworzenie formuły Gravity po wykonaniu, zmianie lub wyczyszczeniu kalibracji osi, w przeciwnym razie wartość Gravity może być błędna.",
     "axis_start": "Skalibruj oś żyroskopu",
     "axis_wizard_title": "Kalibracja osi",
     "axis_step_of": "Krok {n} z {total}",

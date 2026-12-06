@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibrierung unerwartet fehlgeschlagen",
     "axis_title": "Achsenkalibrierung",
     "axis_intro": "Der Sensor sitzt nie ganz gerade im Gehäuse, daher ändert sich der Winkel, wenn das Gerät gerollt wird. Diese Kalibrierung findet die tatsächliche Achse des Gehäuses, sodass der Winkel unabhängig vom Rollen gleich ist.",
-    "axis_warning": "Die Achsenkalibrierung ändert die Winkel, die das Gerät meldet. Es wird empfohlen, die Gravity-Formel nach dem Erstellen, Ändern oder Löschen der Achsenkalibrierung neu zu erstellen, da die Gravity sonst abweichen kann.",
+    "axis_warning": "Die Achsenkalibrierung ändert die Winkel, die das Gerät meldet. Es wird empfohlen, die Gravity-Formel nach dem Erstellen, Ändern oder Löschen der Achsenkalibrierung neu zu erstellen, da Gravity sonst abweichen kann.",
     "axis_start": "Gyro-Achse kalibrieren",
     "axis_wizard_title": "Achsenkalibrierung",
     "axis_step_of": "Schritt {n} von {total}",

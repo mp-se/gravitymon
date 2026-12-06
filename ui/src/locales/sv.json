@@ -184,7 +184,7 @@
     "err_calibration_unexpected": "Kalibreringen misslyckades oväntat",
     "axis_title": "Axelkalibrering",
     "axis_intro": "Sensorn sitter aldrig helt rakt i höljet, så vinkeln ändras när enheten rullas. Den här kalibreringen hittar höljets verkliga axel så att vinkeln blir densamma oavsett rullning.",
-    "axis_warning": "Axelkalibreringen ändrar vinklarna som enheten rapporterar. Det rekommenderas att skapa gravitationsformeln på nytt efter att axelkalibreringen har gjorts, ändrats eller rensats, annars kan gravity bli fel.",
+    "axis_warning": "Axelkalibreringen ändrar vinklarna som enheten rapporterar. Det rekommenderas att skapa Gravity-formeln på nytt efter att axelkalibreringen har gjorts, ändrats eller rensats, annars kan Gravity bli fel.",
     "axis_start": "Kalibrera gyroaxel",
     "axis_wizard_title": "Axelkalibrering",
     "axis_step_of": "Steg {n} av {total}",
