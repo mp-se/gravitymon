@@ -1,73 +1,77 @@
 {
   "product": "gravitymon",
   "version": "2.6.0",
+<<<<<<< HEAD
   "generated_at": "2026-11-26T08:42:52Z",
+=======
+  "generated_at": "2026-12-04T09:56:51Z",
+>>>>>>> feature/gyro-axis-calibration
   "packs": [
     {
       "lang": "da",
       "name": "Dansk",
       "filename": "lang_da.json.gz",
-      "crc32": "d91df539"
+      "crc32": "82576b34"
     },
     {
       "lang": "de",
       "name": "Deutsch",
       "filename": "lang_de.json.gz",
-      "crc32": "5576b568"
+      "crc32": "335b86ca"
     },
     {
       "lang": "es",
       "name": "Español",
       "filename": "lang_es.json.gz",
-      "crc32": "0c40ea80"
+      "crc32": "fcc7413c"
     },
     {
       "lang": "fr",
       "name": "Français",
       "filename": "lang_fr.json.gz",
-      "crc32": "38ac0543"
+      "crc32": "90a0cf94"
     },
     {
       "lang": "it",
       "name": "Italiano",
       "filename": "lang_it.json.gz",
-      "crc32": "74555c70"
+      "crc32": "2a781698"
     },
     {
       "lang": "nl",
       "name": "Nederlands",
       "filename": "lang_nl.json.gz",
-      "crc32": "84d18da5"
+      "crc32": "f7a9f51d"
     },
     {
       "lang": "no",
       "name": "Norsk",
       "filename": "lang_no.json.gz",
-      "crc32": "020dd05d"
+      "crc32": "48fa0177"
     },
     {
       "lang": "pl",
       "name": "Polski",
       "filename": "lang_pl.json.gz",
-      "crc32": "fc9ecdeb"
+      "crc32": "90a39be0"
     },
     {
       "lang": "pt",
       "name": "Português",
       "filename": "lang_pt.json.gz",
-      "crc32": "c9471afa"
+      "crc32": "7ddc3757"
     },
     {
       "lang": "sv",
       "name": "Svenska",
       "filename": "lang_sv.json.gz",
-      "crc32": "fe49d529"
+      "crc32": "b05809b5"
     },
     {
       "lang": "zh",
       "name": "中文",
       "filename": "lang_zh.json.gz",
-      "crc32": "e600cabe"
+      "crc32": "2295dc99"
     }
   ]
 }

@@ -159,7 +159,13 @@ gravity_unit: 'G',
     az: 0,
     gx: 0,
     gy: 0,
-    gz: 0
+    gz: 0,
+    nx: 0,
+    ny: 0,
+    nz: 0,
+    bx: 0,
+    by: 0,
+    bz: 0
   },
   dark_mode: false,
 }
