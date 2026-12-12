@@ -33,12 +33,43 @@
       </div>
     </template>
 
-    <ListFilesFragment></ListFilesFragment>
-
-    <div class="row gy-4">
-      <p></p>
-      <hr />
+    <div class="col-md-12" v-if="status.sd_mounted">
+      <BsInputRadio
+        v-model="fileSystem"
+        :options="fileSystemOptions"
+        :label="t('tools.select_file_system')"
+        width=""
+      ></BsInputRadio>
     </div>
+    <hr />
+
+    <template v-if="fileSystem == 0">
+      <ListFilesFragment type="fs"></ListFilesFragment>
+      <div class="row gy-4">
+        &nbsp;
+        <hr />
+      </div>
+      <AdvancedFilesFragment v-if="!hideAdvanced" type="fs"></AdvancedFilesFragment>
+
+      <div class="row gy-4" v-if="!hideAdvanced">
+        &nbsp;
+        <hr />
+      </div>
+    </template>
+
+    <template v-else>
+      <ListFilesFragment type="sd"></ListFilesFragment>
+      <div class="row gy-4">
+        &nbsp;
+        <hr />
+      </div>
+      <AdvancedFilesFragment v-if="!hideAdvanced" type="sd"></AdvancedFilesFragment>
+
+      <div class="row gy-4" v-if="!hideAdvanced">
+        &nbsp;
+        <hr />
+      </div>
+    </template>
 
     <div class="row gy-4" v-if="hideAdvanced">
       <div class="col-md-2">
@@ -59,24 +90,23 @@
       </div>
     </div>
 
-    <AdvancedFilesFragment v-if="!hideAdvanced"></AdvancedFilesFragment>
-
-    <div class="row gy-4" v-if="!hideAdvanced">
-      <p></p>
-      <hr />
-    </div>
-
     <EnableCorsFragment v-if="!hideAdvanced"></EnableCorsFragment>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { global } from '@/modules/pinia'
+import { global, status } from '@/modules/pinia'
 
 const { t } = useI18n()
 const hideAdvanced = ref(true)
+const fileSystem = ref(0)
+
+const fileSystemOptions = computed(() => [
+  { label: t('tools.internal_flash'), value: 0 },
+  { label: t('tools.secure_digital'), value: 1 }
+])
 
 function enableAdvanced() {
   hideAdvanced.value = !hideAdvanced.value

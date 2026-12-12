@@ -99,6 +99,27 @@ describe('ToolsView (action tests)', () => {
     expect(wrapper.findComponent({ name: 'ListFilesFragment' }).exists()).toBe(true)
   })
 
+  it('file system selector is hidden when SD is not mounted (SD disabled)', async () => {
+    const pinia = createTestingPinia()
+    const { status } = await import('@/modules/pinia')
+    status.sd_mounted = false
+    const wrapper = shallowMount(ToolsView, { global: { plugins: [pinia] } })
+    expect(wrapper.findComponent({ name: 'BsInputRadio' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'ListFilesFragment' }).attributes('type')).toBe('fs')
+  })
+
+  it('file system selector is shown when SD is mounted and selecting SD switches fragments', async () => {
+    const pinia = createTestingPinia()
+    const { status } = await import('@/modules/pinia')
+    status.sd_mounted = true
+    const wrapper = shallowMount(ToolsView, { global: { plugins: [pinia] } })
+    expect(wrapper.findComponent({ name: 'BsInputRadio' }).exists()).toBe(true)
+    wrapper.vm.fileSystem = 1
+    await wrapper.vm.$nextTick()
+    expect(wrapper.findComponent({ name: 'ListFilesFragment' }).attributes('type')).toBe('sd')
+    status.sd_mounted = false
+  })
+
   it('Enable Advanced button is only visible when hideAdvanced is true', async () => {
     const pinia = createTestingPinia()
     const wrapper = shallowMount(ToolsView, { global: { plugins: [pinia] } })

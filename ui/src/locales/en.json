@@ -388,7 +388,10 @@
   },
   "tools": {
     "title": "Tools",
-    "enable_advanced": "Enable Advanced"
+    "enable_advanced": "Enable Advanced",
+    "select_file_system": "Select File System",
+    "internal_flash": "Internal Flash",
+    "secure_digital": "Secure Digital (SD)"
   },
   "push_common": {
     "http_url_label": "HTTP URL",

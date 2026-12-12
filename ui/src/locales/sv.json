@@ -388,7 +388,10 @@
   },
   "tools": {
     "title": "Verktyg",
-    "enable_advanced": "Aktivera avancerat"
+    "enable_advanced": "Aktivera avancerat",
+    "select_file_system": "Välj filsystem",
+    "internal_flash": "Internt flashminne",
+    "secure_digital": "Secure Digital (SD)"
   },
   "push_common": {
     "http_url_label": "HTTP-URL",
