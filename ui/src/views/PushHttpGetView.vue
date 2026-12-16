@@ -47,6 +47,16 @@
         </div>
         <div class="col-md-9">
           <BsInputText
+            v-model="config.token"
+            maxlength="50"
+            :label="t('push_settings.token1_label')"
+            :help="t('push_settings.token_help')"
+            :disabled="pushDisabled"
+          />
+        </div>
+        <div class="col-md-3"></div>
+        <div class="col-md-9">
+          <BsInputText
             v-model="config.http_get_header1"
             maxlength="120"
             pattern="(.+): (.+)"

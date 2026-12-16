@@ -69,6 +69,16 @@
             v-if="config.http_post_tcp === false || global.ui.enableHttpPostTcpMode === false"
           />
         </div>
+        <div class="col-md-8">
+          <BsInputText
+            v-model="config.token"
+            maxlength="50"
+            :label="t('push_settings.token1_label')"
+            :help="t('push_settings.token_help')"
+            :disabled="pushDisabled"
+          />
+        </div>
+        <div class="col-md-4"></div>
         <div class="col-md-9">
           <BsInputText
             v-model="config.http_post_header1"
