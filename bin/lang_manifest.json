@@ -1,73 +1,73 @@
 {
   "product": "gravitymon",
   "version": "2.6.0",
-  "generated_at": "2026-12-04T09:56:51Z",
+  "generated_at": "2026-12-12T09:01:21Z",
   "packs": [
     {
       "lang": "da",
       "name": "Dansk",
       "filename": "lang_da.json.gz",
-      "crc32": "82576b34"
+      "crc32": "8fd397a2"
     },
     {
       "lang": "de",
       "name": "Deutsch",
       "filename": "lang_de.json.gz",
-      "crc32": "335b86ca"
+      "crc32": "3a4cc11d"
     },
     {
       "lang": "es",
       "name": "Español",
       "filename": "lang_es.json.gz",
-      "crc32": "fcc7413c"
+      "crc32": "c915d653"
     },
     {
       "lang": "fr",
       "name": "Français",
       "filename": "lang_fr.json.gz",
-      "crc32": "90a0cf94"
+      "crc32": "8bf5654f"
     },
     {
       "lang": "it",
       "name": "Italiano",
       "filename": "lang_it.json.gz",
-      "crc32": "2a781698"
+      "crc32": "2f019d5f"
     },
     {
       "lang": "nl",
       "name": "Nederlands",
       "filename": "lang_nl.json.gz",
-      "crc32": "f7a9f51d"
+      "crc32": "43d48283"
     },
     {
       "lang": "no",
       "name": "Norsk",
       "filename": "lang_no.json.gz",
-      "crc32": "48fa0177"
+      "crc32": "8d86523b"
     },
     {
       "lang": "pl",
       "name": "Polski",
       "filename": "lang_pl.json.gz",
-      "crc32": "90a39be0"
+      "crc32": "da65df8e"
     },
     {
       "lang": "pt",
       "name": "Português",
       "filename": "lang_pt.json.gz",
-      "crc32": "7ddc3757"
+      "crc32": "4c912eb9"
     },
     {
       "lang": "sv",
       "name": "Svenska",
       "filename": "lang_sv.json.gz",
-      "crc32": "b05809b5"
+      "crc32": "aa0a69e0"
     },
     {
       "lang": "zh",
       "name": "中文",
       "filename": "lang_zh.json.gz",
-      "crc32": "2295dc99"
+      "crc32": "fd6097c7"
     }
   ]
 }
