@@ -12,6 +12,8 @@ src_docs/_build/*
 *.map
 tasks/
 custom/
+.dummy/
+idf_component.yml*
 
 ui/.env.development
 ui/node_modules
