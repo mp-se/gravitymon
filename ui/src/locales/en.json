@@ -531,6 +531,8 @@
     "usage_title": "File system usage",
     "usage_text": "Total space {total}, Free space {free}, Used space {used}",
     "contents_title": "File contents{format}, size {size} bytes",
+    "copy_button": "Copy to clipboard",
+    "copied_button": "Copied!",
     "contents_format": ", format: {type}"
   },
   "fragment_advanced_files": {

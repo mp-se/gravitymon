@@ -528,6 +528,8 @@
     "usage_title": "Dateisystemnutzung",
     "usage_text": "Gesamtspeicher {total}, Freier Speicher {free}, Belegter Speicher {used}",
     "contents_title": "Dateiinhalt{format}, Größe {size} Byte",
+    "copy_button": "In Zwischenablage kopieren",
+    "copied_button": "Kopiert!",
     "contents_format": ", Format: {type}"
   },
   "fragment_advanced_files": {

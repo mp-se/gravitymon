@@ -528,6 +528,8 @@
     "usage_title": "Utilisation du système de fichiers",
     "usage_text": "Espace total {total}, Espace libre {free}, Espace utilisé {used}",
     "contents_title": "Contenu du fichier{format}, taille {size} octets",
+    "copy_button": "Copier dans le presse-papiers",
+    "copied_button": "Copié !",
     "contents_format": ", format : {type}"
   },
   "fragment_advanced_files": {

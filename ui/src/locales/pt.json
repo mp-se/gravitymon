@@ -528,6 +528,8 @@
     "usage_title": "Uso do sistema de arquivos",
     "usage_text": "Espaço total {total}, Espaço livre {free}, Espaço usado {used}",
     "contents_title": "Conteúdo do arquivo{format}, tamanho {size} bytes",
+    "copy_button": "Copiar para a área de transferência",
+    "copied_button": "Copiado!",
     "contents_format": ", formato: {type}"
   },
   "fragment_advanced_files": {

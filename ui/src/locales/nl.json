@@ -528,6 +528,8 @@
     "usage_title": "Bestandssysteemgebruik",
     "usage_text": "Totale ruimte {total}, Vrije ruimte {free}, Gebruikte ruimte {used}",
     "contents_title": "Bestandsinhoud{format}, grootte {size} bytes",
+    "copy_button": "Kopiëren naar klembord",
+    "copied_button": "Gekopieerd!",
     "contents_format": ", formaat: {type}"
   },
   "fragment_advanced_files": {

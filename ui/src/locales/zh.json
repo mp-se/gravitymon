@@ -528,6 +528,8 @@
     "usage_title": "文件系统使用情况",
     "usage_text": "总空间 {total}，可用空间 {free}，已用空间 {used}",
     "contents_title": "文件内容{format}，大小 {size} 字节",
+    "copy_button": "复制到剪贴板",
+    "copied_button": "已复制！",
     "contents_format": "，格式：{type}"
   },
   "fragment_advanced_files": {

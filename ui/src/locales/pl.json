@@ -528,6 +528,8 @@
     "usage_title": "Wykorzystanie systemu plików",
     "usage_text": "Całkowita przestrzeń {total}, Wolna przestrzeń {free}, Użyta przestrzeń {used}",
     "contents_title": "Zawartość pliku{format}, rozmiar {size} bajtów",
+    "copy_button": "Kopiuj do schowka",
+    "copied_button": "Skopiowano!",
     "contents_format": ", format: {type}"
   },
   "fragment_advanced_files": {

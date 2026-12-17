@@ -528,6 +528,8 @@
     "usage_title": "Filsystembrug",
     "usage_text": "Samlet plads {total}, Ledig plads {free}, Brugt plads {used}",
     "contents_title": "Filindhold{format}, størrelse {size} byte",
+    "copy_button": "Kopiér til udklipsholder",
+    "copied_button": "Kopieret!",
     "contents_format": ", format: {type}"
   },
   "fragment_advanced_files": {

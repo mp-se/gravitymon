@@ -531,6 +531,8 @@
     "usage_title": "Filsystemsanvändning",
     "usage_text": "Totalt utrymme {total}, Ledigt utrymme {free}, Använt utrymme {used}",
     "contents_title": "Filinnehåll{format}, storlek {size} byte",
+    "copy_button": "Kopiera till urklipp",
+    "copied_button": "Kopierat!",
     "contents_format": ", format: {type}"
   },
   "fragment_advanced_files": {
