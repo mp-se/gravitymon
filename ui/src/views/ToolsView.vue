@@ -41,7 +41,7 @@
         width=""
       ></BsInputRadio>
     </div>
-    <hr />
+    <hr v-if="status.sd_mounted" />
 
     <template v-if="fileSystem == 0">
       <ListFilesFragment type="fs"></ListFilesFragment>
