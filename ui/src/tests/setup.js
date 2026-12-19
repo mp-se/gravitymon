@@ -100,11 +100,14 @@ vi.mock('@/modules/globalStore', () => ({
       enableManualWifiEntry: true,
       enableScanForStrongestAp: true,
       enableDeviceRegistration: true,
+      enableBrewgraphPromo: true,
       enableCalibrationRegistration: true,
       enableGravity: true,
       enablePressure: false,
+      enableTemperature: false,
       enableHttpPostTcpMode: false,
-      enableLanguageDownload: true
+      enableLanguageDownload: true,
+      enableFirmwareDetails: true
     },
     feature: {
       ble: true,
@@ -301,6 +304,7 @@ const uiStubs = [
   'router-link',
   'router-view',
   'RegisterDeviceFragment',
+  'BrewgraphPromoFragment',
   'RegisterCalibrationFragment',
   'VoltageFragment',
   'ListFilesFragment',
@@ -313,26 +317,3 @@ uiStubs.forEach((name) => {
   }
 })
 
-// Mock Chart.js to avoid canvas/context issues in JSDOM
-class MockChart {
-  constructor(_ctx, _cfg) {
-    // no-op: do not attempt to access canvas context in tests
-    this.ctx = null
-    this.config = _cfg
-  }
-  update() {}
-  destroy() {}
-}
-MockChart.register = () => {}
-
-vi.mock('chart.js', () => ({
-  Chart: MockChart,
-  LineController: class {},
-  LineElement: class {},
-  PointElement: class {},
-  LinearScale: class {},
-  CategoryScale: class {},
-  Title: class {},
-  Tooltip: class {},
-  Legend: class {}
-}))

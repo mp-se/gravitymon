@@ -70,6 +70,14 @@
         })
       }}
     </h6>
+    <button
+      @click="copyFileData"
+      type="button"
+      class="btn btn-outline-secondary btn-sm mb-2"
+      :disabled="global.disabled"
+    >
+      {{ copied ? t('fragment_list_files.copied_button') : t('fragment_list_files.copy_button') }}
+    </button>
     <pre class="border p-2" v-html="fileData"></pre>
   </div>
 </template>
@@ -100,6 +108,8 @@ const filesView = ref([])
 const fileData = ref(null)
 const fileDataSize = ref(0)
 const dataType = ref('')
+const fileText = ref('')
+const copied = ref(false)
 
 // Computed properties for dynamic defaults based on type
 const title = computed(() => {
@@ -292,6 +302,8 @@ const viewFile = async (f) => {
     if (res && res.success) {
       const text = res.text
       fileDataSize.value = text.length // Use the raw text length for size
+      fileText.value = text
+      copied.value = false
 
       if (isValidJson(text)) {
         fileData.value = colorizeJson(JSON.parse(text))
@@ -307,6 +319,7 @@ const viewFile = async (f) => {
         dataType.value = 'csv'
       } else if (isBinary(text)) {
         fileData.value = toHex(text)
+        fileText.value = fileData.value
         dataType.value = 'binary'
       } else {
         fileData.value = text
@@ -317,6 +330,16 @@ const viewFile = async (f) => {
     console.error('Error viewing file:', error)
   } finally {
     global.disabled = false
+  }
+}
+
+const copyFileData = async () => {
+  try {
+    await navigator.clipboard.writeText(fileText.value)
+    copied.value = true
+    setTimeout(() => (copied.value = false), 2000)
+  } catch (error) {
+    console.error('Error copying to clipboard:', error)
   }
 }
 

@@ -165,12 +165,14 @@
     "filter_help": "När aktiv filtreras gyrodata genom ett lågpassfilter för att ta bort brus och spikar, gäller för ESP32",
     "swap_xy_label": "Byt X- och Y-axel",
     "swap_xy_help": "Normalt används X-axeln för lutning men vissa kort har en annan orientering och använder Y-axeln istället, gäller för ICM42670-p",
-    "calibration_label": "Gyrokalibrering",
+    "calibration_section": "Gyrokalibrering",
+    "calibration_label": "Kalibreringsvärden",
+    "calibration_factory": "Detta gyro är fabrikskalibrerat, ingen kalibrering behövs.",
     "calibration_help": "Visar de aktuella gyrokalibreringsvärdena, gäller för MPU-6050/6500",
     "calibration_not_needed": "Kalibrering behövs inte för detta gyro",
     "save": "Spara",
     "restart": "Starta om enhet",
-    "clear_calibration": "Rensa kalibrering",
+    "clear_calibration": "Rensa gyrokalibrering",
     "calibrate_gyro": "Kalibrera gyro",
     "import_ispindel": "Importera iSpindel-konfiguration",
     "err_import": "Importerade gyrokalibreringsdata och formel från gammal konfiguration. Spara!",
@@ -179,7 +181,46 @@
     "err_calibration_failed": "Kalibreringen misslyckades med kod ({code})",
     "calibration_success": "Gyro kalibrerat",
     "err_load_config": "Det gick inte att läsa in konfigurationen",
-    "err_calibration_unexpected": "Kalibreringen misslyckades oväntat"
+    "err_calibration_unexpected": "Kalibreringen misslyckades oväntat",
+    "axis_title": "Axelkalibrering",
+    "axis_intro": "Sensorn sitter aldrig helt rakt i höljet, så vinkeln ändras när enheten rullas. Den här kalibreringen hittar höljets verkliga axel så att vinkeln blir densamma oavsett rullning.",
+    "axis_warning": "Axelkalibreringen ändrar vinklarna som enheten rapporterar. Det rekommenderas att skapa Gravity-formeln på nytt efter att axelkalibreringen har gjorts, ändrats eller rensats, annars kan Gravity bli fel.",
+    "axis_start": "Kalibrera gyroaxel",
+    "axis_wizard_title": "Axelkalibrering",
+    "axis_step_of": "Steg {n} av {total}",
+    "axis_s1_title": "Plana lägen",
+    "axis_s1_text": "Placera enheten på ett plant och vågrätt bord och vänta tills den är stilla, ta sedan en avläsning. Rulla enheten ungefär ett kvarts varv runt sin långa axel och ta en ny avläsning. Upprepa tills du har minst {min} avläsningar, helst 4 eller fler som täcker ett helt varv.",
+    "axis_s2_title": "Omvänd riktning (valfritt)",
+    "axis_s2_text": "Vänd enheten så att den pekar åt motsatt håll och ta några avläsningar till på samma sätt. Det tar bort felet från ett bord som inte är vågrätt. Du kan hoppa över det här steget.",
+    "axis_s3_title": "Resultat",
+    "axis_s3_ready": "Kalibreringen är klar. Tryck på Spara på sidan för att lagra den på enheten.",
+    "axis_readings": "{n} avläsningar, minst {min} behövs",
+    "axis_readings_flipped": "{n} avläsningar i omvänd riktning",
+    "axis_take_reading": "Ta avläsning",
+    "axis_back": "Tillbaka",
+    "axis_next": "Nästa",
+    "axis_skip": "Hoppa över",
+    "axis_done": "Klar",
+    "axis_cancel": "Avbryt",
+    "axis_active": "Axelkalibrering aktiv",
+    "axis_not_active": "Ingen axelkalibrering",
+    "axis_col_direction": "Riktning",
+    "axis_col_before": "Vinkel före",
+    "axis_col_after": "Vinkel efter",
+    "axis_direction_a": "Normal",
+    "axis_direction_b": "Omvänd",
+    "axis_remove_sample": "Ta bort avläsning",
+    "axis_clear": "Rensa gyroaxelkalibrering",
+    "axis_result_misalignment": "Sensorns felinriktning",
+    "axis_result_spread": "Variation i vinkel före och efter",
+    "axis_result_bias": "Accelerometerns bias (g)",
+    "axis_result_radius": "Uppmätt tyngdkraft (g)",
+    "axis_result_slope": "Bordets lutning",
+    "axis_err_read": "Kunde inte läsa gyrot, firmware kanske inte stöder axelkalibrering",
+    "axis_need_calibration": "Gyrot måste kalibreras innan axelkalibreringen kan användas",
+    "axis_err_moving": "Enheten rör sig, vänta tills den är stilla och försök igen",
+    "axis_err_no_spread": "Lägena ligger för nära varandra, rulla enheten längre mellan varje avläsning, gå tillbaka och ta fler avläsningar",
+    "axis_err_bad_fit": "Avläsningarna stämmer inte med en enhet som rullar på ett bord, gå tillbaka, ta bort de dåliga och försök igen"
   },
   "device_hardware": {
     "title": "Enhet - Hårdvara",
@@ -195,6 +236,8 @@
     "charging_pin_help": "Om aktiverad går enheten in i vila när laddningseffekten överstiger 2V på den definierade pinnen och vaknar när strömmen försvinner.",
     "battery_saving_label": "Batterisparläge",
     "battery_saving_help": "När aktiv ändras vilointervallet till 1 timme när batteriet sjunker under 20% (3.73V)",
+    "disable_led_gravity_label": "Stäng av LED i gravity-läge",
+    "disable_led_gravity_help": "När aktiv tänds inte LED under gravity-läge (mätläge), vilket sparar batteri. LED används fortfarande i konfigurations- och wifi-setup-läge.",
     "ds18b20_label": "DS18B20-upplösning",
     "ds18b20_help": "Upplösning vid avläsning av DS18B20-temperatursensorn, högre upplösning ger bättre noggrannhet men tar längre tid att bearbeta och minskar batteritiden",
     "temp_adjustment_label": "Temperaturjustering",
@@ -303,6 +346,9 @@
     "update_title": "Uppdatera enheten med den valda firmwaren",
     "flash_button": "Flasha firmware",
     "err_no_file": "Du behöver välja en firmwarefil att ladda upp",
+    "err_not_firmware": "Den valda filen är inte en giltig firmwareavbild",
+    "err_wrong_chip": "Den valda firmwaren är byggd för ett annat chip, den här enheten är en {platform}",
+    "err_wrong_name": "Den valda filen har inte det förväntade namnet {file}. Använd firmwarefilen för den här enheten och se till att den inte har bytt namn, till exempel av webbläsaren vid nedladdning två gånger",
     "upload_success": "Uppladdningen slutförd, väntar på att enheten ska starta om innan uppdatering!",
     "upload_failed": "Uppladdning misslyckades: {status}",
     "upload_error": "Uppladdningsfel: {error}"
@@ -342,7 +388,10 @@
   },
   "tools": {
     "title": "Verktyg",
-    "enable_advanced": "Aktivera avancerat"
+    "enable_advanced": "Aktivera avancerat",
+    "select_file_system": "Välj filsystem",
+    "internal_flash": "Internt flashminne",
+    "secure_digital": "Secure Digital (SD)"
   },
   "push_common": {
     "http_url_label": "HTTP-URL",
@@ -359,11 +408,14 @@
     "url_button": "URL",
     "skip_interval_label": "Hoppintervall",
     "skip_interval_help": "Definierar hur många vilocykler som ska hoppas över mellan varje push till detta mål, 1 = varannan cykel. Standard är 0.",
+    "skip_interval_hint": "Data skickas var {period}.",
     "data_format_gravity_label": "Dataformat (gravity)",
     "data_format_pressure_label": "Dataformat (tryck)",
+    "data_format_temperature_label": "Dataformat (temperatur)",
     "data_format_help": "Formatmall som används för att skapa datat som skickas till fjärrtjänsten",
     "enable_gravity_label": "Aktivera gravity",
     "enable_pressure_label": "Aktivera tryck",
+    "enable_temperature_label": "Aktivera temperatur",
     "predefined_formats_label": "Fördefinierade format",
     "formats_button": "Format",
     "format_preview_title": "Formatförhandsgranskning",
@@ -371,6 +423,7 @@
     "save": "Spara",
     "run_push_gravity_test": "Kör push-gravitytest",
     "run_push_pressure_test": "Kör push-trycktest",
+    "run_push_temperature_test": "Kör push-temperaturtest",
     "err_start_push_test": "Det gick inte att starta push-testet"
   },
   "push_settings": {
@@ -398,8 +451,8 @@
     "ssid_help": "Ange SSID för wifi-direktfunktionen",
     "pass_label": "Direktlösenord",
     "pass_help": "Ange lösenord för wifi-direktnätverket",
-    "use_label": "Använd wifi direct i gravity-läge",
-    "use_help": "I gravity-läge används wifi-direkt SSID/lösenord för anslutning",
+    "use_label": "Använd wifi direct i mätläge",
+    "use_help": "I mätläge används wifi-direkt SSID/lösenord för anslutning",
     "save": "Spara",
     "err_missing_credentials": "SSID och lösenord krävs vid användning av wifi direct"
   },
@@ -440,8 +493,10 @@
     "err_test_prefix": "Kan inte köra test: {message}",
     "err_gravity_test": "Det gick inte att starta push-test för gravity-data",
     "err_pressure_test": "Det gick inte att starta push-test för tryckdata",
+    "err_temperature_test": "Det gick inte att starta push-test för temperaturdata",
     "err_apply_gravity_format": "Det gick inte att tillämpa gravity-formatet",
     "err_apply_pressure_format": "Det gick inte att tillämpa tryckformatet",
+    "err_apply_temperature_format": "Det gick inte att tillämpa temperaturformatet",
     "err_save": "Det gick inte att spara konfigurationen"
   },
   "push_bluetooth": {
@@ -452,7 +507,9 @@
     "format_help": "Välj typen av bluetooth-överföring som används.",
     "restart_hint": "Att ändra bluetooth-inställningar kan kräva en omstart för att fungera korrekt",
     "save": "Spara",
-    "not_available": "Bluetooth är inte tillgängligt på denna plattform"
+    "not_available": "Bluetooth är inte tillgängligt på denna plattform",
+    "send_ble_without_measurement_label": "Skicka BLE-data utan ett mätvärde",
+    "send_ble_without_measurement_help": "Vid det vanliga rapporteringsintervallet skickas BLE-data med otillgängliga värden när ett giltigt mätvärde inte kan tas fram."
   },
   "fragment_voltage": {
     "title": "Beräkna en ny spänningsfaktor",
@@ -474,6 +531,8 @@
     "usage_title": "Filsystemsanvändning",
     "usage_text": "Totalt utrymme {total}, Ledigt utrymme {free}, Använt utrymme {used}",
     "contents_title": "Filinnehåll{format}, storlek {size} byte",
+    "copy_button": "Kopiera till urklipp",
+    "copied_button": "Kopierat!",
     "contents_format": ", format: {type}"
   },
   "fragment_advanced_files": {
@@ -546,6 +605,12 @@
     "err_500": "Registreringen misslyckades: Internt serverfel, försök igen senare.",
     "err_generic": "Ett fel uppstod vid registrering.",
     "err_update_status": "Det gick inte att uppdatera registreringsstatus"
+  },
+  "fragment_brewgraph_promo": {
+    "title": "Testa BrewGraph",
+    "intro": "Jag har startat ett nytt projekt, BrewGraph, en tjänst för att samla in och visa grafer av dina bryggdata från GravityMon och andra enheter. Ta en titt om du vill följa dina jäsningar över tid.",
+    "close": "Stäng",
+    "visit": "Besök BrewGraph"
   },
   "language_packs": {
     "available_title": "Tillgängliga språk",

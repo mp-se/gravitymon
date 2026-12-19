@@ -1,6 +1,6 @@
 .pio
 .vscode
-.env
+.venv
 .claude
 __pycache__
 env
@@ -10,6 +10,10 @@ cuckoo/
 src_docs/_build/*
 .DS_Store
 *.map
+tasks/
+custom/
+.dummy/
+idf_component.yml*
 
 ui/.env.development
 ui/node_modules

@@ -33,7 +33,9 @@ GravitymonConfig::GravitymonConfig(String baseMDNS, String fileName)
 void GravitymonConfig::createJson(JsonObject& doc) const {
   BrewingConfig::createJson(doc);
 
+#if !defined(ESP8266)
   doc[CONFIG_BLE_TILT_COLOR] = getBleTiltColor();
+#endif
   doc[CONFIG_GRAVITY_FORMULA] = getGravityFormula();
   doc[CONFIG_GRAVITY_UNIT] = String(getGravityUnit());
   doc[CONFIG_GYRO_TEMP] = isGyroTemp();
@@ -51,6 +53,14 @@ void GravitymonConfig::createJson(JsonObject& doc) const {
   cal["gy"] = _gyroCalibration.gy;
   cal["gz"] = _gyroCalibration.gz;
 
+  // Axis calibration is stored in the same object as the offsets
+  cal["nx"] = serialized(String(_gyroAxisCalibration.nx, 5));
+  cal["ny"] = serialized(String(_gyroAxisCalibration.ny, 5));
+  cal["nz"] = serialized(String(_gyroAxisCalibration.nz, 5));
+  cal["bx"] = serialized(String(_gyroAxisCalibration.bx, 5));
+  cal["by"] = serialized(String(_gyroAxisCalibration.by, 5));
+  cal["bz"] = serialized(String(_gyroAxisCalibration.bz, 5));
+
   JsonArray fdArray = doc[CONFIG_FORMULA_DATA].to<JsonArray>();
   for (int i = 0; i < FORMULA_DATA_SIZE; i++) {
     fdArray[i]["a"] = serialized(String(_formulaData.a[i], DECIMALS_TILT));
@@ -64,9 +74,14 @@ void GravitymonConfig::createJson(JsonObject& doc) const {
       serialized(String(this->getMaxFormulaCreationDeviation(), DECIMALS_TILT));
   doc[CONFIG_FORMULA_CALIBRATION_TEMP] = this->getDefaultCalibrationTemp();
   doc[CONFIG_IGNORE_LOW_ANGLES] = this->isIgnoreLowAngles();
+#if !defined(ESP8266)
   doc[CONFIG_BLE_FORMAT] = getGravitymonBleFormat();
-  doc[CONFIG_BATTERY_SAVING] = this->isBatterySaving();
+  doc[CONFIG_SEND_BLE_WITHOUT_MEASUREMENT] =
+      shouldSendBleWithoutMeasurement();
   doc[CONFIG_CHARGING_PIN_ENABLED] = this->isPinChargingMode();
+#endif
+  doc[CONFIG_BATTERY_SAVING] = this->isBatterySaving();
+  doc[CONFIG_DISABLE_LED_GRAVITY] = this->isDisableLedGravity();
 
   doc[CONFIG_REGISTERED] = isRegistered();
 }
@@ -74,8 +89,10 @@ void GravitymonConfig::createJson(JsonObject& doc) const {
 void GravitymonConfig::parseJson(JsonObject& doc) {
   BrewingConfig::parseJson(doc);
 
+#if !defined(ESP8266)
   if (!doc[CONFIG_BLE_TILT_COLOR].isNull())
     setBleTiltColor(doc[CONFIG_BLE_TILT_COLOR]);
+#endif
   if (!doc[CONFIG_GRAVITY_FORMULA].isNull())
     setGravityFormula(doc[CONFIG_GRAVITY_FORMULA]);
   if (!doc[CONFIG_GRAVITY_TEMP_ADJ].isNull())
@@ -112,11 +129,25 @@ void GravitymonConfig::parseJson(JsonObject& doc) {
   if (!doc[CONFIG_GYRO_CALIBRATION]["gz"].isNull())
     _gyroCalibration.gz = doc[CONFIG_GYRO_CALIBRATION]["gz"];
 
+  // Axis calibration is only accepted as a complete set
+  JsonVariantConst axis = doc[CONFIG_GYRO_CALIBRATION];
+  if (!axis["nx"].isNull() && !axis["ny"].isNull() && !axis["nz"].isNull() &&
+      !axis["bx"].isNull() && !axis["by"].isNull() && !axis["bz"].isNull()) {
+    _gyroAxisCalibration = {axis["nx"].as<float>(), axis["ny"].as<float>(),
+                            axis["nz"].as<float>(), axis["bx"].as<float>(),
+                            axis["by"].as<float>(), axis["bz"].as<float>()};
+  }
+
   if (!doc[CONFIG_FORMULA_DATA].isNull()) {
     JsonArray array = doc[CONFIG_FORMULA_DATA].as<JsonArray>();
     int i = 0;
 
     for (JsonVariant v : array) {
+      if (i >= FORMULA_DATA_SIZE) {
+        Log.warning(F("Formula array exceeds maximum size (%d), truncating" CR),
+                    FORMULA_DATA_SIZE);
+        break;
+      }
       _formulaData.a[i] = v["a"].as<double>();
       _formulaData.g[i] = v["g"].as<double>();
       i++;
@@ -142,20 +173,42 @@ void GravitymonConfig::parseJson(JsonObject& doc) {
         doc[CONFIG_FORMULA_CALIBRATION_TEMP].as<float>());
   if (!doc[CONFIG_IGNORE_LOW_ANGLES].isNull())
     setIgnoreLowAngles(doc[CONFIG_IGNORE_LOW_ANGLES].as<bool>());
+#if !defined(ESP8266)
   if (!doc[CONFIG_BLE_FORMAT].isNull())
     setGravitymonBleFormat(doc[CONFIG_BLE_FORMAT].as<int>());
+  if (!doc[CONFIG_SEND_BLE_WITHOUT_MEASUREMENT].isNull())
+    setSendBleWithoutMeasurement(
+        doc[CONFIG_SEND_BLE_WITHOUT_MEASUREMENT].as<bool>());
+  else if (!doc[CONFIG_ALWAYS_SEND_BLE_LEGACY].isNull())
+    setSendBleWithoutMeasurement(
+        doc[CONFIG_ALWAYS_SEND_BLE_LEGACY].as<bool>());
+#endif
   if (!doc[CONFIG_BATTERY_SAVING].isNull())
     setBatterySaving(doc[CONFIG_BATTERY_SAVING].as<bool>());
+  if (!doc[CONFIG_DISABLE_LED_GRAVITY].isNull())
+    setDisableLedGravity(doc[CONFIG_DISABLE_LED_GRAVITY].as<bool>());
+#if !defined(ESP8266)
   if (!doc[CONFIG_CHARGING_PIN_ENABLED].isNull())
     setPinChargingMode(doc[CONFIG_CHARGING_PIN_ENABLED].as<bool>());
+#endif
   if (!doc[CONFIG_REGISTERED].isNull())
     setRegistered(doc[CONFIG_REGISTERED].as<bool>());
 }
+
+extern const char* CFG_FILENAME;  // Defined in main_gravitymon.cpp
 
 void GravitymonConfig::migrateSettings() {
   constexpr auto CFG_FILENAME_OLD = "/gravitymon.json";
 
   if (!LittleFS.exists(CFG_FILENAME_OLD)) {
+    return;
+  }
+
+  // Never overwrite a current config with an old one (e.g. after a downgrade),
+  // the old file is kept untouched.
+  if (LittleFS.exists(CFG_FILENAME)) {
+    Log.warning(F("CFG : Skipping migration, %s already exists." CR),
+                CFG_FILENAME);
     return;
   }
 
@@ -178,7 +231,7 @@ void GravitymonConfig::migrateSettings() {
   }
 
   JsonObject obj = doc.as<JsonObject>();
-  JsonObject obj2 = doc2.as<JsonObject>();
+  JsonObject obj2 = doc2.to<JsonObject>();
 
   serializeJson(obj, EspSerial);
   EspSerial.print(CR);
@@ -189,7 +242,9 @@ void GravitymonConfig::migrateSettings() {
     if (k != "formula_calculation_data") obj2[k] = obj[kv.key().c_str()];
   }
 
+#if !defined(ESP8266)
   obj2[CONFIG_BLE_TILT_COLOR] = obj["ble"];
+#endif
 
   JsonArray fdArray = obj2[CONFIG_FORMULA_DATA].to<JsonArray>();
   for (int i = 0; i < FORMULA_DATA_SIZE; i++) {
@@ -224,7 +279,9 @@ void GravitymonConfig::migrateSettings() {
   obj2.clear();
 
   if (saveFile()) {
-    LittleFS.remove(CFG_FILENAME_OLD);
+    // Keep the old file as .bak, the migration is lossy
+    LittleFS.remove("/gravitymon.json.bak");
+    LittleFS.rename(CFG_FILENAME_OLD, "/gravitymon.json.bak");
   }
 
   Log.notice(F("CFG : Migrated old config /gravitymon.json." CR));
@@ -256,7 +313,7 @@ void GravitymonConfig::migrateHwSettings() {
   }
 
   JsonObject obj = doc.as<JsonObject>();
-  JsonObject obj2 = doc2.as<JsonObject>();
+  JsonObject obj2 = doc2.to<JsonObject>();
 
   serializeJson(obj, EspSerial);
   EspSerial.print(CR);
@@ -267,15 +324,24 @@ void GravitymonConfig::migrateHwSettings() {
     obj2[k] = obj[kv.key().c_str()];
   }
 
+  // Push intervals are stored in the hardware file in the old format
+  obj2[CONFIG_PUSH_INTERVAL_POST] = obj["int-http1"];
+  obj2[CONFIG_PUSH_INTERVAL_POST2] = obj["int-http2"];
+  obj2[CONFIG_PUSH_INTERVAL_GET] = obj["int-http3"];
+  obj2[CONFIG_PUSH_INTERVAL_INFLUX] = obj["int-influx"];
+  obj2[CONFIG_PUSH_INTERVAL_MQTT] = obj["int-mqtt"];
+
   obj.clear();
 #if LOG_LEVEL == 6
   serializeJson(obj2, EspSerial);
   EspSerial.print(CR);
 #endif
+  parseJson(obj2);
   obj2.clear();
 
   if (saveFile()) {
-    LittleFS.remove(CFG_FILENAME_HW_OLD);
+    LittleFS.remove("/hardware.json.bak");
+    LittleFS.rename(CFG_FILENAME_HW_OLD, "/hardware.json.bak");
   }
 
   Log.notice(F("CFG : Migrated old hw config /hardware.json." CR));

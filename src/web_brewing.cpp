@@ -26,6 +26,7 @@
 #include <Wire.h>
 
 #include <config_brewing.hpp>
+#include <hardware_scan.hpp>
 #include <helper.hpp>
 #include <main.hpp>
 #include <perf.hpp>
@@ -125,17 +126,31 @@ void BrewingWebServer::webHandleFactoryDefaults(
   _brewingConfig->saveFileWifiOnly();
   LittleFS.remove(ERR_FILENAME);
 
+#if defined(GRAVITYMON) || defined(GATEWAY)
+  LittleFS.remove("/gravitymon.json.bak");  // Backups from config migration
+  LittleFS.remove("/hardware.json.bak");
   LittleFS.remove(TPL_GRAVITY_FNAME_POST);
   LittleFS.remove(TPL_GRAVITY_FNAME_POST2);
   LittleFS.remove(TPL_GRAVITY_FNAME_GET);
   LittleFS.remove(TPL_GRAVITY_FNAME_INFLUXDB);
   LittleFS.remove(TPL_GRAVITY_FNAME_MQTT);
+#endif
 
+#if defined(PRESSUREMON) || defined(GATEWAY)
   LittleFS.remove(TPL_PRESSURE_FNAME_POST);
   LittleFS.remove(TPL_PRESSURE_FNAME_POST2);
   LittleFS.remove(TPL_PRESSURE_FNAME_GET);
   LittleFS.remove(TPL_PRESSURE_FNAME_INFLUXDB);
   LittleFS.remove(TPL_PRESSURE_FNAME_MQTT);
+#endif
+
+#if defined(TEMPMON) || defined(GATEWAY)
+  LittleFS.remove(TPL_TEMPERATURE_FNAME_POST);
+  LittleFS.remove(TPL_TEMPERATURE_FNAME_POST2);
+  LittleFS.remove(TPL_TEMPERATURE_FNAME_GET);
+  LittleFS.remove(TPL_TEMPERATURE_FNAME_INFLUXDB);
+  LittleFS.remove(TPL_TEMPERATURE_FNAME_MQTT);
+#endif
   LittleFS.end();
 
   Log.notice(F("WEB : Deleted files in filesystem, rebooting." CR));
@@ -183,6 +198,7 @@ void BrewingWebServer::webHandleConfigFormatWrite(
   JsonObject obj = json.as<JsonObject>();
   int success = 0;
 
+#if defined(GRAVITYMON) || defined(GATEWAY)
   if (!obj[PARAM_FORMAT_POST_GRAVITY].isNull()) {
     success += writeFile(TPL_GRAVITY_FNAME_POST, obj[PARAM_FORMAT_POST_GRAVITY])
                    ? 1
@@ -208,7 +224,9 @@ void BrewingWebServer::webHandleConfigFormatWrite(
                    ? 1
                    : 0;
   }
+#endif
 
+#if defined(PRESSUREMON) || defined(GATEWAY)
   if (!obj[PARAM_FORMAT_POST_PRESSURE].isNull()) {
     success +=
         writeFile(TPL_PRESSURE_FNAME_POST, obj[PARAM_FORMAT_POST_PRESSURE]) ? 1
@@ -236,6 +254,40 @@ void BrewingWebServer::webHandleConfigFormatWrite(
         writeFile(TPL_PRESSURE_FNAME_MQTT, obj[PARAM_FORMAT_MQTT_PRESSURE]) ? 1
                                                                             : 0;
   }
+#endif
+
+#if defined(TEMPMON) || defined(GATEWAY)
+  if (!obj[PARAM_FORMAT_POST_TEMPERATURE].isNull()) {
+    success += writeFile(TPL_TEMPERATURE_FNAME_POST,
+                         obj[PARAM_FORMAT_POST_TEMPERATURE])
+                   ? 1
+                   : 0;
+  }
+  if (!obj[PARAM_FORMAT_POST2_TEMPERATURE].isNull()) {
+    success += writeFile(TPL_TEMPERATURE_FNAME_POST2,
+                         obj[PARAM_FORMAT_POST2_TEMPERATURE])
+                   ? 1
+                   : 0;
+  }
+  if (!obj[PARAM_FORMAT_GET_TEMPERATURE].isNull()) {
+    success += writeFile(TPL_TEMPERATURE_FNAME_GET,
+                         obj[PARAM_FORMAT_GET_TEMPERATURE])
+                   ? 1
+                   : 0;
+  }
+  if (!obj[PARAM_FORMAT_INFLUXDB_TEMPERATURE].isNull()) {
+    success += writeFile(TPL_TEMPERATURE_FNAME_INFLUXDB,
+                         obj[PARAM_FORMAT_INFLUXDB_TEMPERATURE])
+                   ? 1
+                   : 0;
+  }
+  if (!obj[PARAM_FORMAT_MQTT_TEMPERATURE].isNull()) {
+    success += writeFile(TPL_TEMPERATURE_FNAME_MQTT,
+                         obj[PARAM_FORMAT_MQTT_TEMPERATURE])
+                   ? 1
+                   : 0;
+  }
+#endif
 
   AsyncJsonResponse *response = new AsyncJsonResponse(false);
   obj = response->getRoot().as<JsonObject>();
@@ -453,6 +505,29 @@ void BrewingWebServer::webHandleConfigFormatRead(
       s.length() ? urlencode(s) : urlencode(String(&iPressureMqttFormat[0]));
 #endif
 
+#if defined(TEMPMON) || defined(GATEWAY)
+  s = readFile(TPL_TEMPERATURE_FNAME_POST);
+  obj[PARAM_FORMAT_POST_TEMPERATURE] =
+      s.length() ? urlencode(s)
+                 : urlencode(String(&iTemperatureHttpPostFormat[0]));
+  s = readFile(TPL_TEMPERATURE_FNAME_POST2);
+  obj[PARAM_FORMAT_POST2_TEMPERATURE] =
+      s.length() ? urlencode(s)
+                 : urlencode(String(&iTemperatureHttpPostFormat[0]));
+  s = readFile(TPL_TEMPERATURE_FNAME_GET);
+  obj[PARAM_FORMAT_GET_TEMPERATURE] =
+      s.length() ? urlencode(s)
+                 : urlencode(String(&iTemperatureHttpGetFormat[0]));
+  s = readFile(TPL_TEMPERATURE_FNAME_INFLUXDB);
+  obj[PARAM_FORMAT_INFLUXDB_TEMPERATURE] =
+      s.length() ? urlencode(s)
+                 : urlencode(String(&iTemperatureInfluxDbFormat[0]));
+  s = readFile(TPL_TEMPERATURE_FNAME_MQTT);
+  obj[PARAM_FORMAT_MQTT_TEMPERATURE] =
+      s.length() ? urlencode(s)
+                 : urlencode(String(&iTemperatureMqttFormat[0]));
+#endif
+
   response->setLength();
   request->send(response);
   PERF_END("webserver-api-config-format-read");
@@ -480,6 +555,8 @@ void BrewingWebServer::webHandleFeature(AsyncWebServerRequest *request) {
 #else
   obj[PARAM_CHIP_ID] = String(ESP.getEfuseMac(), HEX);
 #endif
+
+  obj[CONFIG_BREWGRAPH] = _brewingConfig->isBrewgraph();
 
   doWebFeature(obj);
 
@@ -667,84 +744,7 @@ void BrewingWebServer::loop() {
     obj[PARAM_MESSAGE] = "";
     Log.notice(F("WEB : Scanning hardware." CR));
 
-    // Scan the i2c bus for devices, initialized in gyro.cpp
-    JsonArray i2c = obj[PARAM_I2C].to<JsonArray>();
-
-    for (int i = 1, j = 0; i < 128 && j < 32; i++) {  // Limit to max 32 devices
-      // Abort if we get a timeout error (5)
-      // The i2c_scanner uses the return value of
-      // the Write.endTransmisstion to see if
-      // a device did acknowledge to the address.
-      Wire.beginTransmission(i);
-      int err = Wire.endTransmission();
-
-      // Log.notice(F("WEB : Scanning 0x%x, response %d." CR), i, err);
-      char addr_str[8];
-      snprintf(addr_str, sizeof(addr_str), "0x%x", i);
-
-      if (err == 0) {
-        Log.notice(F("WEB : Found device at %s." CR), addr_str);
-        i2c[j][PARAM_ADRESS] = addr_str;
-        i2c[j][PARAM_BUS] = "Wire";
-        j++;
-      } else if (err == 5) {
-        Log.notice(F("WEB : Timeout error at %s." CR), addr_str);
-        i2c[j][PARAM_ADRESS] = addr_str;
-        i2c[j][PARAM_BUS] = "Timeout error, aborting scan";
-        j++;
-        break;
-      } else {
-        // Ignore the other errors, we are just scanning for devices
-      }
-    }
-
-    JsonObject cpu = obj[PARAM_CHIP].to<JsonObject>();
-
-#if defined(ESP8266)
-    cpu[PARAM_FAMILY] = "ESP8266";
-#else
-    esp_chip_info_t chip_info;
-    esp_chip_info(&chip_info);
-
-    cpu[PARAM_REVISION] = chip_info.revision;
-    cpu[PARAM_CORES] = chip_info.cores;
-
-    JsonArray feature = cpu[PARAM_FEATURES].to<JsonArray>();
-
-    if (chip_info.features & CHIP_FEATURE_EMB_FLASH)
-      feature.add("Embedded flash");
-    if (chip_info.features & CHIP_FEATURE_WIFI_BGN) feature.add("2.4Ghz WIFI");
-    if (chip_info.features & CHIP_FEATURE_BLE) feature.add("Bluetooth LE");
-    if (chip_info.features & CHIP_FEATURE_BT) feature.add("Bluetooth Classic");
-    if (chip_info.features & CHIP_FEATURE_IEEE802154)
-      feature.add("IEEE 802.15.4/LR-WPAN");
-    if (chip_info.features & CHIP_FEATURE_EMB_PSRAM)
-      feature.add("Embedded PSRAM");
-    if (heap_caps_get_free_size(MALLOC_CAP_RTCRAM) > 0) {
-      feature.add("Embedded RTC RAM");
-    }
-
-    switch (chip_info.model) {
-      case CHIP_ESP32:
-        cpu[PARAM_FAMILY] = "ESP32";
-        break;
-      case CHIP_ESP32S2:
-        cpu[PARAM_FAMILY] = "ESP32S2";
-        break;
-      case CHIP_ESP32S3:
-        cpu[PARAM_FAMILY] = "ESP32S3";
-        break;
-      case CHIP_ESP32C3:
-        cpu[PARAM_FAMILY] = "ESP32C3";
-        break;
-      case CHIP_ESP32H2:
-        cpu[PARAM_FAMILY] = "ESP32H2";
-        break;
-      default:
-        cpu[PARAM_FAMILY] = String(chip_info.model);
-        break;
-    }
-#endif
+    scanHardwareCommon(obj);
 
     doTaskHardwareScanning(obj);
 

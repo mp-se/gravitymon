@@ -17,7 +17,9 @@ using aunit::Printer;
 using aunit::TestRunner;
 using aunit::Verbosity;
 
-GravitymonConfig myConfig("test", "test.cfg");
+RunMode runMode = RunMode::measurementMode;
+const char* CFG_FILENAME = "test.cfg";  // Used by config migration
+GravitymonConfig myConfig("test", CFG_FILENAME);
 GyroSensor myGyro(&myConfig);
 BatteryVoltage myBatteryVoltage(&myConfig);
 TempSensor myTempSensor(&myConfig, &myGyro);

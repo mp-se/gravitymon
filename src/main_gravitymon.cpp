@@ -25,6 +25,8 @@
 
 // #define FORCE_GRAVITY_MODE
 
+#include <cmath>
+
 #include <main_gravitymon.hpp>
 
 // EspFramework
@@ -48,6 +50,7 @@
 #include <calc.hpp>
 #include <config_gravitymon.hpp>
 #include <gyro.hpp>
+#include <hwtest.hpp>
 #include <push_gravitymon.hpp>
 #include <tempsensor.hpp>
 #include <velocity.hpp>
@@ -55,6 +58,7 @@
 
 #if defined(ESP32)
 #include <esp_attr.h>
+#include <ota_guard.hpp>
 #endif
 
 const char* CFG_FILENAME = "/gravitymon2.json";
@@ -81,6 +85,7 @@ BleSender myBleSender;
 GyroSensor myGyro(&myConfig);
 TempSensor myTempSensor(&myConfig, &myGyro);
 #if defined(ESP32)
+OtaGuard myOtaGuard;
 RTC_DATA_ATTR GravityVelocityData data = {0};
 #endif
 LoopTimer timerLoop(200);
@@ -92,15 +97,74 @@ uint32_t stableGyroMillis;  // Used to calculate the total time since last
                             // stable gyro reading
 RunMode runMode = RunMode::measurementMode;
 
+struct GravityMeasurement {
+  float tempC = NAN;
+  float batteryVoltage = NAN;
+  float angle = NAN;
+  float gravitySG = NAN;
+  float correctedGravitySG = NAN;
+  float velocity = NAN;
+  bool hasValidGravity = false;
+};
+
+float pushValue(float value) { return isnan(value) ? 0.0F : value; }
+
+#if defined(ENABLE_BLE)
+void sendBleMeasurement(const GravityMeasurement& measurement) {
+  myBleSender.init();
+
+  const float gravity =
+      measurement.hasValidGravity ? measurement.gravitySG : NAN;
+  const float angle = measurement.hasValidGravity ? measurement.angle : NAN;
+
+  switch (myConfig.getGravitymonBleFormat()) {
+    case GravitymonBleFormat::BLE_TILT: {
+      String color = myConfig.getBleTiltColor();
+      myBleSender.sendTiltData(color, convertCtoF(measurement.tempC),
+                               gravity, false);
+    } break;
+    case GravitymonBleFormat::BLE_TILT_PRO: {
+      String color = myConfig.getBleTiltColor();
+      myBleSender.sendTiltData(color, convertCtoF(measurement.tempC),
+                               gravity, true);
+    } break;
+    case GravitymonBleFormat::BLE_GRAVITYMON_IBEACON:
+      myBleSender.sendCustomBeaconData(
+          measurement.batteryVoltage, measurement.tempC, gravity, angle);
+      break;
+    case GravitymonBleFormat::BLE_GRAVITYMON_EDDYSTONE:
+      myBleSender.sendEddystoneData(measurement.batteryVoltage,
+                                    measurement.tempC, gravity, angle);
+      break;
+    case GravitymonBleFormat::BLE_RAPT_V1:
+      myBleSender.sendRaptV1Data(
+          getBatteryPercentage(measurement.batteryVoltage,
+                               BatteryType::LithiumIon),
+          measurement.tempC, gravity, angle);
+      break;
+    case GravitymonBleFormat::BLE_RAPT_V2:
+      myBleSender.sendRaptV2Data(
+          getBatteryPercentage(measurement.batteryVoltage,
+                               BatteryType::LithiumIon),
+          measurement.tempC, gravity, angle,
+          measurement.velocity);
+      break;
+  }
+}
+#endif  // ENABLE_BLE
+
 void checkSleepMode(float angle, float volt);
-void runGpioHardwareTests();
 
 void setup() {
+#if defined(ESP32)
+  // Must be first, a hang or crash before this point cannot be rolled back
+  myOtaGuard.checkBootloader();
+  myOtaGuard.begin();  // May roll back to previous firmware, see ota_guard.hpp
+#endif
+
   PERF_BEGIN("run-time");
   PERF_BEGIN("main-setup");
   runtimeMillis = millis();
-
-  ledOn(LedColor::WHITE);
 
   // Main startup
   Log.notice(F("Main: Started setup for %s." CR), myConfig.getID());
@@ -108,11 +172,7 @@ void setup() {
   detectChipRevision();
 
 #if defined(RUN_HARDWARE_TEST)
-  Log.notice(
-      F("Main: Entering harware pin test, ensure that LED are connected to all "
-        "relevant pints." CR));
-  delay(2000);
-  runGpioHardwareTests();
+  runHardwareTest();  // Never returns, see hwtest.cpp
 #endif
 
   PERF_BEGIN("main-config-load");
@@ -123,6 +183,9 @@ void setup() {
   myConfig.migrateHwSettings();
   myConfig.loadFile();
   PERF_END("main-config-load");
+
+  if (!myConfig.isDisableLedGravity())
+    ledOn(LedColor::WHITE);
 
   // For restoring ispindel backup to test migration
   // LittleFS.rename("/ispindel.json", "/config.json");
@@ -259,8 +322,10 @@ void setup() {
 
     default:
       // We cant use LED on ESP32C3 since that pin is connected to GYRO
-      ledOn(
-          LedColor::GREEN);  // Green or fast flashing to indicate gravity mode
+      if (!myConfig.isDisableLedGravity()) {
+        ledOn(LedColor::GREEN);  // Green or fast flashing to indicate gravity
+                                 // mode
+      }
       break;
   }
 
@@ -270,10 +335,11 @@ void setup() {
       millis();  // Dont include time for wifi connection
 }
 
-// Main loop that does gravity readings and push data to targets
-// Return true if gravity reading was successful
+// Main loop that reads sensors and pushes data to targets.
+// Returns true when a gyro reading is available, allowing measurement mode to sleep.
 bool loopReadGravity() {
-  float angle = 0, filteredAngle = 0;
+  GravityMeasurement measurement;
+  float filteredAngle = NAN;
 
 #if LOG_LEVEL == 6
   Log.verbose(F("Main: Entering main loopGravity." CR));
@@ -281,159 +347,141 @@ bool loopReadGravity() {
 
   PERF_BEGIN("loop-temp-read");
   myTempSensor.readSensor(myConfig.isGyroTemp());
-  float tempC = myTempSensor.getTempC();
+  measurement.tempC = myTempSensor.getTempC();
   PERF_END("loop-temp-read");
 
-  // Process the sensor values and push data to targets.
-  // ------------------------------------------------------------------------------------------------
-  // If we dont get any readings we just skip this and try again the next
-  // interval.
-  //
-  if (myGyro.hasValue()) {
-    angle = myGyro.getAngle();  // Gyro angle
+  measurement.batteryVoltage = myBatteryVoltage.getVoltage();
+  const bool hasGyroReading = myGyro.hasValue();
+
+  if (hasGyroReading) {
+    measurement.angle = myGyro.getAngle();
     filteredAngle = myGyro.getFilteredAngle();
-    stableGyroMillis = millis();  // Reset timer
+    stableGyroMillis = millis();
+  }
 
-    if (runMode == RunMode::configurationMode) {
-      filteredAngle = angle;  // No filtering in configuration mode, this will
-                              // taint the calibration values
-    }
+  const bool pushExpired =
+      abs(static_cast<int32_t>(millis() - pushMillis)) >
+      myConfig.getSleepInterval() * 1000;
+  const bool shouldPush = pushExpired || runMode == RunMode::measurementMode;
+  if (!shouldPush) return hasGyroReading;
 
-    float gravitySG =
-        calculateGravity(myConfig.getGravityFormula(), angle, tempC);
-    float filteredGravitySG =
-        calculateGravity(myConfig.getGravityFormula(), filteredAngle, tempC);
-    float corrGravitySG = gravityTemperatureCorrectionC(
-        myConfig.isGyroFilter() ? filteredGravitySG : gravitySG, tempC,
-        myConfig.getDefaultCalibrationTemp());
-
-    // Corrected gravity can contain either temperature corrected gravity /
-    // filtered gravity.
-    if (myConfig.isGravityTempAdj()) {
-      gravitySG = corrGravitySG;
-    } else if (myConfig.isGyroFilter()) {
-      gravitySG = filteredGravitySG;
-    }
-
-    float velocity = 0;
-
-#if defined(ESP32)
-    GravityVelocity gv(&data, myConfig.getSleepInterval());
-    gv.addValue(gravitySG);
-    velocity = gv.getVelocity();
+  // Without a gyro reading nothing is sent, as before, unless BLE should be
+  // sent without a measurement. Measurement mode retries on every loop pass, so
+  // only send that troubleshooting message once per wake-up.
+  if (!hasGyroReading) {
+#if defined(ENABLE_BLE)
+    const bool bleWithoutGyro =
+        myConfig.isBleActive() && myConfig.shouldSendBleWithoutMeasurement();
+#else
+    const bool bleWithoutGyro = false;
 #endif
+    if (!bleWithoutGyro) return false;
 
-    Log.notice(F("Main: Sensor values gyro angle=%F, filtered_angle=%F, "
-                 "temp=%FC, gravity=%F, "
-                 "corr_gravity=%F, velocity=%F." CR),
-               angle, filteredAngle, tempC, gravitySG, corrGravitySG, velocity);
+    static bool noGyroPushDone = false;
+    if (runMode == RunMode::measurementMode) {
+      if (noGyroPushDone) return false;
+      noGyroPushDone = true;
+    }
+  }
 
-    bool pushExpired = (abs(static_cast<int32_t>((millis() - pushMillis))) >
-                        (myConfig.getSleepInterval() * 1000));
-    bool angleValid = true;
+  if (hasGyroReading) {
+    if (runMode == RunMode::configurationMode) {
+      filteredAngle = measurement.angle;
+    }
+
+    measurement.gravitySG = calculateGravity(myConfig.getGravityFormula(),
+                                              measurement.angle,
+                                              measurement.tempC);
+    float filteredGravitySG =
+        calculateGravity(myConfig.getGravityFormula(), filteredAngle,
+                         measurement.tempC);
+    measurement.correctedGravitySG = gravityTemperatureCorrectionC(
+        myConfig.isGyroFilter() ? filteredGravitySG : measurement.gravitySG,
+        measurement.tempC, myConfig.getDefaultCalibrationTemp());
+
+    if (myConfig.isGravityTempAdj()) {
+      measurement.gravitySG = measurement.correctedGravitySG;
+    } else if (myConfig.isGyroFilter()) {
+      measurement.gravitySG = filteredGravitySG;
+    }
+
+    measurement.hasValidGravity = std::isfinite(measurement.gravitySG);
 
     if (myConfig.isIgnoreLowAngles() &&
-        (angle < myConfig.getFormulaData().a[0])) {
+        (measurement.angle < myConfig.getFormulaData().a[0])) {
       Log.warning(
           F("Main: Angle is lower than water, so we regard this as faulty and "
             "dont send any data." CR));
-      angleValid = false;
+      measurement.hasValidGravity = false;
+      measurement.gravitySG = NAN;
+      measurement.correctedGravitySG = NAN;
+      measurement.velocity = NAN;
     }
+  }
 
-    if (pushExpired || runMode == RunMode::measurementMode) {
-      pushMillis = millis();
-      PERF_BEGIN("loop-push");
+#if defined(ESP32)
+  if (runMode == RunMode::measurementMode && measurement.hasValidGravity) {
+    GravityVelocity gv(&data, myConfig.getSleepInterval());
+    gv.addValue(measurement.gravitySG);
+    if (gv.isVelocityValid()) measurement.velocity = gv.getVelocity();
+  }
+#endif
+
+  Log.notice(F("Main: Sensor values gyro angle=%F, filtered_angle=%F, "
+               "temp=%FC, gravity=%F, corr_gravity=%F, velocity=%F." CR),
+             measurement.angle, filteredAngle, measurement.tempC,
+             measurement.gravitySG, measurement.correctedGravitySG,
+             measurement.velocity);
+
+  pushMillis = millis();
+  PERF_BEGIN("loop-push");
 
 #if defined(ENABLE_BLE)
-      if (myConfig.isBleActive() && angleValid) {
-        myBleSender.init();
-
-        switch (myConfig.getGravitymonBleFormat()) {
-          case GravitymonBleFormat::BLE_TILT: {
-            String color = myConfig.getBleTiltColor();
-            myBleSender.sendTiltData(color, convertCtoF(tempC), gravitySG,
-                                     false);
-          } break;
-          case GravitymonBleFormat::BLE_TILT_PRO: {
-            String color = myConfig.getBleTiltColor();
-            myBleSender.sendTiltData(color, convertCtoF(tempC), gravitySG,
-                                     true);
-          } break;
-          case GravitymonBleFormat::BLE_GRAVITYMON_IBEACON: {
-            myBleSender.sendCustomBeaconData(myBatteryVoltage.getVoltage(),
-                                             tempC, gravitySG, angle);
-          } break;
-
-          case GravitymonBleFormat::BLE_GRAVITYMON_EDDYSTONE: {
-            myBleSender.sendEddystoneData(myBatteryVoltage.getVoltage(), tempC,
-                                          gravitySG, angle);
-          } break;
-
-          case GravitymonBleFormat::BLE_RAPT_V1: {
-            myBleSender.sendRaptV1Data(
-                getBatteryPercentage(myBatteryVoltage.getVoltage(),
-                                     BatteryType::LithiumIon),
-                tempC, gravitySG, angle);
-          } break;
-
-          case GravitymonBleFormat::BLE_RAPT_V2: {
-            myBleSender.sendRaptV2Data(
-                getBatteryPercentage(myBatteryVoltage.getVoltage(),
-                                     BatteryType::LithiumIon),
-                tempC, gravitySG, angle, gv.isVelocityValid() ? velocity : NAN);
-          } break;
-        }
-      }
+  if (myConfig.isBleActive() &&
+      (measurement.hasValidGravity ||
+       myConfig.shouldSendBleWithoutMeasurement())) {
+    sendBleMeasurement(measurement);
+  }
 #endif  // ENABLE_BLE
 
-      if (myWifi.isConnected() && angleValid) {  // no need to try if there is
-                                                 // no wifi connection.
-        if (myConfig.isWifiDirect() && runMode == RunMode::measurementMode &&
-            WiFi.SSID() == String(myConfig.getWifiDirectSSID())) {
-          Log.notice(F(
-              "Main: Sending data via Wifi Direct to Gravitymon Gateway." CR));
+  if (myWifi.isConnected() && measurement.hasValidGravity) {
+    const float pushAngle = pushValue(measurement.angle);
+    const float pushVelocity = pushValue(measurement.velocity);
+    const float pushGravity = pushValue(measurement.gravitySG);
+    const float pushCorrectedGravity = pushValue(measurement.correctedGravitySG);
+    const float pushTemp = pushValue(measurement.tempC);
+    const float pushBattery = pushValue(measurement.batteryVoltage);
 
-          TemplatingEngine engine;
-          BrewingPush push(&myConfig);
-          setupTemplateEngineGravity(&myConfig, engine, angle, velocity,
-                                     gravitySG, corrGravitySG, tempC,
-                                     (millis() - runtimeMillis) / 1000,
-                                     myBatteryVoltage.getVoltage());
-          String tpl = push.getTemplate(BrewingPush::GRAVITY_TEMPLATE_HTTP1,
-                                        true);  // Use default post template
-          String payload = engine.create(tpl.c_str());
-          myConfig.setTargetHttpPost(
-              "http://192.168.4.1/post");  // Default URL for Gravitymon Gateway
-                                           // v0.3+
-          myConfig.setHeader1HttpPost("Content-Type: application/json");
-          myConfig.setHeader2HttpPost("");
-          push.sendHttpPost(payload);
-        } else if (angleValid) {
-          Log.notice(F("Main: Sending data to all defined push targets." CR));
+    TemplatingEngine engine;
+    BrewingPush push(&myConfig);
+    setupTemplateEngineGravity(
+        &myConfig, engine, pushAngle, pushVelocity, pushGravity,
+        pushCorrectedGravity, pushTemp, (millis() - runtimeMillis) / 1000,
+        pushBattery);
 
-          TemplatingEngine engine;
-          BrewingPush push(&myConfig);
+    if (myConfig.isWifiDirect() && runMode == RunMode::measurementMode &&
+        WiFi.SSID() == String(myConfig.getWifiDirectSSID())) {
+      Log.notice(
+          F("Main: Sending data via Wifi Direct to Gravitymon Gateway." CR));
 
-          setupTemplateEngineGravity(&myConfig, engine, angle, velocity,
-                                     gravitySG, corrGravitySG, tempC,
-                                     (millis() - runtimeMillis) / 1000,
-                                     myBatteryVoltage.getVoltage());
-          push.sendAll(engine, BrewingPush::MeasurementType::GRAVITY);
-        }
-      }
-      PERF_END("loop-push");
-
-      // Send stats to influx after each push run.
-      if (runMode == RunMode::configurationMode) {
-        PERF_PUSH();
-      }
+      String tpl = push.getTemplate(BrewingPush::GRAVITY_TEMPLATE_HTTP1,
+                                    true);  // Default post template
+      String payload = engine.create(tpl.c_str());
+      myConfig.setTargetHttpPost(
+          "http://192.168.4.1/post");  // Default URL for Gravitymon Gateway v0.3+
+      myConfig.setHeader1HttpPost("Content-Type: application/json");
+      myConfig.setHeader2HttpPost("");
+      push.sendHttpPost(payload);
+    } else {
+      Log.notice(F("Main: Sending data to all defined push targets." CR));
+      push.sendAll(engine, BrewingPush::MeasurementType::GRAVITY);
     }
-    return true;
-  } else {
-    // Log.error(F("MAIN: No gyro value found, the device might be moving."
-    // CR));
   }
-  return false;
+  PERF_END("loop-push");
+
+  if (runMode == RunMode::configurationMode) PERF_PUSH();
+
+  return hasGyroReading;
 }
 
 // Wrapper for loopGravity that only calls every 200ms so that we dont overload
@@ -476,7 +524,7 @@ void goToSleep(int sleepInterval) {
   LittleFS.end();
   ledOff();
   delay(100);
-  uint32_t wake = sleepInterval * 1000000;
+  uint64_t wake = static_cast<uint64_t>(sleepInterval) * 1000000ULL;
   ESP.deepSleep(wake);
 }
 
@@ -491,6 +539,9 @@ void loop() {
       myWebServer.loop();
       myWifi.loop();
       loopGravityOnInterval();
+#if defined(ESP32)
+      myOtaGuard.loop();
+#endif
       delay(1);
       break;
 
@@ -506,6 +557,9 @@ void loop() {
       }
 
       if (loopReadGravity()) {
+#if defined(ESP32)
+        myOtaGuard.markValid();  // Gyro read worked, firmware is good
+#endif
         goToSleep(myConfig.getSleepInterval());
       }
 
@@ -608,6 +662,9 @@ void checkSleepMode(float angle, float volt) {
     Log.notice(
         F("Main: Charging/Storage mode entered, going to sleep for maximum "
           "time." CR));
+#if defined(ESP32)
+    myOtaGuard.markValid();  // Booted fine, nothing more to prove in this mode
+#endif
     myWifi.stopDoubleReset();  // Ensure we dont go into wifi mode when wakeup
     LittleFS.end();
     ledOff();
@@ -633,75 +690,6 @@ void checkSleepMode(float angle, float volt) {
     ESP.deepSleep(0xFFFFFFFF);  // indefinite sleep
 #endif
   }
-}
-
-void runGpioHardwareTests() {
-#if defined(RUN_HARDWARE_TEST)
-  int max = 10;
-
-  Log.notice(F("Main: Configuring GPIO for output." CR));
-  pinMode(PIN_SDA, OUTPUT);
-  pinMode(PIN_SCL, OUTPUT);
-  pinMode(PIN_CFG1, OUTPUT);
-  pinMode(PIN_CFG2, OUTPUT);
-  pinMode(PIN_DS, OUTPUT);
-  pinMode(PIN_VOLT, OUTPUT);
-  delay(100);
-  digitalWrite(PIN_SDA, LOW);
-  digitalWrite(PIN_SCL, LOW);
-  digitalWrite(PIN_CFG1, LOW);
-  digitalWrite(PIN_CFG2, LOW);
-  digitalWrite(PIN_DS, LOW);
-  digitalWrite(PIN_VOLT, LOW);
-  delay(100);
-
-  int sleep = 700;
-
-  Log.notice(F("Main: Testing SDA." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_SDA, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_SDA, LOW);
-
-  Log.notice(F("Main: Testing SCL." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_SCL, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_SCL, LOW);
-
-  Log.notice(F("Main: Testing CFG1." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_CFG1, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_CFG1, LOW);
-
-  Log.notice(F("Main: Testing CFG2." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_CFG2, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_CFG2, LOW);
-
-  Log.notice(F("Main: Testing DS." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_DS, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_DS, LOW);
-
-  Log.notice(F("Main: Testing VOLT." CR));
-  for (int i = 0; i < max; i++) {
-    digitalWrite(PIN_VOLT, i % 2);
-    delay(sleep);
-  }
-  digitalWrite(PIN_VOLT, LOW);
-
-  Log.notice(F("Main: Tests finished, enter waiting for reset." CR));
-  while (true) delay(sleep);
-#endif  // RUN_HARDWARE_TEST
 }
 
 #endif  // GRAVITYMON

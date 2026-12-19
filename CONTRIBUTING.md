@@ -42,4 +42,14 @@ It's now possible to add new boards to Gravitymon, these will not be tested as p
 * Test and verify
 * Create a PR
 
+#### **Licensing of your contribution**
+
+Gravitymon is available under two licenses, GPL v3 and a commercial license (see `LICENSE` and `LICENSE_COMMERCIAL`). In order to keep that possible, every contribution needs to be usable under both. By opening a pull request you confirm that:
+
+* You have written the contribution yourself, or you have the right to submit it. It does not contain code from a source with a license that is incompatible with the above.
+* You license the contribution under GPL v3, and you allow the maintainer (Magnus) to also distribute it under other licenses, including the commercial license.
+* You keep the copyright to your contribution, and you will be credited in the commit history.
+
+If you can't agree to this, please open a discussion before you start writing code so we can find another way.
+
 Thanks! 

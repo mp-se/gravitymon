@@ -19,22 +19,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  */
-import {
-  Chart,
-  LineController,
-  LineElement,
-  PointElement,
-  LinearScale,
-  CategoryScale,
-  Title,
-  Tooltip,
-  Legend
-} from 'chart.js'
+#ifndef SRC_HWTEST_HPP_
+#define SRC_HWTEST_HPP_
 
-// Only line charts are used anywhere in this app (GravityGraphFragment,
-// FormulaGraphFragment) - registering just what they need instead of
-// 'chart.js/auto' (which pulls in every chart type/scale/plugin) is a
-// meaningful firmware size saving on boards with tight OTA partitions.
-Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Title, Tooltip, Legend)
+#if defined(GRAVITYMON) && defined(RUN_HARDWARE_TEST)
 
-export { Chart }
+// Hardware test used to validate hardware builds (build with RUN_HARDWARE_TEST).
+// Runs without wifi, prints a quality report on the serial console and then
+// repeats the report until the device is reset. This function never returns.
+//
+// Optional build flag: HWTEST_CLASSIFY_SENSOR=1 also identifies the DS18B20
+// clone family. That uses undocumented commands which can change the
+// calibration of clone sensors, so it should not be used on customer sensors.
+void runHardwareTest();
+
+#endif  // GRAVITYMON && RUN_HARDWARE_TEST
+
+#endif  // SRC_HWTEST_HPP_
+
+// EOF

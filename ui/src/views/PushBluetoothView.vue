@@ -47,7 +47,19 @@
           </div>
           <div class="col-md-12">
             <p></p>
+            <p v-if="config.ble_format !== 0" data-test="ble-interval-hint">
+              {{ skipIntervalHint(config.sleep_interval, 0) }}
+            </p>
             <p>{{ t('push_bluetooth.restart_hint') }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <BsInputSwitch
+              v-model="config.send_ble_without_measurement"
+              :label="t('push_bluetooth.send_ble_without_measurement_label')"
+              :help="t('push_bluetooth.send_ble_without_measurement_help')"
+              :disabled="global.disabled32"
+            />
           </div>
         </div>
         <div class="row gy-2">
@@ -87,6 +99,7 @@ import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { validateCurrentForm } from '@mp-se/espframework-ui-components'
 import { global, config } from '@/modules/pinia'
+import { skipIntervalHint } from '@/modules/utils'
 
 const { t } = useI18n()
 

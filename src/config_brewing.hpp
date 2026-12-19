@@ -51,6 +51,7 @@ constexpr auto CONFIG_IGNORE_LOW_ANGLES = "ignore_low_angles";
 constexpr auto CONFIG_BATTERY_SAVING = "battery_saving";
 constexpr auto CONFIG_TEMPSENSOR_RESOLUTION = "tempsensor_resolution";
 constexpr auto CONFIG_FLASH_LOGGING = "flash_logging";
+constexpr auto CONFIG_BREWGRAPH = "brewgraph";
 
 class BrewingConfig : public BaseConfig,
                       public BatteryConfigInterface,
@@ -65,8 +66,10 @@ class BrewingConfig : public BaseConfig,
   float _voltageFactor = 1.74;
 #elif defined(ESP32S2)
   float _voltageFactor = 2.45;
-#elif defined(ESP32S3)
+#elif defined(ESP32S3) && defined(LOLIN_S3_MINI)
   float _voltageFactor = 3.05;
+#elif defined(ESP32S3) &&  defined(WAVESHARE_ESP32S3_ZERO)
+  float _voltageFactor = 2.26;
 #elif defined(ESP32)
   float _voltageFactor = 2.45;
 #else
@@ -97,8 +100,16 @@ class BrewingConfig : public BaseConfig,
 
   int _tempSensorResolution = 9;  // bits
 
+  bool _brewgraph = false;  // true when the BrewGraph promo has been shown
+
  public:
   explicit BrewingConfig(String baseMDNS, String fileName);
+
+  bool isBrewgraph() const { return _brewgraph; }
+  void setBrewgraph(bool b) {
+    _brewgraph = b;
+    _saveNeeded = true;
+  }
 
   bool isWifiDirect() const { return _wifiDirect; }
   void setWifiDirect(bool b) {
@@ -119,12 +130,13 @@ class BrewingConfig : public BaseConfig,
 
   int getSleepInterval() const { return _sleepInterval; }
   void setSleepInterval(int v) {
-    _sleepInterval = v;
-    _saveNeeded = true;
+    if (v > 0) {
+      _sleepInterval = v;
+      _saveNeeded = true;
+    }
   }
   void setSleepInterval(String s) {
-    _sleepInterval = s.toInt();
-    _saveNeeded = true;
+    setSleepInterval(s.toInt());
   }
 
   float getVoltageFactor() const { return _voltageFactor; }

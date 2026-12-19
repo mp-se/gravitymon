@@ -19,6 +19,7 @@ export var configData = {
   gyro_swap_xy: false,
   gyro_filter: false,
   battery_saving: true,
+  disable_led_gravity: false,
   tempsensor_resolution: 9,
   temp_adjustment_value: 0,
   charging_pin_enabled: false,
@@ -71,6 +72,7 @@ export var configData = {
   // Push BLE
   ble_tilt_color: 'pink',
   ble_format: 1,
+  send_ble_without_measurement: false,
   // Gravity - Generic
   gyro_type: 1,
   gravity_formula: '-0.0000047197506*tilt^2+0.0019926321*tilt+0.96079491',
@@ -157,7 +159,13 @@ gravity_unit: 'G',
     az: 0,
     gx: 0,
     gy: 0,
-    gz: 0
+    gz: 0,
+    nx: 0,
+    ny: 0,
+    nz: 0,
+    bx: 0,
+    by: 0,
+    bz: 0
   },
   dark_mode: false,
 }
@@ -223,6 +231,7 @@ export var featureData = {
   hardware: 'ispindel',
   firmware_file: 'firmware.bin',
   registered: true,
+  brewgraph: false,
 
   // Feature flags
   ble: true,

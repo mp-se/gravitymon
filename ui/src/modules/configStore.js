@@ -26,6 +26,9 @@ import { tempToC, tempToF, roundVal } from '@mp-se/espframework-ui-components'
 import { sharedHttpClient as http } from '@mp-se/espframework-ui-components'
 import { resolveMessage } from '@/modules/utils'
 
+// Callbacks that get the full /api/config response after it has been loaded, see registerLoadCallback()
+const loadCallbacks = []
+
 export const useConfigStore = defineStore('config', {
   state: () => {
     return {
@@ -44,6 +47,7 @@ export const useConfigStore = defineStore('config', {
       gyro_swap_xy: false,
       gyro_filter: false,
       battery_saving: false,
+      disable_led_gravity: false,
       tempsensor_resolution: 0,
       temp_adjustment_value: 0, // C or F
       charging_pin_enabled: false,
@@ -100,6 +104,7 @@ export const useConfigStore = defineStore('config', {
       // Push BLE
       ble_tilt_color: '',
       ble_format: 0,
+      send_ble_without_measurement: false,
       // Gravity formula
       gyro_type: 0,
       gravity_formula: '',
@@ -147,6 +152,13 @@ export const useConfigStore = defineStore('config', {
       logInfo('configStore.toJSON()', dest)
       return JSON.stringify(dest, null, 2)
     },
+    // Lets a custom UI handle settings that the standard config does not know about. The callback is
+    // called with (json, store) after each load, with the full response. Adding the values to the
+    // store state, for example with store.$patch(), makes them part of the change detection and
+    // they are sent by saveAll() in the same request as the standard settings.
+    registerLoadCallback(callback) {
+      loadCallbacks.push(callback)
+    },
     async load() {
       global.disabled = true
       logInfo('configStore.load()', 'Fetching /api/config')
@@ -170,6 +182,7 @@ export const useConfigStore = defineStore('config', {
         this.gyro_swap_xy = json.gyro_swap_xy
         this.gyro_filter = json.gyro_filter
         this.battery_saving = json.battery_saving
+        this.disable_led_gravity = json.disable_led_gravity
         this.tempsensor_resolution = json.tempsensor_resolution
         this.temp_adjustment_value = json.temp_adjustment_value
         this.charging_pin_enabled = json.charging_pin_enabled
@@ -226,6 +239,8 @@ export const useConfigStore = defineStore('config', {
         // Push BLE
         this.ble_tilt_color = json.ble_tilt_color
         this.ble_format = json.ble_format
+        this.send_ble_without_measurement =
+          json.send_ble_without_measurement ?? json.always_send_ble ?? false
         // Gravity formula
         this.gravity_formula = json.gravity_formula
         this.gravity_temp_adjustment = json.gravity_temp_adjustment
@@ -235,8 +250,11 @@ export const useConfigStore = defineStore('config', {
         this.formula_calibration_temp = json.formula_calibration_temp
         this.ignore_low_angles = json.ignore_low_angles
         this.formula_calculation_data = json.formula_calculation_data
-        this.gyro_calibration_data = json.gyro_calibration_data
+        // The axis fields are not available in firmware before axis calibration was added
+        this.gyro_calibration_data = { ...{ nx: 0, ny: 0, nz: 0, bx: 0, by: 0, bz: 0 }, ...json.gyro_calibration_data }
         this.dark_mode = json.dark_mode
+
+        loadCallbacks.forEach((callback) => callback(json, this))
 
         this.internal_temp_unit = 'C'
         this.convertTemp()
