@@ -125,10 +125,16 @@ void BrewingWebServer::webHandleFactoryDefaults(
   Log.notice(F("WEB : webServer callback for /api/factory." CR));
   _brewingConfig->saveFileWifiOnly();
   LittleFS.remove(ERR_FILENAME);
+  LittleFS.remove(ERR_FILENAME2);
+  LittleFS.remove(PUSHINT_FILENAME);
 
 #if defined(GRAVITYMON) || defined(GATEWAY)
-  LittleFS.remove("/gravitymon.json.bak");  // Backups from config migration
-  LittleFS.remove("/hardware.json.bak");
+  // Old config files (1.x) and their backups, these contain passwords. The
+  // original is still there if the migration was skipped or failed.
+  LittleFS.remove(CFG_FILENAME_OLD);
+  LittleFS.remove(CFG_FILENAME_OLD_BAK);
+  LittleFS.remove(CFG_FILENAME_HW_OLD);
+  LittleFS.remove(CFG_FILENAME_HW_OLD_BAK);
   LittleFS.remove(TPL_GRAVITY_FNAME_POST);
   LittleFS.remove(TPL_GRAVITY_FNAME_POST2);
   LittleFS.remove(TPL_GRAVITY_FNAME_GET);

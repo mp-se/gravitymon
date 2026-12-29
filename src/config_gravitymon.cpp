@@ -198,8 +198,6 @@ void GravitymonConfig::parseJson(JsonObject& doc) {
 extern const char* CFG_FILENAME;  // Defined in main_gravitymon.cpp
 
 void GravitymonConfig::migrateSettings() {
-  constexpr auto CFG_FILENAME_OLD = "/gravitymon.json";
-
   if (!LittleFS.exists(CFG_FILENAME_OLD)) {
     return;
   }
@@ -233,8 +231,10 @@ void GravitymonConfig::migrateSettings() {
   JsonObject obj = doc.as<JsonObject>();
   JsonObject obj2 = doc2.to<JsonObject>();
 
-  serializeJson(obj, EspSerial);
+#if LOG_LEVEL == 6
+  serializeJson(obj, EspSerial);  // Contains passwords
   EspSerial.print(CR);
+#endif
 
   for (JsonPair kv : obj) {
     String k = kv.key().c_str();
@@ -280,16 +280,14 @@ void GravitymonConfig::migrateSettings() {
 
   if (saveFile()) {
     // Keep the old file as .bak, the migration is lossy
-    LittleFS.remove("/gravitymon.json.bak");
-    LittleFS.rename(CFG_FILENAME_OLD, "/gravitymon.json.bak");
+    LittleFS.remove(CFG_FILENAME_OLD_BAK);
+    LittleFS.rename(CFG_FILENAME_OLD, CFG_FILENAME_OLD_BAK);
   }
 
   Log.notice(F("CFG : Migrated old config /gravitymon.json." CR));
 }
 
 void GravitymonConfig::migrateHwSettings() {
-  constexpr auto CFG_FILENAME_HW_OLD = "/hardware.json";
-
   if (!LittleFS.exists(CFG_FILENAME_HW_OLD)) {
     return;
   }
@@ -315,8 +313,10 @@ void GravitymonConfig::migrateHwSettings() {
   JsonObject obj = doc.as<JsonObject>();
   JsonObject obj2 = doc2.to<JsonObject>();
 
-  serializeJson(obj, EspSerial);
+#if LOG_LEVEL == 6
+  serializeJson(obj, EspSerial);  // Contains passwords
   EspSerial.print(CR);
+#endif
 
   for (JsonPair kv : obj) {
     String k = kv.key().c_str();
@@ -340,8 +340,8 @@ void GravitymonConfig::migrateHwSettings() {
   obj2.clear();
 
   if (saveFile()) {
-    LittleFS.remove("/hardware.json.bak");
-    LittleFS.rename(CFG_FILENAME_HW_OLD, "/hardware.json.bak");
+    LittleFS.remove(CFG_FILENAME_HW_OLD_BAK);
+    LittleFS.rename(CFG_FILENAME_HW_OLD, CFG_FILENAME_HW_OLD_BAK);
   }
 
   Log.notice(F("CFG : Migrated old hw config /hardware.json." CR));

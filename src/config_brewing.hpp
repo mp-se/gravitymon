@@ -31,6 +31,12 @@
 #include <tempsensor.hpp>
 #include <utils.hpp>
 
+// Config files from 1.x, migrated by GravitymonConfig
+constexpr auto CFG_FILENAME_OLD = "/gravitymon.json";
+constexpr auto CFG_FILENAME_OLD_BAK = "/gravitymon.json.bak";
+constexpr auto CFG_FILENAME_HW_OLD = "/hardware.json";
+constexpr auto CFG_FILENAME_HW_OLD_BAK = "/hardware.json.bak";
+
 constexpr auto CONFIG_SKIP_SSL_ON_TEST = "skip_ssl_on_test";
 constexpr auto CONFIG_CONFIG_VER = "config_version";
 constexpr auto CONFIG_TOKEN = "token";

@@ -38,8 +38,6 @@
 #include <pushtarget.hpp>
 #include <templating.hpp>
 
-constexpr auto PUSHINT_FILENAME = "/push.dat";
-
 void PushIntervalTracker::update(const int index, const int defaultValue) {
   if (_counters[index] <= 0)
     _counters[index] = defaultValue;

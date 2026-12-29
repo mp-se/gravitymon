@@ -43,6 +43,8 @@ extern const char iGravityInfluxDbFormat[] PROGMEM;
 extern const char iGravityMqttFormat[] PROGMEM;
 #endif
 
+constexpr auto PUSHINT_FILENAME = "/push.dat";
+
 constexpr auto TPL_TEMP_NULL = "${temp-null}";
 constexpr auto TPL_GRAVITY_NULL = "${gravity-null}";
 constexpr auto TPL_GRAVITY_CORR_NULL = "${corr-gravity-null}";
