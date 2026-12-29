@@ -9,6 +9,7 @@
 
 #include <Arduino.h>
 #include <main.hpp>
+#include <main_gravitymon.hpp>
 #include <helper.hpp>
 #include <AUnit.h>
 #include <config_gravitymon.hpp>
@@ -21,7 +22,7 @@ RunMode runMode = RunMode::measurementMode;
 const char* CFG_FILENAME = "test.cfg";  // Used by config migration
 GravitymonConfig myConfig("test", CFG_FILENAME);
 GyroSensor myGyro(&myConfig);
-BatteryVoltage myBatteryVoltage(&myConfig);
+BatteryVoltage myBatteryVoltage(&myConfig, PIN_VOLT);
 TempSensor myTempSensor(&myConfig, &myGyro);
 
 void setup() {

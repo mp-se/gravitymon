@@ -19,6 +19,8 @@ extern GyroSensor myGyro;
 // detect the installed gyro first since setup() selects the driver from it.
 static bool setupGyro() {
   myConfig.setGyroType(myGyro.detectGyro());
+  // An uncalibrated gyro can be above the default limit without moving
+  myConfig.setGyroSensorMovingThreashold(INT16_MAX);
   return myGyro.setup(GyroMode::GYRO_CONTINUOUS, true);
 }
 

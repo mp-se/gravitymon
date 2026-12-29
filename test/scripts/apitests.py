@@ -1,11 +1,12 @@
-import unittest, requests, json, time, urllib3
+import unittest, requests, json, os, time, urllib3
 
-ver  = "2.0.0"
+ver  = "2.6.0"
 
 # Physical device
-host = "192.168.1.160"
-id = "e18798"
-skipFactory = True # enable when coverate is collected
+# Set HOST and ID (chip id) in the environment, FACTORY=1 also does a factory reset (erases everything except wifi)
+host = os.environ.get("HOST", "192.168.1.160")
+id = os.environ.get("ID", "e18798")
+skipFactory = os.environ.get("FACTORY") != "1"
 debugResult = False
 headers = { "Authorization": "Bearer " + id, "Content-Type": "application/json"}
 
@@ -33,19 +34,21 @@ def do_factory_reset():
         pass # Normal when device resets with async server
     except requests.exceptions.ConnectionError:
         pass # Normal when device resets with async server
+    time.sleep(5)
+    for _ in range(60): # Wait until the device is back on the network
+        try:
+            if requests.get( "http://" + host + "/api/ping", timeout=2 ).status_code == 200:
+                return
+        except requests.exceptions.RequestException:
+            pass
+        time.sleep(1)
 
 
 class API(unittest.TestCase):
 
-    def test_01_factory(self):
-        return
-        do_factory_reset() # Do this to ensure default settings for other tests
-        time.sleep(4)
-
     def test_02_config_default(self):
         if not skipFactory: 
             do_factory_reset()
-            time.sleep(4)
         r = call_api_get( "/api/config" )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
@@ -53,7 +56,7 @@ class API(unittest.TestCase):
 
         # Assume most values are factory default
         self.assertNotEqual(j["mdns"], "empty")
-        self.assertEqual(j["id"], "e18798")
+        self.assertEqual(j["id"], id)
         self.assertEqual(j["ota_url"], "")
         self.assertNotEqual(j["wifi_ssid"], "empty")
         self.assertEqual(j["wifi_ssid2"], "")
@@ -62,18 +65,18 @@ class API(unittest.TestCase):
         self.assertEqual(j["temp_format"], "C")
         self.assertEqual(j["token"], "")
         self.assertEqual(j["token2"], "")
-        self.assertEqual(j["http_push"], "")
-        self.assertEqual(j["http_push_h1"], "Content-Type: application/json")
-        self.assertEqual(j["http_push_h2"], "")
-        self.assertEqual(j["http_push2"], "")
-        self.assertEqual(j["http_push2_h1"], "Content-Type: application/json")
-        self.assertEqual(j["http_push2_h2"], "")
-        self.assertEqual(j["http_push3"], "")
-        self.assertEqual(j["influxdb2_push"], "")
+        self.assertEqual(j["http_post_target"], "")
+        self.assertEqual(j["http_post_header1"], "Content-Type: application/json")
+        self.assertEqual(j["http_post_header2"], "")
+        self.assertEqual(j["http_post2_target"], "")
+        self.assertEqual(j["http_post2_header1"], "Content-Type: application/json")
+        self.assertEqual(j["http_post2_header2"], "")
+        self.assertEqual(j["http_get_target"], "")
+        self.assertEqual(j["influxdb2_target"], "")
         self.assertEqual(j["influxdb2_org"], "")
         self.assertEqual(j["influxdb2_bucket"], "")
-        self.assertEqual(j["influxdb2_auth"], "")
-        self.assertEqual(j["mqtt_push"], "")
+        self.assertEqual(j["influxdb2_token"], "")
+        self.assertEqual(j["mqtt_target"], "")
         self.assertEqual(j["mqtt_port"], 1883)
         self.assertEqual(j["mqtt_user"], "")
         self.assertEqual(j["mqtt_pass"], "")
@@ -81,7 +84,7 @@ class API(unittest.TestCase):
         self.assertNotEqual(j["voltage_factor"], 0)
         self.assertNotEqual(j["voltage_config"], 0)
         self.assertEqual(j["gravity_formula"], "")
-        self.assertEqual(j["gravity_format"], "G")
+        self.assertEqual(j["gravity_unit"], "G")
         self.assertEqual(j["temp_adjustment_value"], 0)
         self.assertEqual(j["gravity_temp_adjustment"], False)
         self.assertEqual(j["gyro_temp"], False)
@@ -94,19 +97,19 @@ class API(unittest.TestCase):
         self.assertEqual(j["gyro_calibration_data"]["gz"], 0)
         self.assertEqual(j["gyro_read_count"], 50)
         self.assertEqual(j["gyro_moving_threashold"], 500)
-        self.assertEqual(j["formula_max_deviation"], 3)
-        self.assertEqual(j["wifi_portal_timeout"], 120)
-        self.assertEqual(j["wifi_connect_timeout"], 20)
+        self.assertEqual(j["formula_max_deviation"], 0.01)
+        self.assertEqual(j["wifi_portal_timeout"], 240)
+        self.assertEqual(j["wifi_connect_timeout"], 30)
         self.assertEqual(j["formula_calibration_temp"], 20)
-        self.assertEqual(j["http_int"], 0)
-        self.assertEqual(j["http_int2"], 0)
-        self.assertEqual(j["http_int3"], 0)
+        self.assertEqual(j["http_post_int"], 0)
+        self.assertEqual(j["http_post2_int"], 0)
+        self.assertEqual(j["http_get_int"], 0)
         self.assertEqual(j["influxdb2_int"], 0)
         self.assertEqual(j["mqtt_int"], 0)
         self.assertEqual(j["tempsensor_resolution"], 9)
         self.assertEqual(j["ignore_low_angles"], False)
         self.assertEqual(j["battery_saving"], True)
-        self.assertEqual(len(j["formula_calculation_data"]), 10)
+        self.assertEqual(len(j["formula_calculation_data"]), 20)
         self.assertEqual(j["formula_calculation_data"][0]["a"], 0)
         self.assertEqual(j["formula_calculation_data"][0]["g"], 1.0)
 
@@ -174,76 +177,76 @@ class API(unittest.TestCase):
         self.assertEqual(j["token2"], "myvalue")
 
     def test_10_config_write_httppush(self):
-        j = { "http_push": "myvalue" }
+        j = { "http_post_target": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push"], "myvalue")
+        self.assertEqual(j["http_post_target"], "myvalue")
 
     def test_11_config_write_httppushheader(self):
-        j = { "http_push_h1": "myvalue" }
+        j = { "http_post_header1": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push_h1"], "myvalue")
+        self.assertEqual(j["http_post_header1"], "myvalue")
 
     def test_12_config_write_httppushheader2(self):
-        j = { "http_push_h2": "myvalue" }
+        j = { "http_post_header2": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push_h2"], "myvalue")
+        self.assertEqual(j["http_post_header2"], "myvalue")
 
     def test_13_config_write_httppush2(self):
-        j = { "http_push2": "myvalue" }
+        j = { "http_post2_target": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push2"], "myvalue")
+        self.assertEqual(j["http_post2_target"], "myvalue")
 
     def test_14_config_write_httppush2header(self):
-        j = { "http_push2_h1": "myvalue" }
+        j = { "http_post2_header1": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push2_h1"], "myvalue")
+        self.assertEqual(j["http_post2_header1"], "myvalue")
 
     def test_15_config_write_httppush2header2(self):
-        j = { "http_push2_h2": "myvalue" }
+        j = { "http_post2_header2": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push2_h2"], "myvalue")
+        self.assertEqual(j["http_post2_header2"], "myvalue")
 
     def test_16_config_write_httppush3(self):
-        j = { "http_push3": "myvalue" }
+        j = { "http_get_target": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_push3"], "myvalue")
+        self.assertEqual(j["http_get_target"], "myvalue")
 
     def test_17_config_write_influxdb2push(self):
-        j = { "influxdb2_push": "myvalue" }
+        j = { "influxdb2_target": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["influxdb2_push"], "myvalue")
+        self.assertEqual(j["influxdb2_target"], "myvalue")
 
     def test_18_config_write_influxdb2org(self):
         j = { "influxdb2_org": "myvalue" }
@@ -264,22 +267,22 @@ class API(unittest.TestCase):
         self.assertEqual(j["influxdb2_bucket"], "myvalue")
 
     def test_20_config_write_influxdb2auth(self):
-        j = { "influxdb2_auth": "myvalue" }
+        j = { "influxdb2_token": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["influxdb2_auth"], "myvalue")
+        self.assertEqual(j["influxdb2_token"], "myvalue")
 
     def test_21_config_write_mqttpush(self):
-        j = { "mqtt_push": "myvalue" }
+        j = { "mqtt_target": "myvalue" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["mqtt_push"], "myvalue")
+        self.assertEqual(j["mqtt_target"], "myvalue")
 
     def test_22_config_write_mqttport(self):
         j = { "mqtt_port": 1138 }
@@ -345,13 +348,13 @@ class API(unittest.TestCase):
         self.assertEqual(j["gravity_formula"], "myvalue")
 
     def test_29_config_write_gravityformat(self):
-        j = { "gravity_format": "P" }
+        j = { "gravity_unit": "P" }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["gravity_format"], "P")
+        self.assertEqual(j["gravity_unit"], "P")
 
     def test_30_config_write_tempadjustmentvalue(self):
         j = { "temp_adjustment_value": 1.12 }
@@ -458,31 +461,31 @@ class API(unittest.TestCase):
         self.assertEqual(round(j["formula_calibration_temp"], 2), 21.2)
 
     def test_41_config_write_inthttp(self):
-        j = { "http_int": 2 }
+        j = { "http_post_int": 2 }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_int"], 2)
+        self.assertEqual(j["http_post_int"], 2)
 
     def test_42_config_write_inthttp2(self):
-        j = { "http_int2": 3 }
+        j = { "http_post2_int": 3 }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_int2"], 3)
+        self.assertEqual(j["http_post2_int"], 3)
 
     def test_43_config_write_inthttp3(self):
-        j = { "http_int3": 4 }
+        j = { "http_get_int": 4 }
         r = call_api_post( "/api/config", j )
         self.assertEqual(r.status_code, 200)
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["http_int3"], 4)
+        self.assertEqual(j["http_get_int"], 4)
 
     def test_44_config_write_intinflux(self):
         j = { "influxdb2_int": 5 }
@@ -536,7 +539,7 @@ class API(unittest.TestCase):
         r = call_api_get( "/api/config" )
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(len(j["formula_calculation_data"]), 10)
+        self.assertEqual(len(j["formula_calculation_data"]), 20) # Always 20 points, the rest are empty
         self.assertEqual(j["formula_calculation_data"][0]["a"], 1)
         self.assertEqual(round(j["formula_calculation_data"][0]["g"]), 1)
         self.assertEqual(j["formula_calculation_data"][1]["a"], 2)
@@ -575,13 +578,9 @@ class API(unittest.TestCase):
 
         # Vales can vary so we just check for the keys
         self.assertEqual(j["id"], id)
-        self.assertNotEqual(j["temp_format"], "X")
-        self.assertNotEqual(j["gravity_format"], "X")
-        self.assertNotEqual(j["app_ver"], "0.0.0")
-        self.assertNotEqual(j["app_build"], "build")
+        self.assertNotEqual(j["temp_unit"], "X")
+        self.assertNotEqual(j["gravity_unit"], "X")
         self.assertNotEqual(j["mdns"], "empty")
-        self.assertNotEqual(j["platform"], "empty")
-        self.assertEqual(j["hardware"], "ispindel")
         self.assertEqual(j["sleep_mode"], False)
         self.assertNotEqual(j["angle"], 45.45)
         self.assertNotEqual(j["gravity"], 1.003)
@@ -590,80 +589,79 @@ class API(unittest.TestCase):
         self.assertNotEqual(j["rssi"], -12)
         self.assertNotEqual(j["wifi_ssid"], 1.2)
         self.assertEqual(j["ispindel_config"], False)
-        self.assertNotEqual(j["runtime_average"], 12.2)
-        self.assertEqual(j["self_check"]["battery_level"], False)
-        self.assertEqual(j["self_check"]["temp_connected"], False)
-        self.assertEqual(j["self_check"]["gravity_formula"], False)
-        self.assertEqual(j["self_check"]["gyro_calibration"], False)
-        self.assertEqual(j["self_check"]["gyro_connected"], False)
-        self.assertEqual(j["self_check"]["push_targets"], False)
+        self.assertIn("battery_level", j["self_check"]) # Depends on the hardware and settings
+        self.assertIn("temp_connected", j["self_check"]) # Depends on the hardware and settings
+        self.assertIn("gravity_formula", j["self_check"]) # Depends on the hardware and settings
+        self.assertIn("gyro_calibration", j["self_check"]) # Depends on the hardware and settings
+        self.assertIn("gyro_connected", j["self_check"]) # Depends on the hardware and settings
+        self.assertIn("push_targets", j["self_check"]) # Depends on the hardware and settings
  
     def test_51_format_read(self):
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
         self.assertEqual(r.status_code, 200)
 
-        self.assertNotEqual(j["http_format"], "empty")
-        self.assertNotEqual(j["http_format2"], "empty")
-        self.assertNotEqual(j["http_format3"], "empty")
-        self.assertNotEqual(j["influxdb2_format"], "empty")
-        self.assertNotEqual(j["mqtt_format"], "empty")
+        self.assertNotEqual(j["http_post_format_gravity"], "empty")
+        self.assertNotEqual(j["http_post2_format_gravity"], "empty")
+        self.assertNotEqual(j["http_get_format_gravity"], "empty")
+        self.assertNotEqual(j["influxdb2_format_gravity"], "empty")
+        self.assertNotEqual(j["mqtt_format_gravity"], "empty")
 
     def test_52_format_writehttp(self):
-        j = { "http_format": "hello1"}
-        r = call_api_post( "/api/config/format", j )
+        j = { "http_post_format_gravity": "hello1"}
+        r = call_api_post( "/api/format", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
 
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
-        self.assertEqual(j["http_format"], "hello1")
+        self.assertEqual(j["http_post_format_gravity"], "hello1")
 
     def test_53_format_writehttp2(self):
-        j = { "http_format2": "hello2"}
-        r = call_api_post( "/api/config/format", j )
+        j = { "http_post2_format_gravity": "hello2"}
+        r = call_api_post( "/api/format", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
 
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
-        self.assertEqual(j["http_format2"], "hello2")
+        self.assertEqual(j["http_post2_format_gravity"], "hello2")
 
     def test_54_format_writehttp3(self):
-        j = { "http_format3": "hello3"}
-        r = call_api_post( "/api/config/format", j )
+        j = { "http_get_format_gravity": "hello3"}
+        r = call_api_post( "/api/format", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
 
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
-        self.assertEqual(j["http_format3"], "hello3")
+        self.assertEqual(j["http_get_format_gravity"], "hello3")
 
     def test_55_format_writeinfluxdb2(self):
-        j = { "influxdb2_format": "hello4"}
-        r = call_api_post( "/api/config/format", j )
+        j = { "influxdb2_format_gravity": "hello4"}
+        r = call_api_post( "/api/format", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
 
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
-        self.assertEqual(j["influxdb2_format"], "hello4")
+        self.assertEqual(j["influxdb2_format_gravity"], "hello4")
 
     def test_56_format_writemqtt(self):
-        j = { "mqtt_format": "hello5"}
-        r = call_api_post( "/api/config/format", j )
+        j = { "mqtt_format_gravity": "hello5"}
+        r = call_api_post( "/api/format", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
 
-        r = call_api_get( "/api/config/format" )
+        r = call_api_get( "/api/format" )
         if debugResult: print(r.text)
         j = json.loads(r.text)
-        self.assertEqual(j["mqtt_format"], "hello5")
+        self.assertEqual(j["mqtt_format_gravity"], "hello5")
 
     def test_57_calibration(self):
         r = call_api_get( "/api/calibrate" )
@@ -681,14 +679,14 @@ class API(unittest.TestCase):
         self.assertNotEqual(j["message"], "")
 
     def test_58_testpush(self):
-        j = {"push_format": "http_format" }
-        r = call_api_post( "/api/test/push", j )
+        j = {"push_format": "http_post_format_gravity" }
+        r = call_api_post( "/api/push", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
         self.assertEqual(j["success"], True)
         self.assertNotEqual(j["message"], "")
-        r = call_api_get( "/api/test/push/status" )
+        r = call_api_get( "/api/push/status" )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
@@ -698,27 +696,27 @@ class API(unittest.TestCase):
 
     def test_59_config_sleepmode(self):
         j = { "sleep_mode": True }
-        r = call_api_post( "/api/config/sleepmode", j )
+        r = call_api_post( "/api/sleepmode", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
         self.assertEqual(j["sleep_mode"], True)
 
         j = { "sleep_mode": False }
-        r = call_api_post( "/api/config/sleepmode", j )
+        r = call_api_post( "/api/sleepmode", j )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
         self.assertEqual(j["sleep_mode"], False)
 
     def test_60_wifiscan(self):
-        r = call_api_get( "/api/wifi/scan" )
+        r = call_api_get( "/api/wifi" )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
         self.assertEqual(j["success"], True)
         self.assertNotEqual(j["message"], "")
-        r = call_api_get( "/api/wifi/scan/status" )
+        r = call_api_get( "/api/wifi/status" )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
@@ -747,14 +745,13 @@ class API(unittest.TestCase):
         j = json.loads(r.text)
         self.assertEqual(j["token"], id)
       
-    def test_63_createformula(self):
-        r = call_api_get( "/api/formula" )
+    def test_63_feature(self):
+        r = call_api_get( "/api/feature" )
         if debugResult: print(r.text)
         self.assertEqual(r.status_code, 200)
         j = json.loads(r.text)
-        self.assertEqual(j["success"], True)
-        self.assertNotEqual(j["message"], "")
-        self.assertNotEqual(j["gravity_formula"], "")
-               
+        self.assertNotEqual(j["app_ver"], "0.0.0")
+        self.assertNotEqual(j["platform"], "")
+
 if __name__ == '__main__':
     unittest.main()

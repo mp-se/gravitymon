@@ -16,7 +16,13 @@ extern GravitymonConfig myConfig;
 test(config_defaultValues) {
   float f = 4.15;
   assertEqual(myConfig.getVoltageConfig(), f);
+#if defined(ESP8266)
   f = 1.59;
+#elif defined(LOLIN_C3_MINI)
+  f = 2.55;
+#else
+  f = 2.45;
+#endif
   assertEqual(myConfig.getVoltageFactor(), f);
 
   assertEqual(myConfig.getTempFormat(), 'C');
@@ -36,7 +42,7 @@ test(config_defaultValues) {
 
   assertEqual(myConfig.isWifiDirect(), false);
   assertEqual(myConfig.getWifiConnectionTimeout(), 30);
-  assertEqual(myConfig.getWifiPortalTimeout(), 120);
+  assertEqual(myConfig.getWifiPortalTimeout(), 240);
 }
 
 test(config_tempFormat) {

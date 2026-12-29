@@ -143,7 +143,7 @@ test(template_applyTemplate7) {
   String s = e.create(tpl);
 
   // When run using charger the level should be 100%
-  String v = "4.20-100";
+  String v = "4.20-100.00";
   assertEqual(s, v);
 }
 
