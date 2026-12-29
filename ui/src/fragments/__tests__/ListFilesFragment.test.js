@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import ListFilesFragment from '../ListFilesFragment.vue'
 import { createPinia, setActivePinia } from 'pinia'
@@ -600,5 +600,62 @@ describe('ListFilesFragment (SD type)', () => {
     const wrapper = mountSd()
     await wrapper.vm.viewFile('/sd/config.json')
     expect(http.request).toHaveBeenCalledWith('sd/sd/config.json', expect.any(Object))
+  })
+})
+
+describe('ListFilesFragment copy to clipboard', () => {
+  const setClipboard = (value) =>
+    Object.defineProperty(navigator, 'clipboard', { value, configurable: true })
+
+  const mountWithFile = async () => {
+    http.filesystemRequest.mockResolvedValue({ success: true, text: '{"key":"value"}' })
+    const wrapper = mount(ListFilesFragment, {
+      props: { type: 'fs' },
+      global: { stubs: { BsProgress: true } }
+    })
+    await wrapper.vm.viewFile('/test.json')
+    return wrapper
+  }
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  afterEach(() => {
+    delete navigator.clipboard
+    delete document.execCommand
+  })
+
+  it('uses the clipboard API when it exists', async () => {
+    const writeText = vi.fn().mockResolvedValue()
+    setClipboard({ writeText })
+    const wrapper = await mountWithFile()
+    await wrapper.vm.copyFileData()
+    expect(writeText).toHaveBeenCalledWith('{"key":"value"}')
+    expect(wrapper.vm.copied).toBe(true)
+  })
+
+  it('copies the raw text over http, where the clipboard API is missing', async () => {
+    setClipboard(undefined)
+    let selected = null
+    document.execCommand = vi.fn(() => {
+      selected = document.querySelector('textarea').value
+      return true
+    })
+    const wrapper = await mountWithFile()
+    await wrapper.vm.copyFileData()
+    expect(document.execCommand).toHaveBeenCalledWith('copy')
+    expect(selected).toBe('{"key":"value"}')
+    expect(wrapper.vm.copied).toBe(true)
+    expect(document.querySelector('textarea')).toBeNull()
+  })
+
+  it('does not report success when the browser refuses to copy', async () => {
+    setClipboard(undefined)
+    document.execCommand = vi.fn(() => false)
+    const wrapper = await mountWithFile()
+    await wrapper.vm.copyFileData()
+    expect(wrapper.vm.copied).toBe(false)
+    expect(document.querySelector('textarea')).toBeNull()
   })
 })

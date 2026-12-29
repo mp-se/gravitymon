@@ -333,9 +333,25 @@ const viewFile = async (f) => {
   }
 }
 
+// The clipboard API only exists on https pages (and localhost), the device uses http
+const copyText = async (text) => {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text)
+
+  const area = document.createElement('textarea')
+  area.value = text
+  area.readOnly = true
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  const ok = document.execCommand('copy')
+  area.remove()
+  if (!ok) throw new Error('Copy is not supported by the browser')
+}
+
 const copyFileData = async () => {
   try {
-    await navigator.clipboard.writeText(fileText.value)
+    await copyText(fileText.value)
     copied.value = true
     setTimeout(() => (copied.value = false), 2000)
   } catch (error) {
