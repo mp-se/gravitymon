@@ -87,7 +87,10 @@ typedef struct state {
 static te_expr *new_expr(const int type, const te_expr *parameters[]) {
     const int arity = ARITY(type);
     const int psize = sizeof(void*) * arity;
-    const int size = (sizeof(te_expr) - sizeof(void*)) + psize + (IS_CLOSURE(type) ? sizeof(void*) : 0);
+    int size = (sizeof(te_expr) - sizeof(void*)) + psize + (IS_CLOSURE(type) ? sizeof(void*) : 0);
+    /* Local change (CVE-2026-88355): nodes without parameters were allocated smaller than
+       sizeof(te_expr), always allocate the full struct. */
+    if (size < (int)sizeof(te_expr)) size = (int)sizeof(te_expr);
     te_expr *ret = malloc(size);
     CHECK_NULL(ret);
 
