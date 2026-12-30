@@ -22,6 +22,9 @@ New features
 - Added protection for firmware updates. The firmware file is now checked before it is flashed, both in the web UI (before the upload starts) and on the device (the first bytes of the upload). A file that is not a firmware image, is built for another chip, or has a different file name than the one the device reports is rejected.
 - Added automatic rollback on ESP32 targets. If a newly flashed firmware crashes or hangs and never reports that it works, the device restarts into the previous working firmware after a few attempts. Rollback only works for updates made to a version that includes this feature, so the first update to this version is not protected. A firmware that fails before the startup code runs can only be recovered by flashing the device again.
 - Added a hardware test firmware (``gravity-hw-*`` targets, binaries in ``bin/hw-test/``) for checking a newly built device. It runs without WiFi, tests the gyro, temperature sensor, battery, file system and chip, and prints a PASS/FAIL report on the serial console (115200 baud).
+- Added a button to copy the content of a file in the file viewer.
+- Added the token field to the pages for the HTTP targets, so it can be changed where it is used.
+- ESP32: If the wifi connection is lost in configuration mode the device connects again after 30 seconds. Before it could stay offline until it was restarted.
 - BLE and charging pin settings are no longer compiled into the ESP8266 firmware to reduce memory usage (about 120 bytes RAM and 480 bytes flash). They are only available on ESP32 targets.
 
 Bugs fixed
@@ -31,6 +34,10 @@ Bugs fixed
 - After a successful migration the old files are now renamed to ``/gravitymon.json.bak`` and ``/hardware.json.bak`` instead of being deleted, so the original settings can be downloaded and checked from the file list in the UI. The backups are removed by a factory reset.
 - The confirmation dialogs in the UI (for example when deleting a file) did not open since the Bootstrap script was replaced with a smaller version, which meant that no delete command was sent. The dialogs now work again.
 - The help texts on the input fields in the UI were not shown, they are now displayed as tooltips.
+- A factory reset now also removes the error log, the counters for the push intervals and old configuration files. The wifi settings are kept.
+- Passwords and tokens (configuration file, HTTP headers and the password of the wifi access point) are no longer written to the log in normal builds.
+- ESP32: A server that accepts the connection but never answers on https no longer blocks the device for a long time, it gives up after the *Push timeout*.
+- Fixed a memory error in the library that calculates the gravity formula (tinyexpr, CVE-2026-88355).
 
 v2.5.0
 ======
