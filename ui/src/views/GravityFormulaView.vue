@@ -234,7 +234,7 @@ import FormulaFragment from '@/fragments/FormulaFragment.vue'
 import FormulaGraphFragment from '@/fragments/FormulaGraphFragment.vue'
 import FormulaTableFragment from '@/fragments/FormulaTableFragment.vue'
 import { PolynomialRegression } from '@/modules/polynomialRegression'
-import { validateFormula, calculate } from '@/modules/formula'
+import { validateFormula, calculate, getFormulaPoints } from '@/modules/formula'
 import { gravityToSG } from '@mp-se/espframework-ui-components'
 import { useTimers } from '@mp-se/espframework-ui-components'
 
@@ -307,20 +307,14 @@ const createFormula = () => {
   formulaOptions.value = []
   formulaOutput.value = 3
 
-  var x = [],
-    y = [],
-    res = { 1: '', 2: '', 3: '', 4: '' }
+  const points = getFormulaPoints()
+  const x = points.map((d) => d.a)
+  const y = points.map((d) => (config.gravity_unit == 'P' ? gravityToSG(d.g) : d.g))
+  const distinctAngles = new Set(x).size
+  const res = { 1: '', 2: '', 3: '', 4: '' }
 
-  for (let i = 0; i < config.formula_calculation_data.length; i++) {
-    x.push(config.formula_calculation_data[i].a)
-    y.push(
-      config.gravity_unit == 'P'
-        ? gravityToSG(config.formula_calculation_data[i].g)
-        : config.formula_calculation_data[i].g
-    )
-  }
-
-  for (var i = 1; i < 5; i++) {
+  // A polynomial of order i needs at least i + 1 distinct angles
+  for (let i = 1; i < 5 && i < distinctAngles; i++) {
     const regression = new PolynomialRegression(x, y, i)
 
     let f = regression.toString(noDecimals.value)

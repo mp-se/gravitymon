@@ -33,6 +33,11 @@ describe('formula.js', () => {
       expect(formula.calculate('0.5 * tilt + 0.1', 2)).toBe(1.1)
     })
 
+    it('evaluates tilt^4', () => {
+      expect(formula.calculate('tilt^4', 3)).toBe(81)
+      expect(formula.calculate('2*tilt^4-tilt^3+tilt^2-tilt+1', 2)).toBe(27)
+    })
+
     it('evaluates tilt^2 and tilt^3', () => {
       // tilt^2 = 3*3 = 9
       expect(formula.calculate('tilt^2', 3)).toBe(9)
@@ -74,6 +79,23 @@ describe('formula.js', () => {
       expect(formula.validateFormula('tilt/2500 + 1.0')).toBe(false)
 
       config.formula_max_deviation = 0.05
+      expect(formula.validateFormula('tilt/2500 + 1.0')).toBe(true)
+    })
+
+    it('skips unused rows and accepts numeric strings', () => {
+      config.formula_calculation_data = [
+        { a: 0, g: 0 },
+        { a: 0, g: 1 },
+        { a: 25, g: 1.01 },
+        { a: '50', g: '1.02' },
+        { a: '', g: '' },
+        { a: '', g: 1.05 },
+        { a: 60, g: '' }
+      ]
+      expect(formula.getFormulaPoints()).toEqual([
+        { a: 25, g: 1.01 },
+        { a: 50, g: 1.02 }
+      ])
       expect(formula.validateFormula('tilt/2500 + 1.0')).toBe(true)
     })
 

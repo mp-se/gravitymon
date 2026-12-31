@@ -569,6 +569,95 @@ describe('GravityFormulaView (action tests)', () => {
     expect(wrapper.vm.expressions).not.toBeNull()
   })
 
+  it('createFormula handles cleared input fields and too few points', async () => {
+    const { createTestingPinia } = await import('../../tests/testUtils')
+    const { mount } = await import('@vue/test-utils')
+    const { default: GravityFormulaView } = await import('../GravityFormulaView.vue')
+    const { config } = await import('@/modules/pinia')
+    const { validateCurrentForm } = await import('@mp-se/espframework-ui-components')
+
+    vi.mocked(validateCurrentForm).mockReturnValue(true)
+    config.gravity_unit = 'G'
+    config.formula_calculation_data = [
+      { a: 20, g: 1.0 },
+      { a: 30, g: 1.05 },
+      { a: 40, g: 1.1 },
+      { a: '', g: '' }
+    ]
+
+    const wrapper = mount(GravityFormulaView, {
+      global: { plugins: [createTestingPinia()], stubs }
+    })
+    await wrapper.vm.createFormula()
+    expect(wrapper.vm.formulaOptions.length).toBeGreaterThan(0)
+    expect(wrapper.vm.expressions.slice(2)).toEqual(['', ''])
+
+    config.formula_calculation_data = [{ a: '', g: '' }]
+    await wrapper.vm.createFormula()
+    expect(wrapper.vm.expressions).toEqual(['', '', '', ''])
+  })
+
+  it.each([0, 1])('createFormula ignores unused rows with angle 0 and gravity %d', async (g) => {
+    const { createTestingPinia } = await import('../../tests/testUtils')
+    const { mount } = await import('@vue/test-utils')
+    const { default: GravityFormulaView } = await import('../GravityFormulaView.vue')
+    const { config } = await import('@/modules/pinia')
+    const { validateCurrentForm } = await import('@mp-se/espframework-ui-components')
+    const { calculate } = await import('@/modules/formula')
+
+    vi.mocked(validateCurrentForm).mockReturnValue(true)
+    const savedDeviation = config.formula_max_deviation
+    config.gravity_unit = 'G'
+    config.formula_max_deviation = 0.005
+    const used = [
+      { a: 27.53, g: 1 },
+      { a: 41.7, g: 1.025 },
+      { a: 64.12, g: 1.051 },
+      { a: 74.19, g: 1.066 }
+    ]
+    config.formula_calculation_data = [...used, ...Array.from({ length: 16 }, () => ({ a: 0, g }))]
+
+    const wrapper = mount(GravityFormulaView, {
+      global: { plugins: [createTestingPinia()], stubs }
+    })
+    await wrapper.vm.createFormula()
+
+    expect(wrapper.vm.formulaOptions).toHaveLength(3)
+    wrapper.vm.formulaOptions.forEach((o) =>
+      used.forEach((d) => expect(Math.abs(calculate(o.value, d.a) - d.g)).toBeLessThan(0.005))
+    )
+    config.formula_max_deviation = savedDeviation
+  })
+
+  it('createFormula creates all four orders with five points', async () => {
+    const { createTestingPinia } = await import('../../tests/testUtils')
+    const { mount } = await import('@vue/test-utils')
+    const { default: GravityFormulaView } = await import('../GravityFormulaView.vue')
+    const { config } = await import('@/modules/pinia')
+    const { validateCurrentForm } = await import('@mp-se/espframework-ui-components')
+
+    vi.mocked(validateCurrentForm).mockReturnValue(true)
+    const savedDeviation = config.formula_max_deviation
+    config.gravity_unit = 'G'
+    config.formula_max_deviation = 0.01
+    config.formula_calculation_data = [
+      { a: 27.53, g: 1 },
+      { a: 41.7, g: 1.025 },
+      { a: 55, g: 1.04 },
+      { a: 64.12, g: 1.051 },
+      { a: 74.19, g: 1.066 }
+    ]
+
+    const wrapper = mount(GravityFormulaView, {
+      global: { plugins: [createTestingPinia()], stubs }
+    })
+    await wrapper.vm.createFormula()
+
+    expect(wrapper.vm.formulaOptions).toHaveLength(4)
+    expect(wrapper.vm.expressions[3]).toContain('tilt^4')
+    config.formula_max_deviation = savedDeviation
+  })
+
   it('createFormula returns early if form validation fails', async () => {
     const { createTestingPinia } = await import('../../tests/testUtils')
     const { mount } = await import('@vue/test-utils')

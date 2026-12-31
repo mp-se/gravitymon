@@ -39,7 +39,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { config } from '@/modules/pinia'
-import { evaluateFormula } from '@/modules/formula'
+import { evaluateFormula, getFormulaPoints } from '@/modules/formula'
 import LineChart from '@/components/LineChart.vue'
 
 const { t } = useI18n()
@@ -72,13 +72,9 @@ onMounted(() => {
   let data = config.formula_calculation_data
   data.sort((a, b) => (a.a == 0 ? 100 : a.a - b.a))
 
-  for (let i = 0; i < data.length; i++) {
-    if (data[i].a > 0)
-      chartDataForm.value.push({
-        x: data[i].a,
-        y: data[i].g
-      })
-  }
+  getFormulaPoints().forEach((d) => {
+    if (d.a > 0) chartDataForm.value.push({ x: d.a, y: d.g })
+  })
 })
 </script>
 

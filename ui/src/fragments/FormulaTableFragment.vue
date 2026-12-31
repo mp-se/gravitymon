@@ -65,8 +65,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { config } from '@/modules/pinia'
-import { calculate } from '@/modules/formula'
+import { calculate, getFormulaPoints } from '@/modules/formula'
 
 const { t } = useI18n()
 
@@ -87,7 +86,7 @@ onMounted(() => {
     return
   }
 
-  config.formula_calculation_data.forEach((d) => {
+  getFormulaPoints().forEach((d) => {
     if (d.a > 0) {
       const o1 = calculate(expressions.value[0] || '', d.a)
       const o2 = calculate(expressions.value[1] || '', d.a)

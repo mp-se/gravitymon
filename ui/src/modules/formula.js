@@ -23,9 +23,20 @@ import { config } from '@/modules/pinia'
 import { logError, logDebug } from '@mp-se/espframework-ui-components'
 import { gravityToPlato } from '@mp-se/espframework-ui-components'
 
+// Calibration points as numbers. Unused rows are skipped: angle 0, or a cleared input field (stored as '' by v-model).
+export function getFormulaPoints() {
+  const isNumeric = (v) => v !== '' && v !== null && Number.isFinite(Number(v))
+
+  return config.formula_calculation_data
+    .filter((d) => isNumeric(d.a) && isNumeric(d.g))
+    .map((d) => ({ a: Number(d.a), g: Number(d.g) }))
+    .filter((d) => d.a > 0)
+}
+
 function applyValuesToFormula(formula, tilt) {
   let angle = tilt.toFixed(3)
   let f = formula
+  f = f.replaceAll('tilt^4', angle + '*' + angle + '*' + angle + '*' + angle)
   f = f.replaceAll('tilt^3', angle + '*' + angle + '*' + angle)
   f = f.replaceAll('tilt^2', angle + '*' + angle)
   f = f.replaceAll('tilt', angle)
@@ -63,7 +74,7 @@ export function evaluateFormula(formula) {
 export function validateFormula(formula) {
   var result = true
 
-  config.formula_calculation_data.forEach((d) => {
+  getFormulaPoints().forEach((d) => {
     let f = applyValuesToFormula(formula, d.a)
 
     try {

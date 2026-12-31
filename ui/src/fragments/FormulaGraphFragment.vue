@@ -38,9 +38,8 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { config } from '@/modules/pinia'
 import { logError } from '@mp-se/espframework-ui-components'
-import { evaluateFormula } from '@/modules/formula'
+import { evaluateFormula, getFormulaPoints } from '@/modules/formula'
 import LineChart from '@/components/LineChart.vue'
 
 const { t } = useI18n()
@@ -134,13 +133,9 @@ onMounted(() => {
     dataSetChart.value.datasets[4].hidden = true
   }
 
-  for (let i = 0; i < config.formula_calculation_data.length; i++) {
-    if (config.formula_calculation_data[i].a > 0)
-      chartDataForm.value.push({
-        x: config.formula_calculation_data[i].a,
-        y: config.formula_calculation_data[i].g
-      })
-  }
+  getFormulaPoints().forEach((d) => {
+    if (d.a > 0) chartDataForm.value.push({ x: d.a, y: d.g })
+  })
 })
 </script>
 

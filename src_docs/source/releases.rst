@@ -38,6 +38,8 @@ Bugs fixed
 - Passwords and tokens (configuration file, HTTP headers and the password of the wifi access point) are no longer written to the log in normal builds.
 - ESP32: A server that accepts the connection but never answers on https no longer blocks the device for a long time, it gives up after the *Push timeout*.
 - Fixed a memory error in the library that calculates the gravity formula (tinyexpr, CVE-2026-88355).
+- *Create formula* now ignores rows that are not used (angle 0 or an empty field). Before, an empty field stopped the function without a message, and rows with 0 for both angle and gravity were used as measurements, so all formulas could be rejected.
+- *Create formula* can now create formulas of order 4, this needs at least 5 points with different angles. Before, these formulas were calculated wrong in the UI and rejected.
 
 v2.5.0
 ======
