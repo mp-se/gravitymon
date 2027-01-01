@@ -343,6 +343,27 @@ You need to enter the Token found in brewspy. The field is found under the field
    http://brew-spy.com/api/ispindel
 
 
+BeerCraft
++++++++++
+
+`BeerCraft <https://beercraft.app>`_ is homebrewing software for recipes, brew logs and inventory. Readings from Gravitymon 
+are added to the fermentation chart of your batch. Receiving device data requires a BeerCraft Pro subscription (there is a free trial).
+
+In BeerCraft go to **Settings > Hydrometers**, select **Add a hydrometer**, choose **Other** and copy the address that is shown (it's only shown once).
+
+:bdg-primary:`Endpoint: HTTP POST`
+
+.. code-block::
+
+   https://api.beercraft.app/v1/ingest/<your-token>/
+
+Under the Gravitymon configuration menu **Push-Targets** select **HTTP-Post** and enter the address into the **HTTP URL** field. 
+Select **BrewFatherCustom** under **Predefined formats** and **JSON data** under **Predefined headers**.
+
+.. note::
+  BeerCraft only accepts HTTPS, so keep the ``https://`` prefix.
+
+
 Thingspeak
 ++++++++++
 
