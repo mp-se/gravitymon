@@ -5,6 +5,34 @@ Service Integration
 
 This chapter contains a list of targets and what configuration is needed to interact with them.
 
+BrewGraph
++++++++++
+
+`BrewGraph <https://www.brewgraph.com>`_ is a service for collecting and graphing your brewing data, made by the same author as GravityMon.
+It can be self hosted for free or used as a hosted service. The hosted version is a free beta that is currently invite-only, with a waitlist.
+
+Add a Gravitymon device in BrewGraph under **Devices** and copy the device token that is shown (it's only shown once).
+
+:bdg-primary:`Endpoint: HTTP POST`
+
+.. code-block::
+
+   http://ingest.brewgraph.com/ingest/gravitymon
+
+For the hosted version, select **BrewGraph gravity** under **Predefined URLs** to fill in this address. If you are self hosting, replace
+``ingest.brewgraph.com`` with the address of your own server.
+
+- Enter the device token in the **Token 1** field
+- Select **JSON data** under **Predefined headers**
+- Use the default format template, or select **GravityMon v2** under **Predefined formats**
+
+.. note::
+  The free plan on the hosted version accepts one reading every 900 seconds, so set the sleep interval to at least ``900``. Readings that are
+  sent more often are rejected with the HTTP error 429. There is no such limit when self hosting.
+
+Documentation on this can be found under `BrewGraph GravityMon setup <https://www.brewgraph.com/docs/devices/gravitymon.html>`_
+
+
 Brewfather
 ++++++++++
 
