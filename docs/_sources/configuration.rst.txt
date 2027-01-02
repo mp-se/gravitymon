@@ -6,12 +6,13 @@ Configuration
 In the ``measurement mode`` the UI is not enabled and the device will go into deep sleep once the sensors has 
 been read and data has been transmitted.
 
-The device can operate in modes and must be in ``configuration mode`` in order for the web 
-server to be active. The device (esp) LED will flash slowly or show blue color when the device 
-is in ``configuration mode``. 
+The device can operate in modes and must be in ``configuration mode`` in order for the web
+server to be active. The device (esp) LED will flash slowly or show blue color when the device
+is in ``configuration mode``.
 
-If the LED is constant or show white color then the device is in ``wifi setup mode`` where access is done through 
-the Access Point provided by the software. It can also be triggered when pressing the reset button multiple times. 
+If the LED flashes fast or show red color then the device is in ``wifi setup mode`` where access is done through
+the Access Point provided by the software. The same indication is used if the device fails to connect to wifi in
+``configuration mode``. See :ref:`led-indication` for all LED states. It can also be triggered when pressing the reset button multiple times. 
 This mode is only used for configuring the wifi settings since sensors are not active in this mode. It can also 
 be used as a failsafe mode if the sensors cause startup issues.
 
@@ -70,7 +71,7 @@ Device
 ======
 
 Device - Settings
-+++++++++++++++++
+++++++++++++++++++
 
 .. image:: images/ui-device-settings.png
   :width: 800
@@ -145,7 +146,7 @@ Device - Settings
   Opens a dialog and allows the user to see the data beeing sent and confirm sending it to the data collection service.
 
 Device - Hardware
-+++++++++++++++++
+------------------
 
 .. image:: images/ui-device-hardware.png
   :width: 800
@@ -176,7 +177,12 @@ Device - Hardware
 
 * **Battery saving:**
 
-  If this option is checked the sleep interval will be changed to 1 hour when battery drops below 20%. Default = on. 
+  If this option is checked the sleep interval will be changed to 1 hour when estimated battery charge drops below 30%. Default = on.
+
+* **Disable LED in gravity mode:**
+
+  When enabled the LED is kept off while the device is in gravity mode (measuring and pushing data) to save battery. The LED is
+  still used in configuration mode and wifi setup mode. Default = off. See :ref:`led-indication`.
 
 * **DS18B20 Resolution:**
 
@@ -224,7 +230,45 @@ or 15 seconds for the gyro.
 
 * **Calibration values:** 
 
-  These are calibration data for the gyro. Place the device flat on a table and press the button to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt.
+  These are calibration data for the gyro, applies to MPU-6050/6500. Place the device flat on a table and press **Calibrate gyro** to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt. Use **Clear gyro calibration** to remove the values, this will also remove the axis calibration.
+
+  The ICM-42670-P is calibrated from the factory so no calibration is needed, the page will show this instead of the values.
+
+* **Axis calibration:**
+
+  The gyro is never mounted perfectly straight inside the case, and the device is round so there is no defined
+  position when it is placed on a table. The result is that the angle depends on how the device is rolled, a
+  sensor that is mounted 2.5 degrees off will show angles that differ 5 degrees between two positions that are
+  half a turn apart. The axis calibration finds the long axis of the case as seen by the gyro and the bias
+  of the accelerometer, the angle is then calculated for the case and not for the gyro so it will be
+  the same regardless of how the device is rolled. This is optional and works with all gyro types.
+
+  The device can also roll in the fermenter during fermentation, for example when krausen or CO2 bubbles stick to
+  it or when the wort is moving. Without the axis calibration the reported angle then changes even though the
+  real tilt is the same. In one test with four readings a quarter of a turn apart the variation went from 13.6 to
+  0.9 degrees after the calibration.
+
+  For the MPU-6050/6500, do the normal gyro calibration first, the axis calibration cannot be used before that.
+  Running the gyro calibration again will remove the axis calibration. Press **Calibrate gyro axis** to start the
+  guide, it has three steps:
+
+  1. **Level positions:** Place the device on a flat and level table, wait until it is still and press
+     **Take reading**. Roll the device about a quarter of a turn around its long axis and take another reading.
+     Repeat until there are at least 4 readings that cover a full turn (3 is the minimum).
+  2. **Reverse direction (optional):** Turn the device around so it points in the opposite direction and take a
+     few more readings. A table that is not level will add its slope as a constant offset to the angle, with these
+     readings the slope is measured and removed. This step can be skipped.
+  3. **Result:** The table shows the angle for each reading with and without the calibration. The variation in angle
+     should be close to zero after the calibration. Press **Done** and then **Save** on the page to store it on
+     the device.
+
+  Use **Clear gyro axis calibration** to remove the axis calibration, the angle is then calculated as before.
+
+  .. warning::
+
+    The axis calibration changes the angles that the device reports, also the angle where the device floats at rest.
+    It is recommended to create the gravity formula again after the axis calibration has been made, changed or
+    cleared, otherwise the gravity can be off.
 
 Device - WIFI
 +++++++++++++
@@ -411,8 +455,8 @@ Push - Settings
 
   How long the device will wait for a connection accept from the remote service.
 
-Push - Wifi Direct
-++++++++++++++++++
+Push - Wi-Fi Direct
++++++++++++++++++++
 
 .. image:: images/ui-push-wifi-direct.png
   :width: 800
@@ -420,7 +464,7 @@ Push - Wifi Direct
 
 * **WIFI Direct SSID:** 
 
-  This WIFI SSID will be used during gravity mode to send data to the GravityMon Gateway.
+  This Wi-Fi SSID is used during gravity mode to send data to a configured receiver.
 
   .. note::
 
@@ -429,15 +473,15 @@ Push - Wifi Direct
 
 * **WIFI Direct Password:** 
 
-  This WIFI Password will be used during gravity mode to send data to the GravityMon Gateway.
+  This Wi-Fi password is used during gravity mode to connect to the receiver access point.
 
 * **Use WIFI Direct in gravity mode:** 
 
-  Enabling this feature will disable all other push target settings and data will be sent to the gateway in a pre-defined format (iSpindle format) when in `gravity monitoring` mode.
+  Enabling this feature sends measurements to the receiver using the built-in iSpindle-compatible HTTP POST format. Other push targets are bypassed while connected to this access point.
 
 
-Push - HTTP Post
-++++++++++++++++
+Push - HTTP POST 1
+------------------
 
 .. image:: images/ui-push-post.png
   :width: 800
@@ -482,6 +526,13 @@ Push - HTTP Post
   .. note::
 
     If you right click in this field a list of available variables will be shown.
+
+Push - HTTP POST 2
+++++++++++++++++++
+
+HTTP POST 2 is a second, independent POST target. It has its own URL, headers, skip interval and data format,
+so the same measurement can be sent to a second service or endpoint. It uses the same template variables and
+format editor described above. Unlike HTTP POST 1, this target does not provide the **Use TCP** option.
 
 
 Push - HTTP Get
@@ -538,7 +589,7 @@ Push - InfluxDB v2
 
   Endpoint to send data via http to InfluxDB. Format used :ref:`data-formats-influxdb2`. You can customize the format using :ref:`format-template`.
 
-  SSL is not supported for this target. Raise a issue on github if this is wanted.
+  Use an ``https://`` URL to enable SSL. The device encrypts the connection but does not validate the server certificate against a CA.
 
 * **Organisation:**
 
@@ -626,6 +677,10 @@ Push - Bluetooth
   - **GM EDDYSTONE**: Beacon format that requires active scanning by the client. Data: Gravity, ID, Temperature and Angle 
   - **RAPT v1**: Beacon format used by the RAPT PILL. 
   - **RAPT v2**: Beacon format used by the RAPT PILL. 
+
+  **Send BLE without a valid measurement** can be enabled to advertise even when a gravity measurement is unavailable.
+  RAPT v2 also includes the gravity velocity value when it is available. The old GravityMon Service option is not
+  currently offered by the UI.
 
 Other
 =====

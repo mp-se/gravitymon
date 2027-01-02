@@ -1,212 +1,67 @@
-<!doctype html>
-<html class="no-js" lang="en" data-content_root="">
-  <head><meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Getting started" href="intro.html" /><link rel="prev" title="Functionality" href="functionality.html" />
-
-    <!-- Generated with Sphinx 7.1.2 and Furo 2024.08.06 -->
-        <title>Releases - Gravitymon v2.6.0</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=354aac6f" />
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Releases - Gravitymon v2.6.0</title><link rel="shortcut icon" href="_static/gravitymon_logo_s.png"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Getting started" href="intro.html" /><link rel="prev" title="Functionality" href="functionality.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=302659d7" />
-    
-    
-
-
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=199fee78" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body {
-    --color-code-background: #f8f8f8;
-  --color-code-foreground: black;
-  
-  }
-  @media not print {
-    body[data-theme="dark"] {
-      --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-    }
-    @media (prefers-color-scheme: dark) {
-      body:not([data-theme="light"]) {
-        --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-      }
-    }
-  }
-</style></head>
-  <body>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
     
-    <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
-    </script>
-    
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-  <symbol id="svg-toc" viewBox="0 0 24 24">
-    <title>Contents</title>
-    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
-      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-menu" viewBox="0 0 24 24">
-    <title>Menu</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
-    <title>Expand</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-  </symbol>
-  <symbol id="svg-sun" viewBox="0 0 24 24">
-    <title>Light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon" viewBox="0 0 24 24">
-    <title>Dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-    </svg>
-  </symbol>
-  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
-    <title>Auto light/dark, in light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
-      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
-      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
-      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
-      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
-      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
-      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
-      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
-      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
-      <circle cx="14.5" cy="9.55" r="3.6"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
-    <title>Auto light/dark, in dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
-      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
-      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
-      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
-      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
-      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
-      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
-      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-pencil" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
-      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-      <path d="M13.5 6.5l4 4" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-  <symbol id="svg-eye" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-      <path
-        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-</svg>
-
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
-<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
-<label class="overlay sidebar-overlay" for="__navigation">
-  <div class="visually-hidden">Hide navigation sidebar</div>
-</label>
-<label class="overlay toc-overlay" for="__toc">
-  <div class="visually-hidden">Hide table of contents sidebar</div>
-</label>
-
-<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
-
-
-
-<div class="page">
-  <header class="mobile-header">
-    <div class="header-left">
-      <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
-      </label>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Releases"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      <img class="light-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <img class="dark-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <strong>Gravitymon</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
     </div>
-    <div class="header-center">
-      <a href="index.html"><div class="brand">Gravitymon v2.6.0</div></a>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
     </div>
-    <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-        </button>
-      </div>
-      <label class="toc-overlay-icon toc-header-icon" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-      </label>
-    </div>
-  </header>
-  <aside class="sidebar-drawer">
-    <div class="sidebar-container">
-      
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
-  
-  <div class="sidebar-logo-container">
-    <img class="sidebar-logo" src="_static/gravitymon_logo.png" alt="Logo"/>
   </div>
-  
-  <span class="sidebar-brand-text">Gravitymon v2.6.0</span>
-  
-</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
-  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
-  <input type="hidden" name="check_keywords" value="yes">
-  <input type="hidden" name="area" value="default">
-</form>
-<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="functionality.html">Functionality</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Releases</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro.html">Getting started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Software Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
@@ -215,7 +70,6 @@
 <li class="toctree-l1"><a class="reference internal" href="hardware_build.html">Building a device</a></li>
 <li class="toctree-l1"><a class="reference internal" href="services.html">Service Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data.html">Data Formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gateway.html">Gateway</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom.html">Custom boards</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compiling.html">Compiling the software</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
@@ -223,56 +77,186 @@
 <li class="toctree-l1"><a class="reference internal" href="q_and_a.html">Q &amp; A</a></li>
 </ul>
 
-</div>
-</div>
-
+        </div>
       </div>
-      
     </div>
   </aside>
-  <div class="main">
-    <div class="content">
-      <div class="article-container">
-        <a href="#" class="back-to-top muted-link">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
-          </svg>
-          <span>Back to top</span>
-        </a>
-        <div class="content-icon-container">
-          
-
-<div class="theme-toggle-container theme-toggle-content">
-            <button class="theme-toggle">
-              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-            </button>
-          </div>
-          <label class="toc-overlay-icon toc-content-icon" for="__toc">
-            <div class="visually-hidden">Toggle table of contents sidebar</div>
-            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-          </label>
-        </div>
-        <article role="main" id="furo-main-content">
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#v2-6-0">v2.6.0</a><ul>
+<li><a class="reference internal" href="#new-features">New features</a></li>
+<li><a class="reference internal" href="#bugs-fixed">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-5-0">v2.5.0</a><ul>
+<li><a class="reference internal" href="#id2">New features</a></li>
+<li><a class="reference internal" href="#id3">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-4-1">v2.4.1</a><ul>
+<li><a class="reference internal" href="#id4">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-4-0">v2.4.0</a><ul>
+<li><a class="reference internal" href="#id5">New features</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-3-0">v2.3.0</a><ul>
+<li><a class="reference internal" href="#id6">New features</a></li>
+<li><a class="reference internal" href="#dropped-features">Dropped features</a></li>
+<li><a class="reference internal" href="#id7">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-2-1">v2.2.1</a><ul>
+<li><a class="reference internal" href="#id8">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-2-0">v2.2.0</a><ul>
+<li><a class="reference internal" href="#id9">New features</a></li>
+<li><a class="reference internal" href="#new-features-esp32-only">New features (ESP32 only)</a></li>
+<li><a class="reference internal" href="#id10">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-1-0">v2.1.0</a><ul>
+<li><a class="reference internal" href="#id11">New features</a></li>
+<li><a class="reference internal" href="#id12">Bugs fixed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v2-0-1">v2.0.1</a></li>
+<li><a class="reference internal" href="#v2-0-0">v2.0.0</a><ul>
+<li><a class="reference internal" href="#id13">New features</a></li>
+<li><a class="reference internal" href="#issues-adressed">Issues adressed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-4-1">v1.4.1</a><ul>
+<li><a class="reference internal" href="#id14">Issues adressed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-4-0">v1.4.0</a><ul>
+<li><a class="reference internal" href="#features">Features</a></li>
+<li><a class="reference internal" href="#known-issues">Known issues</a></li>
+<li><a class="reference internal" href="#maintenance">Maintenance</a></li>
+<li><a class="reference internal" href="#documentation">Documentation</a></li>
+<li><a class="reference internal" href="#id15">Issues adressed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-3-1">v1.3.1</a></li>
+<li><a class="reference internal" href="#v1-3-0">v1.3.0</a><ul>
+<li><a class="reference internal" href="#id16">Features</a></li>
+<li><a class="reference internal" href="#id17">Documentation</a></li>
+<li><a class="reference internal" href="#id18">Issues adressed</a></li>
+<li><a class="reference internal" href="#other">Other</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-2-1">v1.2.1</a><ul>
+<li><a class="reference internal" href="#id19">Issues adressed</a></li>
+<li><a class="reference internal" href="#id20">Other</a></li>
+<li><a class="reference internal" href="#id21">Documentation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-2-0">v1.2.0</a><ul>
+<li><a class="reference internal" href="#id22">Features</a></li>
+<li><a class="reference internal" href="#id23">Documentation</a></li>
+<li><a class="reference internal" href="#id24">Issues adressed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-1-1">v1.1.1</a></li>
+<li><a class="reference internal" href="#v1-1-0">v1.1.0</a><ul>
+<li><a class="reference internal" href="#id25">Features</a></li>
+<li><a class="reference internal" href="#known-issues-not-yet-fixed">Known issues, not yet fixed</a></li>
+<li><a class="reference internal" href="#issues-addressed">Issues addressed</a></li>
+<li><a class="reference internal" href="#user-interface">User interface</a></li>
+<li><a class="reference internal" href="#id26">Documentation</a></li>
+<li><a class="reference internal" href="#id27">Other</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v1-0-0">v1.0.0</a><ul>
+<li><a class="reference internal" href="#id28">Documentation</a></li>
+<li><a class="reference internal" href="#id29">User interface</a></li>
+<li><a class="reference internal" href="#id30">Features</a></li>
+<li><a class="reference internal" href="#id31">Issues addressed</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#v0-9-0">v0.9.0</a></li>
+<li><a class="reference internal" href="#v0-8-0">v0.8.0</a></li>
+<li><a class="reference internal" href="#v0-7-1">v0.7.1</a></li>
+<li><a class="reference internal" href="#v0-7-0">v0.7.0</a></li>
+<li><a class="reference internal" href="#v0-6-0">v0.6.0</a></li>
+<li><a class="reference internal" href="#v0-5-0">v0.5.0</a></li>
+<li><a class="reference internal" href="#v0-4-0">v0.4.0</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">Gravitymon</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Releases</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
           <section id="releases">
-<span id="id1"></span><h1>Releases<a class="headerlink" href="#releases" title="Permalink to this heading">¶</a></h1>
+<span id="id1"></span><h1>Releases<a class="headerlink" href="#releases" title="Link to this heading">#</a></h1>
 <section id="v2-6-0">
-<h2>v2.6.0<a class="headerlink" href="#v2-6-0" title="Permalink to this heading">¶</a></h2>
+<h2>v2.6.0<a class="headerlink" href="#v2-6-0" title="Link to this heading">#</a></h2>
 <section id="new-features">
-<h3>New features<a class="headerlink" href="#new-features" title="Permalink to this heading">¶</a></h3>
+<h3>New features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Added axis calibration for the gyro. A guide in the gyro page takes a few readings while rolling the device on a table and calculates the real axis of the case and the accelerometer bias, the angle will then be the same regardless of how the device is rolled or how the gyro is mounted. The result is stored in the <cite>gyro_calibration_data</cite> setting together with the gyro offsets. Doing a new gyro calibration on the MPU-6050/6500 will clear it. It is recommended to recreate the gravity formula after doing this calibration. Contributed by georgjr2 (pull request #291).</p></li>
+<li><p>The /api/gyro endpoint now also returns the acceleration (ax, ay, az in g) and if the reading is valid.</p></li>
+<li><p>The build now fails if the firmware image is larger than the app partition. Before it was possible to build and flash an image that was too large and would not boot.</p></li>
 <li><p>Merged the UI project into the main project to avoid having two separate repositories. The UI is now built into the firmware and will be served from the device itself. This simplifies the build process and ensures that the UI is always in sync with the firmware version.</p></li>
 <li><p>Added language support for English, Swedish, Spanish, German, French, Dutch, Norwegian, Danish, Polish, Portuguese, Italian and Chinese. The language can be selected in the configuration page and will be saved in the device settings.</p></li>
+<li><p>Added flag to force the device to send BLE data even when no valid readings are found. This is useful for testing BLE functionality and can be enabled in the configuration page.</p></li>
+<li><p>Updated BLE measurement handling and clarified the setting for sending BLE data without a valid measurement.</p></li>
+<li><p>Added a BrewGraph Gravity HTTP POST URL preset.</p></li>
+<li><p>Added the <code class="docutils literal notranslate"><span class="pre">${ip-address}</span></code> and <code class="docutils literal notranslate"><span class="pre">${run-mode}</span></code> placeholders to custom push templates.</p></li>
+<li><p>Added null-capable measurement placeholders (for example <code class="docutils literal notranslate"><span class="pre">${temp-null}</span></code>, <code class="docutils literal notranslate"><span class="pre">${gravity-null}</span></code>, <code class="docutils literal notranslate"><span class="pre">${tilt-null}</span></code>, and <code class="docutils literal notranslate"><span class="pre">${corr-gravity-null}</span></code>) for payloads that need <code class="docutils literal notranslate"><span class="pre">null</span></code> instead of invalid numeric values, along with a matching HTTP POST quick-selector preset.</p></li>
+<li><p>Added device option “Disable LED in gravity mode” (default off) that keeps the LED off during gravity mode to save battery.</p></li>
+<li><p>Added protection for firmware updates. The firmware file is now checked before it is flashed, both in the web UI (before the upload starts) and on the device (the first bytes of the upload). A file that is not a firmware image, is built for another chip, or has a different file name than the one the device reports is rejected.</p></li>
+<li><p>Added automatic rollback on ESP32 targets. If a newly flashed firmware crashes or hangs and never reports that it works, the device restarts into the previous working firmware after a few attempts. Rollback only works for updates made to a version that includes this feature, so the first update to this version is not protected. A firmware that fails before the startup code runs can only be recovered by flashing the device again.</p></li>
+<li><p>Added a hardware test firmware (<code class="docutils literal notranslate"><span class="pre">gravity-hw-*</span></code> targets, binaries in <code class="docutils literal notranslate"><span class="pre">bin/hw-test/</span></code>) for checking a newly built device. It runs without WiFi, tests the gyro, temperature sensor, battery, file system and chip, and prints a PASS/FAIL report on the serial console (115200 baud).</p></li>
+<li><p>BLE and charging pin settings are no longer compiled into the ESP8266 firmware to reduce memory usage (about 120 bytes RAM and 480 bytes flash). They are only available on ESP32 targets.</p></li>
+</ul>
+</section>
+<section id="bugs-fixed">
+<h3>Bugs fixed<a class="headerlink" href="#bugs-fixed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Migration of the old v1 configuration (<code class="docutils literal notranslate"><span class="pre">/gravitymon.json</span></code>) and hardware settings (<code class="docutils literal notranslate"><span class="pre">/hardware.json</span></code>) lost all migrated settings, including the gyro calibration, formula data and push targets, because the migrated values were written to an empty JSON object (ArduinoJson 7 incompatibility). The device then started with default settings and the old file was removed.</p></li>
+<li><p>The migration is now skipped if a current configuration file (<code class="docutils literal notranslate"><span class="pre">/gravitymon2.json</span></code>) already exists, so an old v1 file (for example after a downgrade) can no longer overwrite newer settings. The old file is left untouched.</p></li>
+<li><p>After a successful migration the old files are now renamed to <code class="docutils literal notranslate"><span class="pre">/gravitymon.json.bak</span></code> and <code class="docutils literal notranslate"><span class="pre">/hardware.json.bak</span></code> instead of being deleted, so the original settings can be downloaded and checked from the file list in the UI. The backups are removed by a factory reset.</p></li>
+<li><p>The confirmation dialogs in the UI (for example when deleting a file) did not open since the Bootstrap script was replaced with a smaller version, which meant that no delete command was sent. The dialogs now work again.</p></li>
+<li><p>The help texts on the input fields in the UI were not shown, they are now displayed as tooltips.</p></li>
 </ul>
 </section>
 </section>
 <section id="v2-5-0">
-<h2>v2.5.0<a class="headerlink" href="#v2-5-0" title="Permalink to this heading">¶</a></h2>
+<h2>v2.5.0<a class="headerlink" href="#v2-5-0" title="Link to this heading">#</a></h2>
 <section id="id2">
-<h3>New features<a class="headerlink" href="#id2" title="Permalink to this heading">¶</a></h3>
+<h3>New features<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Addeded DS18B20 counterfeit check under hardware testing, using this; <a class="reference external" href="https://github.com/cpetrich/counterfeit_DS18B20">https://github.com/cpetrich/counterfeit_DS18B20</a>, see project for sensor classification</p></li>
 <li><p>Disabled charging pin for Cuckoo target since its not used</p></li>
@@ -281,17 +265,17 @@
 <li><p>Added option in Formula editor to create data points based on current formula.</p></li>
 </ul>
 </section>
-<section id="bugs-fixed">
-<h3>Bugs fixed<a class="headerlink" href="#bugs-fixed" title="Permalink to this heading">¶</a></h3>
+<section id="id3">
+<h3>Bugs fixed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Sometimes the LED was not turned off when going to deep sleep mode, added slight delay to ensure the LED is turned off.</p></li>
 </ul>
 </section>
 </section>
 <section id="v2-4-1">
-<h2>v2.4.1<a class="headerlink" href="#v2-4-1" title="Permalink to this heading">¶</a></h2>
-<section id="id3">
-<h3>Bugs fixed<a class="headerlink" href="#id3" title="Permalink to this heading">¶</a></h3>
+<h2>v2.4.1<a class="headerlink" href="#v2-4-1" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>Bugs fixed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added the lost temperature sensor adjustment value to the config page.</p></li>
 <li><p>When force config is enabled the device will not enter sleep if charging mode is enabled.</p></li>
@@ -301,7 +285,7 @@
 </section>
 </section>
 <section id="v2-4-0">
-<h2>v2.4.0<a class="headerlink" href="#v2-4-0" title="Permalink to this heading">¶</a></h2>
+<h2>v2.4.0<a class="headerlink" href="#v2-4-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added build instructions for the Gravitymon PCB’s</p></li>
 <li><p>Update dependencies to latest version</p></li>
@@ -311,17 +295,17 @@
 <li><p>(Bug) When filter was active the displayed angle was not correct and this could impact formula creation. Filter is now ignored in config mode.</p></li>
 <li><p>(Bug) Skip sleep mode flag is now correctly reflecting the device state (could be wrong if device was restarted)</p></li>
 </ul>
-<section id="id4">
-<h3>New features<a class="headerlink" href="#id4" title="Permalink to this heading">¶</a></h3>
+<section id="id5">
+<h3>New features<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Added meta data to mDNS broadcast (app, version, id), used by GravityMon Gateway to map device id towards name when using BLE.</p></li>
+<li><p>Added metadata to the mDNS broadcast (app, version, id), which can help compatible receivers identify a device.</p></li>
 <li><p>Updated code to use NAN instead of -273 as invalid temperature</p></li>
 <li><p>When data is invalid send 0xffff in the ble payload to indicate that,</p></li>
 </ul>
 </section>
 </section>
 <section id="v2-3-0">
-<h2>v2.3.0<a class="headerlink" href="#v2-3-0" title="Permalink to this heading">¶</a></h2>
+<h2>v2.3.0<a class="headerlink" href="#v2-3-0" title="Link to this heading">#</a></h2>
 <p>In this version I have dropped some fetures to make room for new options and
 features due to limitations on the devices supported, mainly the 4mb flash limit.</p>
 <div class="admonition note">
@@ -329,8 +313,8 @@ features due to limitations on the devices supported, mainly the 4mb flash limit
 <p>The v1.0 and v1.1 of the PCB design has a misstake that needs to be corrected or this will damage the ESP32c3 board.
 The power and pull-up for the DS18B20 is to VCC which means pin 5 will eventually be damaged.</p>
 </div>
-<section id="id5">
-<h3>New features<a class="headerlink" href="#id5" title="Permalink to this heading">¶</a></h3>
+<section id="id6">
+<h3>New features<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added hardware usage reporting feature to collect data on what targets are used.</p></li>
 <li><p>Added calibration usage reporting feature to collect data related to calibration</p></li>
@@ -355,14 +339,14 @@ The power and pull-up for the DS18B20 is to VCC which means pin 5 will eventuall
 </ul>
 </section>
 <section id="dropped-features">
-<h3>Dropped features<a class="headerlink" href="#dropped-features" title="Permalink to this heading">¶</a></h3>
+<h3>Dropped features<a class="headerlink" href="#dropped-features" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Support for ESP32lite/Floaty and ESP32 d1 mini has been dropped. Latest version is v2.2. This to remove these boards that are quite old and make room for new options.</p></li>
 <li><p>Remove the gyro disabled flag which was used to run the device as a temperature probe only. Latest version is v2.2</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Bugs fixed<a class="headerlink" href="#id6" title="Permalink to this heading">¶</a></h3>
+<section id="id7">
+<h3>Bugs fixed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Fixed startup issue after deep sleep on some boards when RTC_MEM was enabled.</p></li>
 <li><p>Fixed issue that temperature sensor was not recognized when gyro had no valid values.</p></li>
@@ -373,9 +357,9 @@ The power and pull-up for the DS18B20 is to VCC which means pin 5 will eventuall
 </section>
 </section>
 <section id="v2-2-1">
-<h2>v2.2.1<a class="headerlink" href="#v2-2-1" title="Permalink to this heading">¶</a></h2>
-<section id="id7">
-<h3>Bugs fixed<a class="headerlink" href="#id7" title="Permalink to this heading">¶</a></h3>
+<h2>v2.2.1<a class="headerlink" href="#v2-2-1" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h3>Bugs fixed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Wifi mode could be triggered by sleep mode was not correcly fixed in v2.2.0.</p></li>
 <li><p>Ignore low angles was not working correcly in gravity mode.</p></li>
@@ -384,14 +368,14 @@ The power and pull-up for the DS18B20 is to VCC which means pin 5 will eventuall
 </section>
 </section>
 <section id="v2-2-0">
-<h2>v2.2.0<a class="headerlink" href="#v2-2-0" title="Permalink to this heading">¶</a></h2>
+<h2>v2.2.0<a class="headerlink" href="#v2-2-0" title="Link to this heading">#</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Only ESP32! The voltage divider for the battery voltage has been changed since there where issues with some ESP32 boards. 220k + 220k is now the recommended values.
 When updating to this version you will need to recalculate the voltage factor if you are using an ESP32 board.</p>
 </div>
-<section id="id8">
-<h3>New features<a class="headerlink" href="#id8" title="Permalink to this heading">¶</a></h3>
+<section id="id9">
+<h3>New features<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>THe formula page now shows the current angle with a 2s update refresh. This to make it easier to create the formula.</p></li>
 <li><p>Adding tcp socket transmission for http port 1 target (secure connection is not supported), some remote services dont support http.</p></li>
@@ -400,21 +384,21 @@ When updating to this version you will need to recalculate the voltage factor if
 <li><p>Removed flash logging of runtime data since this is no longer needed.</p></li>
 <li><p>New gyro support ICM-42670-P</p></li>
 <li><p>Adds support for ImprovWiFi which allows for configuraition of wifi settings when flashed with the web flasher.</p></li>
-<li><p>Refactored code base so its now shared with Gravitymon Gateway and Pressuremon.</p></li>
+<li><p>Refactored the code base so it could be shared with related firmware projects.</p></li>
 <li><p>Format editor will now validate json payloads for http post and mqtt when selecting preview.</p></li>
 <li><p>Optimized reset counter code to avoid writes to flash.</p></li>
 </ul>
 </section>
 <section id="new-features-esp32-only">
-<h3>New features (ESP32 only)<a class="headerlink" href="#new-features-esp32-only" title="Permalink to this heading">¶</a></h3>
+<h3>New features (ESP32 only)<a class="headerlink" href="#new-features-esp32-only" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Voltage reading on ESP32 boards have been changed to improve accuracy</p></li>
 <li><p>(experimental) Added gravity velocity (points per 24h) as new datapoints</p></li>
 <li><p>(experimental) Added filter to gyro reading in order to smooth out readings (5 point moving avegage with min/max removed)</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Bugs fixed<a class="headerlink" href="#id9" title="Permalink to this heading">¶</a></h3>
+<section id="id10">
+<h3>Bugs fixed<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Deep sleep mode is fixed for ESP32 boards</p></li>
 <li><p>Wifi mode could be triggered by sleep mode.</p></li>
@@ -430,9 +414,9 @@ newer ESP32 based boards instead.</p>
 </section>
 </section>
 <section id="v2-1-0">
-<h2>v2.1.0<a class="headerlink" href="#v2-1-0" title="Permalink to this heading">¶</a></h2>
-<section id="id10">
-<h3>New features<a class="headerlink" href="#id10" title="Permalink to this heading">¶</a></h3>
+<h2>v2.1.0<a class="headerlink" href="#v2-1-0" title="Link to this heading">#</a></h2>
+<section id="id11">
+<h3>New features<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Updated formula creator.</p>
 <ul>
@@ -455,8 +439,8 @@ newer ESP32 based boards instead.</p>
 <li><p>Update dependant libraries to latest version (Json 7, AsyncWebServer, EspFwk)</p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Bugs fixed<a class="headerlink" href="#id11" title="Permalink to this heading">¶</a></h3>
+<section id="id12">
+<h3>Bugs fixed<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>UI no shows clearly when gyro is moving and average is not calculated</p></li>
 <li><p>Fixed broken link to removing old iSpindle configuration.</p></li>
@@ -467,22 +451,21 @@ newer ESP32 based boards instead.</p>
 </section>
 </section>
 <section id="v2-0-1">
-<h2>v2.0.1<a class="headerlink" href="#v2-0-1" title="Permalink to this heading">¶</a></h2>
+<h2>v2.0.1<a class="headerlink" href="#v2-0-1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Disable LED on esp8266 since it might collide with gyro communication.</p></li>
 </ul>
 </section>
 <section id="v2-0-0">
-<h2>v2.0.0<a class="headerlink" href="#v2-0-0" title="Permalink to this heading">¶</a></h2>
-<section id="id12">
-<h3>New features<a class="headerlink" href="#id12" title="Permalink to this heading">¶</a></h3>
+<h2>v2.0.0<a class="headerlink" href="#v2-0-0" title="Link to this heading">#</a></h2>
+<section id="id13">
+<h3>New features<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Refactor some of the UI to make it easier to maintain.</p></li>
 <li><p>Added feature to force device to search for the stronget AP.</p></li>
 <li><p>Fixed the issue with gyro not working on c3 board (had to disable LED since it collides with gyro).</p></li>
 <li><p>Removed BLE GravityMon Service option since this is not really performing well.</p></li>
-<li><p>Added WIFI Direct Connect option with GravityMon Gateway, I hope this will help with wifi connection issues in my steel fermenter and force a connect to the designated AP. Wifi Direct will send the data via http
-to the Gateway and then forward this to the correct endpoint.</p></li>
+<li><p>Added Wi-Fi Direct Connect mode for sending measurements to a configured receiver access point over HTTP.</p></li>
 <li><p>Added line breaks to format editor for easier editing</p></li>
 <li><p>Added check if device is responding and notify user when there is an issue</p></li>
 <li><p>Redesign of user interface using VueJS as the base</p></li>
@@ -495,7 +478,7 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="issues-adressed">
-<h3>Issues adressed<a class="headerlink" href="#issues-adressed" title="Permalink to this heading">¶</a></h3>
+<h3>Issues adressed<a class="headerlink" href="#issues-adressed" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Temp sensor not always beeing detected, Switch to OnewireNG which seams to fix the problem</p></li>
 <li><p>Fixed led indicator when going into wifi mode</p></li>
@@ -504,9 +487,9 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-4-1">
-<h2>v1.4.1<a class="headerlink" href="#v1-4-1" title="Permalink to this heading">¶</a></h2>
-<section id="id13">
-<h3>Issues adressed<a class="headerlink" href="#id13" title="Permalink to this heading">¶</a></h3>
+<h2>v1.4.1<a class="headerlink" href="#v1-4-1" title="Link to this heading">#</a></h2>
+<section id="id14">
+<h3>Issues adressed<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Fixed broken iSpindel configuration migration for the esp8266.</p></li>
 <li><p>Fixed broken gather support button.</p></li>
@@ -514,9 +497,9 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-4-0">
-<h2>v1.4.0<a class="headerlink" href="#v1-4-0" title="Permalink to this heading">¶</a></h2>
+<h2>v1.4.0<a class="headerlink" href="#v1-4-0" title="Link to this heading">#</a></h2>
 <section id="features">
-<h3>Features<a class="headerlink" href="#features" title="Permalink to this heading">¶</a></h3>
+<h3>Features<a class="headerlink" href="#features" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><em>NEW</em> Added led indicator: Blue / Slow Blinking = Config Mode, White/Solid = WiFi setup</p></li>
 <li><p><em>BUG</em> Reduced WIFI TX Power for C3 chip to improve WIFI connnection stability</p></li>
@@ -529,14 +512,14 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="known-issues">
-<h3>Known issues<a class="headerlink" href="#known-issues" title="Permalink to this heading">¶</a></h3>
+<h3>Known issues<a class="headerlink" href="#known-issues" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>On ESP32c3 mini the rgb led does not turn blue when in config mode</p></li>
 <li><p>On ESP32s3 mini the rgb led does not work due to issue in arduino/esp32 unless manual patching of the arduino framework <cite>#define RGB_BUILTIN LED_BUILTIN+SOC_GPIO_PIN_COUNT</cite></p></li>
 </ul>
 </section>
 <section id="maintenance">
-<h3>Maintenance<a class="headerlink" href="#maintenance" title="Permalink to this heading">¶</a></h3>
+<h3>Maintenance<a class="headerlink" href="#maintenance" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Changed wifi manager to modified version since the source project is no longer supported by author</p></li>
 <li><p>Updated dependencies to latest versions as of Aug -23</p></li>
@@ -548,14 +531,14 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="documentation">
-<h3>Documentation<a class="headerlink" href="#documentation" title="Permalink to this heading">¶</a></h3>
+<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Published code coverage for unit tests and apitest.py (gcov/README.md)</p></li>
 <li><p>Added BierBot Bricks configuration as external service target.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>Issues adressed<a class="headerlink" href="#id14" title="Permalink to this heading">¶</a></h3>
+<section id="id15">
+<h3>Issues adressed<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Updated code so it now works with newer versions of ArduniJSON</p></li>
 <li><p>Fixed issue with ESP32 were reboot didn’t work sometimes</p></li>
@@ -563,16 +546,16 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-3-1">
-<h2>v1.3.1<a class="headerlink" href="#v1-3-1" title="Permalink to this heading">¶</a></h2>
+<h2>v1.3.1<a class="headerlink" href="#v1-3-1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added option to restart device from the configuration menu (user request).</p></li>
 <li><p>Updated to latest arduino builds for both esp8266 and esp32.</p></li>
 </ul>
 </section>
 <section id="v1-3-0">
-<h2>v1.3.0<a class="headerlink" href="#v1-3-0" title="Permalink to this heading">¶</a></h2>
-<section id="id15">
-<h3>Features<a class="headerlink" href="#id15" title="Permalink to this heading">¶</a></h3>
+<h2>v1.3.0<a class="headerlink" href="#v1-3-0" title="Link to this heading">#</a></h2>
+<section id="id16">
+<h3>Features<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Refactored logoutput from WifiManager to be consistent with other logs.</p></li>
 <li><p>Added feature to do backup and restore of device settings. Data will be exported as a text (json) file.</p></li>
@@ -584,11 +567,11 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added option to select a default gravity formula under settings. This is based on measurements from several different devices.</p></li>
 <li><p>Increased the number of decimals for tilt/angle (3), temperature (2), plato (2), runtime (2).</p></li>
 <li><p>Added ${battery-percent} as new variable for use in format templates.</p></li>
-<li><p>Added battery saving mode. When battery drops below 20% the sleep interval will be changed to 1 hour. Can be disabled in advanced configuration.</p></li>
+<li><p>Added battery saving mode. In the current firmware, when estimated battery charge drops below 30%, the sleep interval is changed to 1 hour. The feature can be disabled in advanced configuration.</p></li>
 </ul>
 </section>
-<section id="id16">
-<h3>Documentation<a class="headerlink" href="#id16" title="Permalink to this heading">¶</a></h3>
+<section id="id17">
+<h3>Documentation<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Updated getting started section to clarify what needs to be done during setup.</p></li>
 <li><p>Updated documentation with new images and text</p></li>
@@ -596,8 +579,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added description for how to get voltage measurement on a floaty, see Hardware section.</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Issues adressed<a class="headerlink" href="#id17" title="Permalink to this heading">¶</a></h3>
+<section id="id18">
+<h3>Issues adressed<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>BUG: Double reset was detected incorrectly on ESP32C3, created own code and dropped douoble reset detection library for better stability. Will now require 3 taps within 3 seconds each to go into wifi configuration.</p></li>
 <li><p>BUG: Gyro and Tempsensor was not detected after a reset on ESP32 (needed power cycle), reverted to older Arduino version to solve the problem.</p></li>
@@ -612,7 +595,7 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="other">
-<h3>Other<a class="headerlink" href="#other" title="Permalink to this heading">¶</a></h3>
+<h3>Other<a class="headerlink" href="#other" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Removed khoih-prog/ESP_DoubleResetDetector since this didnt work properly on the ESP32c3, this library has no support from author anymore.</p></li>
 <li><p>Updated platformio esp8266 to v4.1.0</p></li>
@@ -627,21 +610,21 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-2-1">
-<h2>v1.2.1<a class="headerlink" href="#v1-2-1" title="Permalink to this heading">¶</a></h2>
-<section id="id18">
-<h3>Issues adressed<a class="headerlink" href="#id18" title="Permalink to this heading">¶</a></h3>
+<h2>v1.2.1<a class="headerlink" href="#v1-2-1" title="Link to this heading">#</a></h2>
+<section id="id19">
+<h3>Issues adressed<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>BUG: Under some circumstances the last part of the format template was omitted.</p></li>
 </ul>
 </section>
-<section id="id19">
-<h3>Other<a class="headerlink" href="#id19" title="Permalink to this heading">¶</a></h3>
+<section id="id20">
+<h3>Other<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Update tinyexpr library to latest baseline (Used for forumula evaluation).</p></li>
 </ul>
 </section>
-<section id="id20">
-<h3>Documentation<a class="headerlink" href="#id20" title="Permalink to this heading">¶</a></h3>
+<section id="id21">
+<h3>Documentation<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Minor updates and corrections to the documetation.</p></li>
 <li><p>Updated Q&amp;A section</p></li>
@@ -649,9 +632,9 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-2-0">
-<h2>v1.2.0<a class="headerlink" href="#v1-2-0" title="Permalink to this heading">¶</a></h2>
-<section id="id21">
-<h3>Features<a class="headerlink" href="#id21" title="Permalink to this heading">¶</a></h3>
+<h2>v1.2.0<a class="headerlink" href="#v1-2-0" title="Link to this heading">#</a></h2>
+<section id="id22">
+<h3>Features<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added function to calcualate voltage factor based on measured value.</p></li>
 <li><p>Updated battery estimation for the various esp32 boards.</p></li>
@@ -663,8 +646,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added option to download firmware updates from <a class="reference external" href="https://www.gravitymon.com">https://www.gravitymon.com</a></p></li>
 </ul>
 </section>
-<section id="id22">
-<h3>Documentation<a class="headerlink" href="#id22" title="Permalink to this heading">¶</a></h3>
+<section id="id23">
+<h3>Documentation<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added section about the Floaty hardware</p></li>
 <li><p>Fixed schema errors in hardware section and linked PCB options</p></li>
@@ -672,23 +655,23 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Updated installation instructions.</p></li>
 </ul>
 </section>
-<section id="id23">
-<h3>Issues adressed<a class="headerlink" href="#id23" title="Permalink to this heading">¶</a></h3>
+<section id="id24">
+<h3>Issues adressed<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>BUG: The first portion of a format template was lost when doing conversion.</p></li>
 </ul>
 </section>
 </section>
 <section id="v1-1-1">
-<h2>v1.1.1<a class="headerlink" href="#v1-1-1" title="Permalink to this heading">¶</a></h2>
+<h2>v1.1.1<a class="headerlink" href="#v1-1-1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>BUG: The text before the first variable was missed in the conversion of a format template.</p></li>
 </ul>
 </section>
 <section id="v1-1-0">
-<h2>v1.1.0<a class="headerlink" href="#v1-1-0" title="Permalink to this heading">¶</a></h2>
-<section id="id24">
-<h3>Features<a class="headerlink" href="#id24" title="Permalink to this heading">¶</a></h3>
+<h2>v1.1.0<a class="headerlink" href="#v1-1-0" title="Link to this heading">#</a></h2>
+<section id="id25">
+<h3>Features<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added information to error log about abnormal resets (for instance crashes) to detect and fix those</p></li>
 <li><p>Changed storage mode so that the device will go into deep sleep until reset (sleep forever)</p></li>
@@ -702,13 +685,13 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="known-issues-not-yet-fixed">
-<h3>Known issues, not yet fixed<a class="headerlink" href="#known-issues-not-yet-fixed" title="Permalink to this heading">¶</a></h3>
+<h3>Known issues, not yet fixed<a class="headerlink" href="#known-issues-not-yet-fixed" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>When updating firmware and the feature <cite>deep sleep</cite> is active the device will activate deep sleep if the gyro is not responding. FIX: Reboot device</p></li>
 </ul>
 </section>
 <section id="issues-addressed">
-<h3>Issues addressed<a class="headerlink" href="#issues-addressed" title="Permalink to this heading">¶</a></h3>
+<h3>Issues addressed<a class="headerlink" href="#issues-addressed" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Refactored error logging function to reduce memory usage and crashes. Max size of error log is 2 x 4 kb</p></li>
 <li><p>Refactored format template engine to reduce memory usage and crashes, can how handle slightly larger payloads than before. Increase from around 1100 chars to 1600 chars</p></li>
@@ -723,7 +706,7 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="user-interface">
-<h3>User interface<a class="headerlink" href="#user-interface" title="Permalink to this heading">¶</a></h3>
+<h3>User interface<a class="headerlink" href="#user-interface" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Updated format template with information on size and warning message if the template is too large</p></li>
 <li><p>Added error message if gyro connection/initialization fails (before the message was Gyro Moving only)</p></li>
@@ -738,8 +721,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>User can now edit the voltage level that forces the device into config mode (device detects charging)</p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>Documentation<a class="headerlink" href="#id25" title="Permalink to this heading">¶</a></h3>
+<section id="id26">
+<h3>Documentation<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added documentation for Brewpiless as target</p></li>
 <li><p>Added documentation for BVrewblox as target</p></li>
@@ -751,8 +734,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added q&amp;a on formula creation and value deviation</p></li>
 </ul>
 </section>
-<section id="id26">
-<h3>Other<a class="headerlink" href="#id26" title="Permalink to this heading">¶</a></h3>
+<section id="id27">
+<h3>Other<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Upgraded framework for ESP8266 to v5.0.0</p></li>
 <li><p>Upgraded framework for ESP32 to v2.0.2</p></li>
@@ -762,9 +745,9 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v1-0-0">
-<h2>v1.0.0<a class="headerlink" href="#v1-0-0" title="Permalink to this heading">¶</a></h2>
-<section id="id27">
-<h3>Documentation<a class="headerlink" href="#id27" title="Permalink to this heading">¶</a></h3>
+<h2>v1.0.0<a class="headerlink" href="#v1-0-0" title="Link to this heading">#</a></h2>
+<section id="id28">
+<h3>Documentation<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Update documentation to match v1.0</p></li>
 <li><p>Installation instructions updated on how to find the device after wifi has been configured.</p></li>
@@ -773,8 +756,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added additional http error codes to troubleshooting documentation</p></li>
 </ul>
 </section>
-<section id="id28">
-<h3>User interface<a class="headerlink" href="#id28" title="Permalink to this heading">¶</a></h3>
+<section id="id29">
+<h3>User interface<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Upgraded to bootstrap v5.1 for web pages.</p></li>
 <li><p>Added button on index page to direct to github issues.</p></li>
@@ -785,8 +768,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Added function on format page so that it’s easy to copy a format template from the docs (simplify service integration).</p></li>
 </ul>
 </section>
-<section id="id29">
-<h3>Features<a class="headerlink" href="#id29" title="Permalink to this heading">¶</a></h3>
+<section id="id30">
+<h3>Features<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Added advanced setting to ignore angles that are lower than water. This is disabled by default.</p></li>
 <li><p>Added support for MPU6500 (standard is MPU6050).</p></li>
@@ -803,8 +786,8 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 <li><p>Advanced settings: Adjust resolution of temp sensor (9 bits to 12 bits), higher resolution takes longer thus reducing battery life</p></li>
 </ul>
 </section>
-<section id="id30">
-<h3>Issues addressed<a class="headerlink" href="#id30" title="Permalink to this heading">¶</a></h3>
+<section id="id31">
+<h3>Issues addressed<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>BUG: Fixed issue in formula calculation in case there were a gap in the data series</p></li>
 <li><p>BUG: Field name for wifi strength changed from “rssi” to “RSSI”</p></li>
@@ -814,7 +797,7 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </section>
 </section>
 <section id="v0-9-0">
-<h2>v0.9.0<a class="headerlink" href="#v0-9-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.9.0<a class="headerlink" href="#v0-9-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added one http push target that uses HTTP GET. This can be used with ubidots or blynk api’s.</p></li>
 <li><p>Added function to test push targets from configuration page. It will send data and show the return code as a first step.</p></li>
@@ -841,7 +824,7 @@ to the Gateway and then forward this to the correct endpoint.</p></li>
 </ul>
 </section>
 <section id="v0-8-0">
-<h2>v0.8.0<a class="headerlink" href="#v0-8-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.8.0<a class="headerlink" href="#v0-8-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added option to set http headers (2 per http endpoint), these can be used for
 other http formats than json (default) and for adding authentication headers.</p></li>
@@ -863,7 +846,7 @@ servers might support this feature.</p></li>
 </ul>
 </section>
 <section id="v0-7-1">
-<h2>v0.7.1<a class="headerlink" href="#v0-7-1" title="Permalink to this heading">¶</a></h2>
+<h2>v0.7.1<a class="headerlink" href="#v0-7-1" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added instructions for how to configure integration with Fermentrack</p></li>
 <li><p>Added instructions for how to configure integration with Ubidots</p></li>
@@ -875,7 +858,7 @@ servers might support this feature.</p></li>
 </ul>
 </section>
 <section id="v0-7-0">
-<h2>v0.7.0<a class="headerlink" href="#v0-7-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.7.0<a class="headerlink" href="#v0-7-0" title="Link to this heading">#</a></h2>
 <p>Latest stable version.</p>
 <ul class="simple">
 <li><p>SSL support for HTTP targets</p></li>
@@ -900,7 +883,7 @@ the behaviour in v0.6 is wanted this can be done via the format editor.</p></li>
 </ul>
 </section>
 <section id="v0-6-0">
-<h2>v0.6.0<a class="headerlink" href="#v0-6-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.6.0<a class="headerlink" href="#v0-6-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Changed the wifi manager and refactored wifi.cpp</p></li>
 <li><p>LED is now turned on when Wifi Portal is open</p></li>
@@ -915,7 +898,7 @@ the behaviour in v0.6 is wanted this can be done via the format editor.</p></li>
 </ul>
 </section>
 <section id="v0-5-0">
-<h2>v0.5.0<a class="headerlink" href="#v0-5-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.5.0<a class="headerlink" href="#v0-5-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Added feature to calculate formula on device</p></li>
 <li><p>Total rewrite of documentation</p></li>
@@ -926,186 +909,58 @@ the behaviour in v0.6 is wanted this can be done via the format editor.</p></li>
 </ul>
 </section>
 <section id="v0-4-0">
-<h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Permalink to this heading">¶</a></h2>
+<h2>v0.4.0<a class="headerlink" href="#v0-4-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>First public release</p></li>
 </ul>
 </section>
 </section>
 
-        </article>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="functionality.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Functionality</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="intro.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Getting started</div>
       </div>
-      <footer>
-        
-        <div class="related-pages">
-          <a class="next-page" href="intro.html">
-              <div class="page-info">
-                <div class="context">
-                  <span>Next</span>
-                </div>
-                <div class="title">Getting started</div>
-              </div>
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-            </a>
-          <a class="prev-page" href="functionality.html">
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-              <div class="page-info">
-                <div class="context">
-                  <span>Previous</span>
-                </div>
-                
-                <div class="title">Functionality</div>
-                
-              </div>
-            </a>
-        </div>
-        <div class="bottom-of-page">
-          <div class="left-details">
-            <div class="copyright">
-                Copyright &#169; 2021-2026, Magnus Persson
-            </div>
-            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
-            
-            <a href="https://github.com/pradyunsg/furo">Furo</a>
-            
-          </div>
-          <div class="right-details">
-            
-          </div>
-        </div>
-        
-      </footer>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
     </div>
-    <aside class="toc-drawer">
-      
-      
-      <div class="toc-sticky toc-scroll">
-        <div class="toc-title-container">
-          <span class="toc-title">
-            On this page
-          </span>
-        </div>
-        <div class="toc-tree-container">
-          <div class="toc-tree">
-            <ul>
-<li><a class="reference internal" href="#">Releases</a><ul>
-<li><a class="reference internal" href="#v2-6-0">v2.6.0</a><ul>
-<li><a class="reference internal" href="#new-features">New features</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-5-0">v2.5.0</a><ul>
-<li><a class="reference internal" href="#id2">New features</a></li>
-<li><a class="reference internal" href="#bugs-fixed">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-4-1">v2.4.1</a><ul>
-<li><a class="reference internal" href="#id3">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-4-0">v2.4.0</a><ul>
-<li><a class="reference internal" href="#id4">New features</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-3-0">v2.3.0</a><ul>
-<li><a class="reference internal" href="#id5">New features</a></li>
-<li><a class="reference internal" href="#dropped-features">Dropped features</a></li>
-<li><a class="reference internal" href="#id6">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-2-1">v2.2.1</a><ul>
-<li><a class="reference internal" href="#id7">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-2-0">v2.2.0</a><ul>
-<li><a class="reference internal" href="#id8">New features</a></li>
-<li><a class="reference internal" href="#new-features-esp32-only">New features (ESP32 only)</a></li>
-<li><a class="reference internal" href="#id9">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-1-0">v2.1.0</a><ul>
-<li><a class="reference internal" href="#id10">New features</a></li>
-<li><a class="reference internal" href="#id11">Bugs fixed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v2-0-1">v2.0.1</a></li>
-<li><a class="reference internal" href="#v2-0-0">v2.0.0</a><ul>
-<li><a class="reference internal" href="#id12">New features</a></li>
-<li><a class="reference internal" href="#issues-adressed">Issues adressed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-4-1">v1.4.1</a><ul>
-<li><a class="reference internal" href="#id13">Issues adressed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-4-0">v1.4.0</a><ul>
-<li><a class="reference internal" href="#features">Features</a></li>
-<li><a class="reference internal" href="#known-issues">Known issues</a></li>
-<li><a class="reference internal" href="#maintenance">Maintenance</a></li>
-<li><a class="reference internal" href="#documentation">Documentation</a></li>
-<li><a class="reference internal" href="#id14">Issues adressed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-3-1">v1.3.1</a></li>
-<li><a class="reference internal" href="#v1-3-0">v1.3.0</a><ul>
-<li><a class="reference internal" href="#id15">Features</a></li>
-<li><a class="reference internal" href="#id16">Documentation</a></li>
-<li><a class="reference internal" href="#id17">Issues adressed</a></li>
-<li><a class="reference internal" href="#other">Other</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-2-1">v1.2.1</a><ul>
-<li><a class="reference internal" href="#id18">Issues adressed</a></li>
-<li><a class="reference internal" href="#id19">Other</a></li>
-<li><a class="reference internal" href="#id20">Documentation</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-2-0">v1.2.0</a><ul>
-<li><a class="reference internal" href="#id21">Features</a></li>
-<li><a class="reference internal" href="#id22">Documentation</a></li>
-<li><a class="reference internal" href="#id23">Issues adressed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-1-1">v1.1.1</a></li>
-<li><a class="reference internal" href="#v1-1-0">v1.1.0</a><ul>
-<li><a class="reference internal" href="#id24">Features</a></li>
-<li><a class="reference internal" href="#known-issues-not-yet-fixed">Known issues, not yet fixed</a></li>
-<li><a class="reference internal" href="#issues-addressed">Issues addressed</a></li>
-<li><a class="reference internal" href="#user-interface">User interface</a></li>
-<li><a class="reference internal" href="#id25">Documentation</a></li>
-<li><a class="reference internal" href="#id26">Other</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v1-0-0">v1.0.0</a><ul>
-<li><a class="reference internal" href="#id27">Documentation</a></li>
-<li><a class="reference internal" href="#id28">User interface</a></li>
-<li><a class="reference internal" href="#id29">Features</a></li>
-<li><a class="reference internal" href="#id30">Issues addressed</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#v0-9-0">v0.9.0</a></li>
-<li><a class="reference internal" href="#v0-8-0">v0.8.0</a></li>
-<li><a class="reference internal" href="#v0-7-1">v0.7.1</a></li>
-<li><a class="reference internal" href="#v0-7-0">v0.7.0</a></li>
-<li><a class="reference internal" href="#v0-6-0">v0.6.0</a></li>
-<li><a class="reference internal" href="#v0-5-0">v0.5.0</a></li>
-<li><a class="reference internal" href="#v0-4-0">v0.4.0</a></li>
-</ul>
-</li>
-</ul>
-
-          </div>
-        </div>
-      </div>
-      
-      
-    </aside>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2021-2026, Magnus Persson</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=1e3cc387"></script>
-    <script src="_static/doctools.js?v=888ff710"></script>
-    <script src="_static/sphinx_highlight.js?v=4825356b"></script>
-    <script src="_static/scripts/furo.js?v=5fa4622c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/design-tabs.js?v=36754332"></script>
-    </body>
+</footer>
+      <script src="_static/documentation_options.js?v=3c4615cf"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script></body>
 </html>

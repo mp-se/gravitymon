@@ -8,8 +8,29 @@ v2.6.0
 
 New features
 ++++++++++++
+- Added axis calibration for the gyro. A guide in the gyro page takes a few readings while rolling the device on a table and calculates the real axis of the case and the accelerometer bias, the angle will then be the same regardless of how the device is rolled or how the gyro is mounted. The result is stored in the `gyro_calibration_data` setting together with the gyro offsets. Doing a new gyro calibration on the MPU-6050/6500 will clear it. It is recommended to recreate the gravity formula after doing this calibration. Contributed by georgjr2 (pull request #291).
+- The /api/gyro endpoint now also returns the acceleration (ax, ay, az in g) and if the reading is valid.
+- The build now fails if the firmware image is larger than the app partition. Before it was possible to build and flash an image that was too large and would not boot.
 - Merged the UI project into the main project to avoid having two separate repositories. The UI is now built into the firmware and will be served from the device itself. This simplifies the build process and ensures that the UI is always in sync with the firmware version.
 - Added language support for English, Swedish, Spanish, German, French, Dutch, Norwegian, Danish, Polish, Portuguese, Italian and Chinese. The language can be selected in the configuration page and will be saved in the device settings.
+- Added flag to force the device to send BLE data even when no valid readings are found. This is useful for testing BLE functionality and can be enabled in the configuration page.
+- Updated BLE measurement handling and clarified the setting for sending BLE data without a valid measurement.
+- Added a BrewGraph Gravity HTTP POST URL preset.
+- Added the ``${ip-address}`` and ``${run-mode}`` placeholders to custom push templates.
+- Added null-capable measurement placeholders (for example ``${temp-null}``, ``${gravity-null}``, ``${tilt-null}``, and ``${corr-gravity-null}``) for payloads that need ``null`` instead of invalid numeric values, along with a matching HTTP POST quick-selector preset.
+- Added device option "Disable LED in gravity mode" (default off) that keeps the LED off during gravity mode to save battery.
+- Added protection for firmware updates. The firmware file is now checked before it is flashed, both in the web UI (before the upload starts) and on the device (the first bytes of the upload). A file that is not a firmware image, is built for another chip, or has a different file name than the one the device reports is rejected.
+- Added automatic rollback on ESP32 targets. If a newly flashed firmware crashes or hangs and never reports that it works, the device restarts into the previous working firmware after a few attempts. Rollback only works for updates made to a version that includes this feature, so the first update to this version is not protected. A firmware that fails before the startup code runs can only be recovered by flashing the device again.
+- Added a hardware test firmware (``gravity-hw-*`` targets, binaries in ``bin/hw-test/``) for checking a newly built device. It runs without WiFi, tests the gyro, temperature sensor, battery, file system and chip, and prints a PASS/FAIL report on the serial console (115200 baud).
+- BLE and charging pin settings are no longer compiled into the ESP8266 firmware to reduce memory usage (about 120 bytes RAM and 480 bytes flash). They are only available on ESP32 targets.
+
+Bugs fixed
+++++++++++
+- Migration of the old v1 configuration (``/gravitymon.json``) and hardware settings (``/hardware.json``) lost all migrated settings, including the gyro calibration, formula data and push targets, because the migrated values were written to an empty JSON object (ArduinoJson 7 incompatibility). The device then started with default settings and the old file was removed.
+- The migration is now skipped if a current configuration file (``/gravitymon2.json``) already exists, so an old v1 file (for example after a downgrade) can no longer overwrite newer settings. The old file is left untouched.
+- After a successful migration the old files are now renamed to ``/gravitymon.json.bak`` and ``/hardware.json.bak`` instead of being deleted, so the original settings can be downloaded and checked from the file list in the UI. The backups are removed by a factory reset.
+- The confirmation dialogs in the UI (for example when deleting a file) did not open since the Bootstrap script was replaced with a smaller version, which meant that no delete command was sent. The dialogs now work again.
+- The help texts on the input fields in the UI were not shown, they are now displayed as tooltips.
 
 v2.5.0
 ======
@@ -51,7 +72,7 @@ v2.4.0
 
 New features
 ++++++++++++
-* Added meta data to mDNS broadcast (app, version, id), used by GravityMon Gateway to map device id towards name when using BLE. 
+* Added metadata to the mDNS broadcast (app, version, id), which can help compatible receivers identify a device.
 * Updated code to use NAN instead of -273 as invalid temperature
 * When data is invalid send 0xffff in the ble payload to indicate that,
 
@@ -126,7 +147,7 @@ New features
 * Removed flash logging of runtime data since this is no longer needed.
 * New gyro support ICM-42670-P
 * Adds support for ImprovWiFi which allows for configuraition of wifi settings when flashed with the web flasher.
-* Refactored code base so its now shared with Gravitymon Gateway and Pressuremon.
+* Refactored the code base so it could be shared with related firmware projects.
 * Format editor will now validate json payloads for http post and mqtt when selecting preview. 
 * Optimized reset counter code to avoid writes to flash.
 
@@ -193,8 +214,7 @@ New features
 * Added feature to force device to search for the stronget AP.
 * Fixed the issue with gyro not working on c3 board (had to disable LED since it collides with gyro).
 * Removed BLE GravityMon Service option since this is not really performing well.
-* Added WIFI Direct Connect option with GravityMon Gateway, I hope this will help with wifi connection issues in my steel fermenter and force a connect to the designated AP. Wifi Direct will send the data via http 
-  to the Gateway and then forward this to the correct endpoint. 
+* Added Wi-Fi Direct Connect mode for sending measurements to a configured receiver access point over HTTP.
 * Added line breaks to format editor for easier editing
 * Added check if device is responding and notify user when there is an issue
 * Redesign of user interface using VueJS as the base 
@@ -279,7 +299,7 @@ Features
 * Added option to select a default gravity formula under settings. This is based on measurements from several different devices.
 * Increased the number of decimals for tilt/angle (3), temperature (2), plato (2), runtime (2).
 * Added ${battery-percent} as new variable for use in format templates.
-* Added battery saving mode. When battery drops below 20% the sleep interval will be changed to 1 hour. Can be disabled in advanced configuration.
+* Added battery saving mode. In the current firmware, when estimated battery charge drops below 30%, the sleep interval is changed to 1 hour. The feature can be disabled in advanced configuration.
 
 Documentation
 +++++++++++++

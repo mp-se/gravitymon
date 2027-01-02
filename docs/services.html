@@ -1,209 +1,64 @@
-<!doctype html>
-<html class="no-js" lang="en" data-content_root="">
-  <head><meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Data Formats" href="data.html" /><link rel="prev" title="Building a device" href="hardware_build.html" />
-
-    <!-- Generated with Sphinx 7.1.2 and Furo 2024.08.06 -->
-        <title>Service Integration - Gravitymon v2.6.0</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=354aac6f" />
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Service Integration - Gravitymon v2.6.0</title><link rel="shortcut icon" href="_static/gravitymon_logo_s.png"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Data Formats" href="data.html" /><link rel="prev" title="Building a device" href="hardware_build.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=302659d7" />
-    
-    
-
-
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=199fee78" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body {
-    --color-code-background: #f8f8f8;
-  --color-code-foreground: black;
-  
-  }
-  @media not print {
-    body[data-theme="dark"] {
-      --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-    }
-    @media (prefers-color-scheme: dark) {
-      body:not([data-theme="light"]) {
-        --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-      }
-    }
-  }
-</style></head>
-  <body>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
     
-    <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
-    </script>
-    
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-  <symbol id="svg-toc" viewBox="0 0 24 24">
-    <title>Contents</title>
-    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
-      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-menu" viewBox="0 0 24 24">
-    <title>Menu</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
-    <title>Expand</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-  </symbol>
-  <symbol id="svg-sun" viewBox="0 0 24 24">
-    <title>Light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon" viewBox="0 0 24 24">
-    <title>Dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-    </svg>
-  </symbol>
-  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
-    <title>Auto light/dark, in light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
-      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
-      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
-      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
-      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
-      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
-      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
-      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
-      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
-      <circle cx="14.5" cy="9.55" r="3.6"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
-    <title>Auto light/dark, in dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
-      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
-      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
-      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
-      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
-      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
-      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
-      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-pencil" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
-      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-      <path d="M13.5 6.5l4 4" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-  <symbol id="svg-eye" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-      <path
-        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-</svg>
-
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
-<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
-<label class="overlay sidebar-overlay" for="__navigation">
-  <div class="visually-hidden">Hide navigation sidebar</div>
-</label>
-<label class="overlay toc-overlay" for="__toc">
-  <div class="visually-hidden">Hide table of contents sidebar</div>
-</label>
-
-<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
-
-
-
-<div class="page">
-  <header class="mobile-header">
-    <div class="header-left">
-      <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
-      </label>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Service Integration"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      <img class="light-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <img class="dark-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <strong>Gravitymon</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
     </div>
-    <div class="header-center">
-      <a href="index.html"><div class="brand">Gravitymon v2.6.0</div></a>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
     </div>
-    <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-        </button>
-      </div>
-      <label class="toc-overlay-icon toc-header-icon" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-      </label>
-    </div>
-  </header>
-  <aside class="sidebar-drawer">
-    <div class="sidebar-container">
-      
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
-  
-  <div class="sidebar-logo-container">
-    <img class="sidebar-logo" src="_static/gravitymon_logo.png" alt="Logo"/>
   </div>
-  
-  <span class="sidebar-brand-text">Gravitymon v2.6.0</span>
-  
-</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
-  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
-  <input type="hidden" name="check_keywords" value="yes">
-  <input type="hidden" name="area" value="default">
-</form>
-<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="functionality.html">Functionality</a></li>
 <li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a></li>
@@ -213,9 +68,8 @@
 <li class="toctree-l1"><a class="reference internal" href="format-template.html">Format Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hardware_build.html">Building a device</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Service Integration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Service Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data.html">Data Formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gateway.html">Gateway</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom.html">Custom boards</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compiling.html">Compiling the software</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
@@ -223,45 +77,90 @@
 <li class="toctree-l1"><a class="reference internal" href="q_and_a.html">Q &amp; A</a></li>
 </ul>
 
-</div>
-</div>
-
+        </div>
       </div>
-      
     </div>
   </aside>
-  <div class="main">
-    <div class="content">
-      <div class="article-container">
-        <a href="#" class="back-to-top muted-link">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
-          </svg>
-          <span>Back to top</span>
-        </a>
-        <div class="content-icon-container">
-          
-
-<div class="theme-toggle-container theme-toggle-content">
-            <button class="theme-toggle">
-              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-            </button>
-          </div>
-          <label class="toc-overlay-icon toc-content-icon" for="__toc">
-            <div class="visually-hidden">Toggle table of contents sidebar</div>
-            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-          </label>
-        </div>
-        <article role="main" id="furo-main-content">
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#brewgraph">BrewGraph</a></li>
+<li><a class="reference internal" href="#brewfather">Brewfather</a></li>
+<li><a class="reference internal" href="#fermentrack">Fermentrack</a></li>
+<li><a class="reference internal" href="#grainfather">Grainfather</a></li>
+<li><a class="reference internal" href="#ubidots">UBIdots</a></li>
+<li><a class="reference internal" href="#home-assistant">Home Assistant</a></li>
+<li><a class="reference internal" href="#brewer-s-friend">Brewer&#8217;s Friend</a></li>
+<li><a class="reference internal" href="#brewspy">Brewspy</a></li>
+<li><a class="reference internal" href="#beercraft">BeerCraft</a></li>
+<li><a class="reference internal" href="#thingspeak">Thingspeak</a></li>
+<li><a class="reference internal" href="#blynk-io">Blynk.io</a></li>
+<li><a class="reference internal" href="#brewpi-remix">BrewPi Remix</a></li>
+<li><a class="reference internal" href="#brewpiless">Brewpiless</a></li>
+<li><a class="reference internal" href="#brewblox">BrewBlox</a></li>
+<li><a class="reference internal" href="#bierbot-bricks">BierBot Bricks</a></li>
+<li><a class="reference internal" href="#craftbeerpi">CraftbeerPi</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">Gravitymon</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Service Integration</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
           <section id="service-integration">
-<span id="services"></span><h1>Service Integration<a class="headerlink" href="#service-integration" title="Permalink to this heading">¶</a></h1>
+<span id="services"></span><h1>Service Integration<a class="headerlink" href="#service-integration" title="Link to this heading">#</a></h1>
 <p>This chapter contains a list of targets and what configuration is needed to interact with them.</p>
+<section id="brewgraph">
+<h2>BrewGraph<a class="headerlink" href="#brewgraph" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://www.brewgraph.com">BrewGraph</a> is a service for collecting and graphing your brewing data, made by the same author as GravityMon.
+It can be self hosted for free or used as a hosted service. The hosted version is a free beta that is currently invite-only, with a waitlist.</p>
+<p>Add a Gravitymon device in BrewGraph under <strong>Devices</strong> and copy the device token that is shown (it’s only shown once).</p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">ingest</span><span class="o">.</span><span class="n">brewgraph</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ingest</span><span class="o">/</span><span class="n">gravitymon</span>
+</span></pre></div>
+</div>
+<p>For the hosted version, select <strong>BrewGraph gravity</strong> under <strong>Predefined URLs</strong> to fill in this address. If you are self hosting, replace
+<code class="docutils literal notranslate"><span class="pre">ingest.brewgraph.com</span></code> with the address of your own server.</p>
+<ul class="simple">
+<li><p>Enter the device token in the <strong>Token 1</strong> field</p></li>
+<li><p>Select <strong>JSON data</strong> under <strong>Predefined headers</strong></p></li>
+<li><p>Use the default format template, or select <strong>GravityMon v2</strong> under <strong>Predefined formats</strong></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The free plan on the hosted version accepts one reading every 900 seconds, so set the sleep interval to at least <code class="docutils literal notranslate"><span class="pre">900</span></code>. Readings that are
+sent more often are rejected with the HTTP error 429. There is no such limit when self hosting.</p>
+</div>
+<p>Documentation on this can be found under <a class="reference external" href="https://www.brewgraph.com/docs/devices/gravitymon.html">BrewGraph GravityMon setup</a></p>
+</section>
 <section id="brewfather">
-<h2>Brewfather<a class="headerlink" href="#brewfather" title="Permalink to this heading">¶</a></h2>
+<h2>Brewfather<a class="headerlink" href="#brewfather" title="Link to this heading">#</a></h2>
 <p>Brewfather is an all in one service that allows you to manage you recipes and brews.</p>
 <p><strong>Option 1</strong> - iSpindle Endpoint</p>
 <p>This option makes use of the standard http (1 or 2) endpoints in the push section. If you are using SG then the device name needs to end with [SG] or brewfather will assume
@@ -269,63 +168,63 @@ that the data is in plato. You can also modify the format template using the fol
 <p>Update the following part <cite>“gravity”: ${gravity-plato},</cite> or <cite>“name” : “${mdns}[SG]”,`</cite></p>
 <p>This makes use of the standard format template, no changes needed.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>http://log.brewfather.net/ispindel?id=&lt;yourid&gt;
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">http://log.brewfather.net/ispindel?id=&lt;yourid&gt;
+</span></pre></div>
 </div>
 <p>Documentation on this can be found under <a class="reference external" href="https://docs.brewfather.app/integrations/ispindel">Brewfather iSpindle Endpoint</a></p>
 <p><strong>Option 2</strong> - Custom Stream</p>
 <p>This option makes use of the http push endpoint with a custom format template. Just enter the http stream address found
 on brewfather, not other settings are needed. The stream endpoint URL has the following format:</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>http://log.brewfather.net/stream?id=&lt;yourid&gt;
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">http://log.brewfather.net/stream?id=&lt;yourid&gt;
+</span></pre></div>
 </div>
 <p>Documentation on this can be found under <a class="reference external" href="https://docs.brewfather.app/integrations/custom-stream">Brewfather Custom Endpoint</a></p>
 <p>The implementation is basically a http request with the following format template:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
-   &quot;name&quot;: &quot;${mdns}&quot;,
-   &quot;temp&quot;: ${temp},
-   &quot;aux_temp&quot;: 0,
-   &quot;ext_temp&quot;: 0,
-   &quot;temp_unit&quot;: &quot;${temp-unit}&quot;,
-   &quot;gravity&quot;: ${gravity},
-   &quot;gravity_unit&quot;: &quot;${gravity-unit}&quot;,
-   &quot;pressure&quot;: 0,
-   &quot;pressure_unit&quot;: &quot;PSI&quot;,
-   &quot;ph&quot;: 0,
-   &quot;bpm&quot;: 0,
-   &quot;comment&quot;: &quot;&quot;,
-   &quot;beer&quot;: &quot;&quot;,
-   &quot;battery&quot;: ${battery}
-}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{
+</span><span data-line="2">   "name": "${mdns}",
+</span><span data-line="3">   "temp": ${temp},
+</span><span data-line="4">   "aux_temp": 0,
+</span><span data-line="5">   "ext_temp": 0,
+</span><span data-line="6">   "temp_unit": "${temp-unit}",
+</span><span data-line="7">   "gravity": ${gravity},
+</span><span data-line="8">   "gravity_unit": "${gravity-unit}",
+</span><span data-line="9">   "pressure": 0,
+</span><span data-line="10">   "pressure_unit": "PSI",
+</span><span data-line="11">   "ph": 0,
+</span><span data-line="12">   "bpm": 0,
+</span><span data-line="13">   "comment": "",
+</span><span data-line="14">   "beer": "",
+</span><span data-line="15">   "battery": ${battery}
+</span><span data-line="16">}
+</span></pre></div>
 </div>
 </section>
 <section id="fermentrack">
-<h2>Fermentrack<a class="headerlink" href="#fermentrack" title="Permalink to this heading">¶</a></h2>
+<h2>Fermentrack<a class="headerlink" href="#fermentrack" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://www.fermentrack.com">Fermentrack</a> is a open source brewing software to monitor and control fermentation.</p>
 <p>GravityMon can be installed and used as an iSpindle. Just register the device as an iSpindle and use the defined endpoint which normally is:</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">myservername</span><span class="o">/</span><span class="n">ispindel</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">myservername</span><span class="o">/</span><span class="n">ispindel</span>
+</span></pre></div>
 </div>
 </section>
 <section id="grainfather">
-<h2>Grainfather<a class="headerlink" href="#grainfather" title="Permalink to this heading">¶</a></h2>
+<h2>Grainfather<a class="headerlink" href="#grainfather" title="Link to this heading">#</a></h2>
 <p>In the Grainfather App select the <strong>+</strong> button under <strong>Equipment</strong>, then choose <strong>Fermentation Tracking Equipment</strong> &gt; <strong>iSpindel DIY electronic Hydrometer</strong>
 and enter the <strong>name</strong> for the iSpindle and save it. Select the iSpindle under <strong>Equipment</strong> and open <strong>View instructions</strong> and make a note
 of the <strong>Server URL</strong> displayed (e.g. /iot/<strong>mydevice</strong>/ispindel). Where the <strong>mydevice</strong> value/content is different for each iSpindle.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
 <p>Under Gravitymon configuration menue <strong>Push-Targets</strong> select <strong>HTTP-Post</strong>, into <strong>HTTP URL</strong> field enter the URL. Set interval to a value higher
 than 900, ie. 910 to avoid server rejecting data.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">community</span><span class="o">.</span><span class="n">grainfather</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">iot</span><span class="o">/**</span><span class="n">mydevice</span><span class="o">**/</span><span class="n">ispindel</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">community</span><span class="o">.</span><span class="n">grainfather</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">iot</span><span class="o">/**</span><span class="n">mydevice</span><span class="o">**/</span><span class="n">ispindel</span>
+</span></pre></div>
 </div>
 <p>Select <strong>JSON Data</strong> for <strong>HTTP Header</strong>
 Select <strong>iSpindel</strong> for <strong>Data format</strong></p>
 </section>
 <section id="ubidots">
-<h2>UBIdots<a class="headerlink" href="#ubidots" title="Permalink to this heading">¶</a></h2>
+<h2>UBIdots<a class="headerlink" href="#ubidots" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://www.ubidots.com">UBIdots</a> is a IoT service that display data collected various sources. There is a limitation on this service where it can only handle 10 variables per device so
 you might need to reduce the number of values sent to the service. It will also treat every parameter as a number unless you create a custom device type and explicit define the string values
 as text. This will require a paid subscription (as I interpret the documentation). The example format below will only send numbers so that should work fine with the paid subscription.</p>
@@ -334,120 +233,120 @@ Swap the text &lt;devicename&gt; with the name you want to show in ubidots.</p>
 <p><strong>Option 1</strong> - token as an URL parameter</p>
 <p>Enter the following as URL:</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>http://industrial.api.ubidots.com/api/v1.6/devices/&lt;devicename&gt;/?token=&lt;api-token&gt;
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">http://industrial.api.ubidots.com/api/v1.6/devices/&lt;devicename&gt;/?token=&lt;api-token&gt;
+</span></pre></div>
 </div>
 <p>This is the less secure option.</p>
 <p><strong>Option 2</strong> - token as the http header</p>
 <p>Enter the following as URL, use either standard or ssl.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">industrial</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">ubidots</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v1</span><span class="mf">.6</span><span class="o">/</span><span class="n">devices</span><span class="o">/&lt;</span><span class="n">devicename</span><span class="o">&gt;</span>
-<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">industrial</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">ubidots</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v1</span><span class="mf">.6</span><span class="o">/</span><span class="n">devices</span><span class="o">/&lt;</span><span class="n">devicename</span><span class="o">&gt;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">industrial</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">ubidots</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v1</span><span class="mf">.6</span><span class="o">/</span><span class="n">devices</span><span class="o">/&lt;</span><span class="n">devicename</span><span class="o">&gt;</span>
+</span><span data-line="2"><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">industrial</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">ubidots</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">v1</span><span class="mf">.6</span><span class="o">/</span><span class="n">devices</span><span class="o">/&lt;</span><span class="n">devicename</span><span class="o">&gt;</span>
+</span></pre></div>
 </div>
 <p>Under <cite>Headers</cite> (button after the http url in the UI) enter the following string:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
+</span></pre></div>
 </div>
 <p>This is the more secure option.</p>
 <p>Even though ubidots can handle the default iSpindle format it probably better to just post the data you want. This is an example of a
 format template that can be used. For information on customizing the format see <a class="reference internal" href="format-template.html#format-template"><span class="std std-ref">Format Templates</span></a>.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
-   &quot;temperature&quot;: ${temp},
-   &quot;gravity&quot;: ${gravity},
-   &quot;angle&quot;: ${angle},
-   &quot;battery&quot;: ${battery},
-   &quot;RSSI&quot;: ${rssi}
-}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{
+</span><span data-line="2">   "temperature": ${temp},
+</span><span data-line="3">   "gravity": ${gravity},
+</span><span data-line="4">   "angle": ${angle},
+</span><span data-line="5">   "battery": ${battery},
+</span><span data-line="6">   "RSSI": ${rssi}
+</span><span data-line="7">}
+</span></pre></div>
 </div>
 </section>
 <section id="home-assistant">
-<h2>Home Assistant<a class="headerlink" href="#home-assistant" title="Permalink to this heading">¶</a></h2>
+<h2>Home Assistant<a class="headerlink" href="#home-assistant" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://www.homeassistant.io">HomeAssistant</a> is a platform for home automation and can collect sensor data
 from multiple devices.</p>
 <p>This setup uses the MQTT integration with home assistant to collect values from the device.</p>
 <p><strong>option 1</strong> - Static MQTT sensor setup</p>
 <p>This part of the configuration goes into the home assistant configuration.yaml file. The example assumes that the
 device is named <cite>gravmon2</cite></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mqtt</span><span class="p">:</span>
-   <span class="n">sensor</span><span class="p">:</span>
-      <span class="o">-</span> <span class="n">name</span><span class="p">:</span> <span class="s2">&quot;Gravmon2-Gravity&quot;</span>
-         <span class="n">state_topic</span><span class="p">:</span> <span class="s2">&quot;gravmon/gravmon2/gravity&quot;</span>
-         <span class="n">unique_id</span><span class="p">:</span> <span class="n">gravmon2_grav</span>
-         <span class="n">unit_of_measurement</span><span class="p">:</span> <span class="s2">&quot;SG&quot;</span>
-      <span class="o">-</span> <span class="n">name</span><span class="p">:</span> <span class="s2">&quot;Gravmon2-RSSI&quot;</span>
-         <span class="n">state_topic</span><span class="p">:</span> <span class="s2">&quot;gravmon/gravmon2/rssi&quot;</span>
-         <span class="n">unique_id</span><span class="p">:</span> <span class="n">gravmon2_rssi</span>
-         <span class="n">unit_of_measurement</span><span class="p">:</span> <span class="s2">&quot;dBm&quot;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">mqtt</span><span class="p">:</span>
+</span><span data-line="2">   <span class="n">sensor</span><span class="p">:</span>
+</span><span data-line="3">      <span class="o">-</span> <span class="n">name</span><span class="p">:</span> <span class="s2">"Gravmon2-Gravity"</span>
+</span><span data-line="4">         <span class="n">state_topic</span><span class="p">:</span> <span class="s2">"gravmon/gravmon2/gravity"</span>
+</span><span data-line="5">         <span class="n">unique_id</span><span class="p">:</span> <span class="n">gravmon2_grav</span>
+</span><span data-line="6">         <span class="n">unit_of_measurement</span><span class="p">:</span> <span class="s2">"SG"</span>
+</span><span data-line="7">      <span class="o">-</span> <span class="n">name</span><span class="p">:</span> <span class="s2">"Gravmon2-RSSI"</span>
+</span><span data-line="8">         <span class="n">state_topic</span><span class="p">:</span> <span class="s2">"gravmon/gravmon2/rssi"</span>
+</span><span data-line="9">         <span class="n">unique_id</span><span class="p">:</span> <span class="n">gravmon2_rssi</span>
+</span><span data-line="10">         <span class="n">unit_of_measurement</span><span class="p">:</span> <span class="s2">"dBm"</span>
+</span></pre></div>
 </div>
 <p>Enter the name of the MQTT server in Home Assistant in the URL. You might need to install that option
 first. This is the format needed to submit the data to the correct topics as needed above. You can add as
 many sensors / topics as you want. It’s also possible that you will need to create a user and supply the
 username / password to be able to publish messages on a topic.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: MQTT</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>gravmon/${mdns}/gravity:${gravity}|
-gravmon/${mdns}/rssi:${rssi}|
-gravmon/${mdns}/battery:${battery}|
-gravmon/${mdns}/temperature:${temp}|
-gravmon/${mdns}/tilt:${tilt}|
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">gravmon/${mdns}/gravity:${gravity}|
+</span><span data-line="2">gravmon/${mdns}/rssi:${rssi}|
+</span><span data-line="3">gravmon/${mdns}/battery:${battery}|
+</span><span data-line="4">gravmon/${mdns}/temperature:${temp}|
+</span><span data-line="5">gravmon/${mdns}/tilt:${tilt}|
+</span></pre></div>
 </div>
 <p><strong>option 2</strong> - Autodiscover using HA automation</p>
 <p>Replace the ${key} with data applicable to your device. Add this as an automation script (edit in yaml).
 It should show up as an entity under the MQTT integration. If not, check the logfiles for any parsing errors.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: MQTT</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>alias: gravmon_${id}
-sequence:
-  - service: mqtt.publish
-    data:
-      qos: 0
-      retain: true
-      topic: homeassistant/sensor/gravmon_${id}/gravity/config
-      payload: &gt;-
-        {&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},
-        &quot;uniq_id&quot;:&quot;${id}_grav&quot;, &quot;name&quot;:&quot;gravity&quot;,
-        &quot;unit_of_meas&quot;:&quot;${gravity-unit}&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/gravity&quot;
-        }
-  - service: mqtt.publish
-    data:
-      qos: 0
-      retain: true
-      topic: homeassistant/sensor/gravmon_${id}/temperature/config
-      payload: &gt;-
-        {&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},
-        &quot;uniq_id&quot;:&quot;${id}_temp&quot;,&quot;name&quot;:&quot;temperature&quot;,
-        &quot;dev_cla&quot;:&quot;temperature&quot;,&quot;unit_of_meas&quot;:&quot;°${temp-unit}&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/temperature&quot;
-        }
-  - service: mqtt.publish
-    data:
-      retain: true
-      topic: homeassistant/sensor/gravmon_${id}/rssi/config
-      payload: &gt;-
-        {&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},
-        &quot;uniq_id&quot;:&quot;${id}_rssi&quot;,&quot;name&quot;:&quot;rssi&quot;,
-        &quot;dev_cla&quot;:&quot;signal_strength&quot;,&quot;unit_of_meas&quot;:&quot;dBm&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/rssi&quot;
-        }
-- service: mqtt.publish
-   data:
-      retain: true
-      topic: homeassistant/sensor/gravmon_${id}/tilt/config
-      payload: &gt;-
-        {&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},
-        &quot;uniq_id&quot;:&quot;${id}_tilt&quot;,&quot;name&quot;:&quot;tilt&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/tilt&quot;
-        }
-- service: mqtt.publish
-   data:
-      retain: true
-      topic: homeassistant/sensor/gravmon_${id}/battery/config
-      payload: &gt;-
-        {&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},
-        &quot;uniq_id&quot;:&quot;${id}_batt&quot;,&quot;name&quot;:&quot;battery&quot;,
-        &quot;dev_cla&quot;:&quot;voltage&quot;,&quot;unit_of_meas&quot;:&quot;V&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/battery&quot;
-        }
-mode: restart
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">alias: gravmon_${id}
+</span><span data-line="2">sequence:
+</span><span data-line="3">  - service: mqtt.publish
+</span><span data-line="4">    data:
+</span><span data-line="5">      qos: 0
+</span><span data-line="6">      retain: true
+</span><span data-line="7">      topic: homeassistant/sensor/gravmon_${id}/gravity/config
+</span><span data-line="8">      payload: &gt;-
+</span><span data-line="9">        {"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},
+</span><span data-line="10">        "uniq_id":"${id}_grav", "name":"gravity",
+</span><span data-line="11">        "unit_of_meas":"${gravity-unit}","stat_t":"gravmon/${mdns}/gravity"
+</span><span data-line="12">        }
+</span><span data-line="13">  - service: mqtt.publish
+</span><span data-line="14">    data:
+</span><span data-line="15">      qos: 0
+</span><span data-line="16">      retain: true
+</span><span data-line="17">      topic: homeassistant/sensor/gravmon_${id}/temperature/config
+</span><span data-line="18">      payload: &gt;-
+</span><span data-line="19">        {"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},
+</span><span data-line="20">        "uniq_id":"${id}_temp","name":"temperature",
+</span><span data-line="21">        "dev_cla":"temperature","unit_of_meas":"°${temp-unit}","stat_t":"gravmon/${mdns}/temperature"
+</span><span data-line="22">        }
+</span><span data-line="23">  - service: mqtt.publish
+</span><span data-line="24">    data:
+</span><span data-line="25">      retain: true
+</span><span data-line="26">      topic: homeassistant/sensor/gravmon_${id}/rssi/config
+</span><span data-line="27">      payload: &gt;-
+</span><span data-line="28">        {"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},
+</span><span data-line="29">        "uniq_id":"${id}_rssi","name":"rssi",
+</span><span data-line="30">        "dev_cla":"signal_strength","unit_of_meas":"dBm","stat_t":"gravmon/${mdns}/rssi"
+</span><span data-line="31">        }
+</span><span data-line="32">- service: mqtt.publish
+</span><span data-line="33">   data:
+</span><span data-line="34">      retain: true
+</span><span data-line="35">      topic: homeassistant/sensor/gravmon_${id}/tilt/config
+</span><span data-line="36">      payload: &gt;-
+</span><span data-line="37">        {"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},
+</span><span data-line="38">        "uniq_id":"${id}_tilt","name":"tilt","stat_t":"gravmon/${mdns}/tilt"
+</span><span data-line="39">        }
+</span><span data-line="40">- service: mqtt.publish
+</span><span data-line="41">   data:
+</span><span data-line="42">      retain: true
+</span><span data-line="43">      topic: homeassistant/sensor/gravmon_${id}/battery/config
+</span><span data-line="44">      payload: &gt;-
+</span><span data-line="45">        {"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},
+</span><span data-line="46">        "uniq_id":"${id}_batt","name":"battery",
+</span><span data-line="47">        "dev_cla":"voltage","unit_of_meas":"V","stat_t":"gravmon/${mdns}/battery"
+</span><span data-line="48">        }
+</span><span data-line="49">mode: restart
+</span></pre></div>
 </div>
 <p><strong>option 3</strong> - Autodiscover using gravitymon</p>
 <p>It’s also possible to allow home assistant to do auto discovery and automatically create the sensor. This format
@@ -462,21 +361,21 @@ template will create two sensors and update the values for them.</p>
 will crash insted. Testing shows that more than 1000 characters of data will likley crash the device.</p>
 </div>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: MQTT</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>gravmon/${mdns}/temperature:${temp}|
-gravmon/${mdns}/gravity:${gravity}|
-gravmon/${mdns}/rssi:${rssi}|
-gravmon/${mdns}/tilt:${tilt}|
-gravmon/${mdns}/battery:${battery}|
-homeassistant/sensor/gravmon_${id}/temperature/config:{&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},&quot;uniq_id&quot;:&quot;${id}_temp&quot;,&quot;name&quot;:&quot;temperature&quot;,&quot;dev_cla&quot;:&quot;temperature&quot;,&quot;unit_of_meas&quot;:&quot;°${temp-unit}&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/temperature&quot;}|
-homeassistant/sensor/gravmon_${id}/gravity/config:{&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},&quot;uniq_id&quot;:&quot;${id}_grav&quot;,&quot;name&quot;:&quot;gravity&quot;,&quot;unit_of_meas&quot;:&quot; ${gravity-unit}&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/gravity&quot;}|
-homeassistant/sensor/gravmon_${id}/rssi/config:{&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},&quot;uniq_id&quot;:&quot;${id}_rssi&quot;,&quot;name&quot;:&quot;rssi&quot;,&quot;dev_cla&quot;:&quot;signal_strength&quot;,&quot;unit_of_meas&quot;:&quot;dBm&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/rssi&quot;}|
-homeassistant/sensor/gravmon_${id}/tilt/config:{&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},&quot;uniq_id&quot;:&quot;${id}_tilt&quot;,&quot;name&quot;:&quot;tilt&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/tilt&quot;}|
-homeassistant/sensor/gravmon_${id}/battery/config:{&quot;dev&quot;:{&quot;name&quot;:&quot;${mdns}&quot;,&quot;mdl&quot;:&quot;gravmon&quot;,&quot;sw&quot;:&quot;${app-ver}&quot;,&quot;ids&quot;:&quot;${id}&quot;},&quot;uniq_id&quot;:&quot;${id}_batt&quot;,&quot;name&quot;:&quot;battery&quot;,&quot;dev_cla&quot;:&quot;voltage&quot;,&quot;unit_of_meas&quot;:&quot;V&quot;,&quot;stat_t&quot;:&quot;gravmon/${mdns}/battery&quot;}|
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">gravmon/${mdns}/temperature:${temp}|
+</span><span data-line="2">gravmon/${mdns}/gravity:${gravity}|
+</span><span data-line="3">gravmon/${mdns}/rssi:${rssi}|
+</span><span data-line="4">gravmon/${mdns}/tilt:${tilt}|
+</span><span data-line="5">gravmon/${mdns}/battery:${battery}|
+</span><span data-line="6">homeassistant/sensor/gravmon_${id}/temperature/config:{"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},"uniq_id":"${id}_temp","name":"temperature","dev_cla":"temperature","unit_of_meas":"°${temp-unit}","stat_t":"gravmon/${mdns}/temperature"}|
+</span><span data-line="7">homeassistant/sensor/gravmon_${id}/gravity/config:{"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},"uniq_id":"${id}_grav","name":"gravity","unit_of_meas":" ${gravity-unit}","stat_t":"gravmon/${mdns}/gravity"}|
+</span><span data-line="8">homeassistant/sensor/gravmon_${id}/rssi/config:{"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},"uniq_id":"${id}_rssi","name":"rssi","dev_cla":"signal_strength","unit_of_meas":"dBm","stat_t":"gravmon/${mdns}/rssi"}|
+</span><span data-line="9">homeassistant/sensor/gravmon_${id}/tilt/config:{"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},"uniq_id":"${id}_tilt","name":"tilt","stat_t":"gravmon/${mdns}/tilt"}|
+</span><span data-line="10">homeassistant/sensor/gravmon_${id}/battery/config:{"dev":{"name":"${mdns}","mdl":"gravmon","sw":"${app-ver}","ids":"${id}"},"uniq_id":"${id}_batt","name":"battery","dev_cla":"voltage","unit_of_meas":"V","stat_t":"gravmon/${mdns}/battery"}|
+</span></pre></div>
 </div>
 </section>
 <section id="brewer-s-friend">
-<h2>Brewer’s Friend<a class="headerlink" href="#brewer-s-friend" title="Permalink to this heading">¶</a></h2>
+<h2>Brewer’s Friend<a class="headerlink" href="#brewer-s-friend" title="Link to this heading">#</a></h2>
 <p>Brewer’s friend is an all in one service that allows you to manage you recipes and brews.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -486,146 +385,169 @@ the available documentation. If this works please let</p>
 <p>You can find you API key when logged in to the service. Follow these <a class="reference external" href="https://docs.brewersfriend.com/devices/ispindel">instructions</a></p>
 <p><strong>Note there are different URLs if you are using plato or specific gravity!</strong></p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">log</span><span class="o">.</span><span class="n">brewersfriend</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ispindel</span><span class="o">/</span><span class="p">[</span><span class="n">API</span> <span class="n">KEY</span><span class="p">]</span>
-<span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">log</span><span class="o">.</span><span class="n">brewersfriend</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ispindel_sg</span><span class="o">/</span><span class="p">[</span><span class="n">API</span> <span class="n">KEY</span><span class="p">]</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">log</span><span class="o">.</span><span class="n">brewersfriend</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ispindel</span><span class="o">/</span><span class="p">[</span><span class="n">API</span> <span class="n">KEY</span><span class="p">]</span>
+</span><span data-line="2"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">log</span><span class="o">.</span><span class="n">brewersfriend</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ispindel_sg</span><span class="o">/</span><span class="p">[</span><span class="n">API</span> <span class="n">KEY</span><span class="p">]</span>
+</span></pre></div>
 </div>
 <p>From what I can read in the documentation you need to add the API key as a token as well. This can be done using a custom
 format for the endpoint. Just add you API key after token.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
- &quot;name&quot; : &quot;${mdns}&quot;,
- &quot;ID&quot;: &quot;${id}&quot;,
- &quot;token&quot; : &quot;[API KEY]&quot;,
- &quot;interval&quot;: ${sleep-interval},
- &quot;temperature&quot;: ${temp},
- &quot;temp_units&quot;: &quot;${temp-unit}&quot;,
- &quot;gravity&quot;: ${gravity},
- &quot;angle&quot;: ${angle},
- &quot;battery&quot;: ${battery},
- &quot;RSSI&quot;: ${rssi}
-}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{
+</span><span data-line="2"> "name" : "${mdns}",
+</span><span data-line="3"> "ID": "${id}",
+</span><span data-line="4"> "token" : "[API KEY]",
+</span><span data-line="5"> "interval": ${sleep-interval},
+</span><span data-line="6"> "temperature": ${temp},
+</span><span data-line="7"> "temp_units": "${temp-unit}",
+</span><span data-line="8"> "gravity": ${gravity},
+</span><span data-line="9"> "angle": ${angle},
+</span><span data-line="10"> "battery": ${battery},
+</span><span data-line="11"> "RSSI": ${rssi}
+</span><span data-line="12">}
+</span></pre></div>
 </div>
 </section>
 <section id="brewspy">
-<h2>Brewspy<a class="headerlink" href="#brewspy" title="Permalink to this heading">¶</a></h2>
+<h2>Brewspy<a class="headerlink" href="#brewspy" title="Link to this heading">#</a></h2>
 <p>BrewSpy is a service that can show the history and manage the brew.</p>
 <p>You need to enter the Token found in brewspy. The field is found under the field for http configuration.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">brew</span><span class="o">-</span><span class="n">spy</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">ispindel</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">brew</span><span class="o">-</span><span class="n">spy</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">ispindel</span>
+</span></pre></div>
+</div>
+</section>
+<section id="beercraft">
+<h2>BeerCraft<a class="headerlink" href="#beercraft" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://beercraft.app">BeerCraft</a> is homebrewing software for recipes, brew logs and inventory. Readings from Gravitymon
+are added to the fermentation chart of your batch. Receiving device data requires a BeerCraft Pro subscription (there is a free trial).</p>
+<p>In BeerCraft go to <strong>Settings &gt; Hydrometers</strong>, select <strong>Add a hydrometer</strong>, choose <strong>Other</strong> and copy the address that is shown (it’s only shown once).</p>
+<p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">api</span><span class="o">.</span><span class="n">beercraft</span><span class="o">.</span><span class="n">app</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">ingest</span><span class="o">/&lt;</span><span class="n">your</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;/</span>
+</span></pre></div>
+</div>
+<p>Under the Gravitymon configuration menu <strong>Push-Targets</strong> select <strong>HTTP-Post</strong> and enter the address into the <strong>HTTP URL</strong> field.
+Select <strong>BrewFatherCustom</strong> under <strong>Predefined formats</strong> and <strong>JSON data</strong> under <strong>Predefined headers</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>BeerCraft only accepts HTTPS, so keep the <code class="docutils literal notranslate"><span class="pre">https://</span></code> prefix.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you are using the ESP8266 you can’t use the test feature from the web UI since this service requires SSL. Due to the
+small RAM size on that board it’s likely to crash when using SSL while the web server is running.</p>
+<p>To test this set a short sleep interval and tilt the device so it goes into gravity mode. If you have issues you can
+check the error log for any HTTP errors.</p>
 </div>
 </section>
 <section id="thingspeak">
-<h2>Thingspeak<a class="headerlink" href="#thingspeak" title="Permalink to this heading">¶</a></h2>
+<h2>Thingspeak<a class="headerlink" href="#thingspeak" title="Link to this heading">#</a></h2>
 <p>Thingspeak is an IoT platform for receiving data which can be visualized.</p>
 <p>In order to use this platform you need to create a channel (channel = device) and get the APIKEY for
 writing to the channel. Each channel can handle up to 8 measurements. In the http field enter the following URL.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">api</span><span class="o">.</span><span class="n">thingspeak</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">update</span><span class="o">.</span><span class="n">json</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">api</span><span class="o">.</span><span class="n">thingspeak</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">update</span><span class="o">.</span><span class="n">json</span>
+</span></pre></div>
 </div>
 <p>You also need to create a custom format for the selected endpoint where the field1-field8 contains the data
 you want to include. The example below sends 5 different values to the channel identified by the API key.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
-   &quot;api_key&quot;: &quot;&lt;your write api key for channel&gt;&quot;,
-   &quot;field1&quot;: ${gravity},
-   &quot;field2&quot;: ${temp},
-   &quot;field3&quot;: ${angle},
-   &quot;field4&quot;: ${battery},
-   &quot;field5&quot;: ${rssi}
-}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{
+</span><span data-line="2">   "api_key": "&lt;your write api key for channel&gt;",
+</span><span data-line="3">   "field1": ${gravity},
+</span><span data-line="4">   "field2": ${temp},
+</span><span data-line="5">   "field3": ${angle},
+</span><span data-line="6">   "field4": ${battery},
+</span><span data-line="7">   "field5": ${rssi}
+</span><span data-line="8">}
+</span></pre></div>
 </div>
 </section>
 <section id="blynk-io">
-<h2>Blynk.io<a class="headerlink" href="#blynk-io" title="Permalink to this heading">¶</a></h2>
+<h2>Blynk.io<a class="headerlink" href="#blynk-io" title="Link to this heading">#</a></h2>
 <p>Blynk is an IoT service which can be updated via http get. It also has an mobile device that can be used to show the data.</p>
 <p>In order to use this platform you need to create a device which can be used to receive the data. Each device will have a
 unique token that is used to identify it. You need to use the HTTP GET option (http-3) on the device for this to work. Enter the
 following URL in the UI. This will allow us to update several data points at once. I usually enter the token in the <code class="docutils literal notranslate"><span class="pre">token2</span></code> field
 so the format template does not contain any sensitive data and it’s easier to switch to another device.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP GET</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">blynk</span><span class="o">.</span><span class="n">cloud</span><span class="o">/</span><span class="n">external</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">batch</span><span class="o">/</span><span class="n">update</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">blynk</span><span class="o">.</span><span class="n">cloud</span><span class="o">/</span><span class="n">external</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">batch</span><span class="o">/</span><span class="n">update</span>
+</span></pre></div>
 </div>
 <p>In the format editor you can enter this template which will send 3 values to blynk. You can add as many as you want but make sure
 these are configured on the device with the correct validation option such as data type and range. The value should be on one line
 starting with a <code class="docutils literal notranslate"><span class="pre">?</span></code>. This string will be added to the URL above when doing the post. You can add more values if you want.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>?token=${token2}&amp;v1=${temp}&amp;v2=${gravity}&amp;v3=${angle}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">?token=${token2}&amp;v1=${temp}&amp;v2=${gravity}&amp;v3=${angle}
+</span></pre></div>
 </div>
 </section>
 <section id="brewpi-remix">
-<h2>BrewPi Remix<a class="headerlink" href="#brewpi-remix" title="Permalink to this heading">¶</a></h2>
+<h2>BrewPi Remix<a class="headerlink" href="#brewpi-remix" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://brewpiremix.com">BrewPi Remix</a> is a temperature fermentation controller that runs on a Pi and an Arduino or ESP8266 microcontroller.
 BrewPi Remix can recieve SG, Voltage and Temperature from Gravitymon.</p>
 <ul class="simple">
 <li><p>In Gravitymon, take note of your Host name (Home –&gt; Device –&gt; Host name:)</p></li>
 <li><p>On your Pi running BrewPi Remix, edit this file: <cite>/home/brewpi/settings/config.php</cite> and add this line:</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">iSpindel</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">your</span><span class="o">-</span><span class="n">Gravitymon</span><span class="o">-</span><span class="n">host</span><span class="o">-</span><span class="n">name</span><span class="o">&gt;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">iSpindel</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">your</span><span class="o">-</span><span class="n">Gravitymon</span><span class="o">-</span><span class="n">host</span><span class="o">-</span><span class="n">name</span><span class="o">&gt;</span>
+</span></pre></div>
 </div>
 <ul class="simple">
 <li><p>If not already set, add these lines (Clamps the readings to prevent wide swings):</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">clampSGUpper</span> <span class="o">=</span> <span class="mf">1.175</span>
-<span class="n">clampSGLower</span> <span class="o">=</span> <span class="mf">0.970</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">clampSGUpper</span> <span class="o">=</span> <span class="mf">1.175</span>
+</span><span data-line="2"><span class="n">clampSGLower</span> <span class="o">=</span> <span class="mf">0.970</span>
+</span></pre></div>
 </div>
 <ul class="simple">
 <li><p>After saving the changes, restart the script:</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">systemctl</span> <span class="n">restart</span> <span class="n">brewpi</span><span class="o">.</span><span class="n">service</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">sudo</span> <span class="n">systemctl</span> <span class="n">restart</span> <span class="n">brewpi</span><span class="o">.</span><span class="n">service</span>
+</span></pre></div>
 </div>
 <ul class="simple">
 <li><p>In Gravitymon, add push settings in: Configuration –&gt; Push settings –&gt; HTTP 1 (POST)</p></li>
 </ul>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">ip</span><span class="o">-</span><span class="n">address</span><span class="o">-</span><span class="n">of</span><span class="o">-</span><span class="n">your</span><span class="o">-</span><span class="n">BrewPi</span><span class="o">&gt;/</span><span class="n">brewpi</span><span class="o">-</span><span class="n">api</span><span class="o">.</span><span class="n">php</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">ip</span><span class="o">-</span><span class="n">address</span><span class="o">-</span><span class="n">of</span><span class="o">-</span><span class="n">your</span><span class="o">-</span><span class="n">BrewPi</span><span class="o">&gt;/</span><span class="n">brewpi</span><span class="o">-</span><span class="n">api</span><span class="o">.</span><span class="n">php</span>
+</span></pre></div>
 </div>
 <ul class="simple">
 <li><p>Save settings and run a test push: (Configuration –&gt; Test push –&gt; Test)</p></li>
 </ul>
 </section>
 <section id="brewpiless">
-<h2>Brewpiless<a class="headerlink" href="#brewpiless" title="Permalink to this heading">¶</a></h2>
+<h2>Brewpiless<a class="headerlink" href="#brewpiless" title="Link to this heading">#</a></h2>
 <p>If you connect the device to the brewpiless access point there is not way to access the user interface for configuration so it’s recommended to connect the device to your normal network.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
 <p>The device need to have a name starting with iSpindle, for example <cite>iSpindel000</cite>. Set the URL for one of the http POST targets to <cite>http://ip/gravity</cite> where ip is the ip address of Brewpiless.</p>
 </section>
 <section id="brewblox">
-<h2>BrewBlox<a class="headerlink" href="#brewblox" title="Permalink to this heading">¶</a></h2>
+<h2>BrewBlox<a class="headerlink" href="#brewblox" title="Link to this heading">#</a></h2>
 <p>To send iSpindel data to brewblox over mqtt you need to modify the format template to match the expected format. Once you have configured the mqtt information you also need to update the format template
 for this target.</p>
 <p>This format template will post the expected json document on the topic, don’t forget the <cite>|</cite> character at the end of the line which is needed to parse the payload. The first to words are the topic
 name and after the first <cite>:</cite> this is the json payload. Text within the brackets will be used as the unit for the value and degC is displayed as °C. You can add other parameters under the data section
 in the json document if you need other values as well.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: MQTT</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>brewcast/history:{&quot;key&quot;:&quot;${mdns}&quot;,&quot;data&quot;:{&quot;Temperature[degC]&quot;: ${temp-c},&quot;Temperature[degF]&quot;: ${temp-f},&quot;Battery[V]&quot;:${battery},&quot;Tilt[deg]&quot;:${angle},&quot;Rssi[dBm]&quot;:${rssi},&quot;SG&quot;:${gravity-sg},&quot;Plato&quot;:${gravity-plato}}}|
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">brewcast/history:{"key":"${mdns}","data":{"Temperature[degC]": ${temp-c},"Temperature[degF]": ${temp-f},"Battery[V]":${battery},"Tilt[deg]":${angle},"Rssi[dBm]":${rssi},"SG":${gravity-sg},"Plato":${gravity-plato}}}|
+</span></pre></div>
 </div>
 <p>The json message on the mqtt topic  would look like this:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">   </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gravitymon&quot;</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;Temperature[degC]&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Temperature[degF]&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Battery[V]&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">4.1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Tilt[deg]&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Rssi[dBm]&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">-78</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;SG&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;Plato&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">   </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="p">{</span>
+</span><span data-line="2"><span class="w">   </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gravitymon"</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">   </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span data-line="4"><span class="w">      </span><span class="nt">"Temperature[degC]"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">      </span><span class="nt">"Temperature[degF]"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">      </span><span class="nt">"Battery[V]"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.1</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">      </span><span class="nt">"Tilt[deg]"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">      </span><span class="nt">"Rssi[dBm]"</span><span class="p">:</span><span class="w"> </span><span class="mi">-78</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">      </span><span class="nt">"SG"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">      </span><span class="nt">"Plato"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+</span><span data-line="11"><span class="w">   </span><span class="p">}</span>
+</span><span data-line="12"><span class="p">}</span>
+</span></pre></div>
 </div>
 </section>
 <section id="bierbot-bricks">
-<h2>BierBot Bricks<a class="headerlink" href="#bierbot-bricks" title="Permalink to this heading">¶</a></h2>
+<h2>BierBot Bricks<a class="headerlink" href="#bierbot-bricks" title="Link to this heading">#</a></h2>
 <p>For this service you need to change the following for it to work.</p>
 <ul class="simple">
 <li><p>Set Interval to <code class="docutils literal notranslate"><span class="pre">910</span></code> seconds (This service will no accept data more often than 15 min)</p></li>
@@ -633,27 +555,27 @@ in the json document if you need other values as well.</p>
 </ul>
 <p>Enter the following URL for HTTP POST 1 target</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">brewbricks</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">iot</span><span class="o">/</span><span class="n">v1</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">brewbricks</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">iot</span><span class="o">/</span><span class="n">v1</span>
+</span></pre></div>
 </div>
 <p>You also need to add the following HTTP Header to POST 1 under the empty header (keep the existing one).</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>`User-Agent: iSpindel`
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">`User-Agent: iSpindel`
+</span></pre></div>
 </div>
 <p>Finally add the following format template to HTTP POST 1</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
-   &quot;apikey&quot;: &quot;${token}&quot;,
-   &quot;type&quot;:&quot;gravitymon&quot;,
-   &quot;brand&quot;:&quot;wemos_d1_mini&quot;,
-   &quot;version&quot;:&quot;${app-ver}&quot;,
-   &quot;chipid&quot;:&quot;${id}&quot;,
-   &quot;s_number_wort_0&quot;:${gravity-plato},
-   &quot;s_number_temp_0&quot;:${temp-c},
-   &quot;s_number_voltage_0&quot;:${battery},
-   &quot;s_number_wifi_0&quot;:${rssi},
-   &quot;s_number_tilt_0&quot;:${tilt}
-}
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1">{
+</span><span data-line="2">   "apikey": "${token}",
+</span><span data-line="3">   "type":"gravitymon",
+</span><span data-line="4">   "brand":"wemos_d1_mini",
+</span><span data-line="5">   "version":"${app-ver}",
+</span><span data-line="6">   "chipid":"${id}",
+</span><span data-line="7">   "s_number_wort_0":${gravity-plato},
+</span><span data-line="8">   "s_number_temp_0":${temp-c},
+</span><span data-line="9">   "s_number_voltage_0":${battery},
+</span><span data-line="10">   "s_number_wifi_0":${rssi},
+</span><span data-line="11">   "s_number_tilt_0":${tilt}
+</span><span data-line="12">}
+</span></pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -664,105 +586,63 @@ check the error log for any HTTP errors.</p>
 </div>
 </section>
 <section id="craftbeerpi">
-<h2>CraftbeerPi<a class="headerlink" href="#craftbeerpi" title="Permalink to this heading">¶</a></h2>
+<h2>CraftbeerPi<a class="headerlink" href="#craftbeerpi" title="Link to this heading">#</a></h2>
 <p>To send data to CraftbeerPi you need to also install a pluging that can receive the iSpindel data. See the
 CraftbeerPi documentation for more information.</p>
 <p>The standard format template should work with the latest version of the plugin.</p>
 <p><span class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary">Endpoint: HTTP POST</span></p>
 <p>This is the URL for the endpoint to send the data.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">name_of_your_server</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">hydrometer</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">data</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">name_of_your_server</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">hydrometer</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">data</span>
+</span></pre></div>
 </div>
 </section>
 </section>
 
-        </article>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="hardware_build.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Building a device</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="data.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Data Formats</div>
       </div>
-      <footer>
-        
-        <div class="related-pages">
-          <a class="next-page" href="data.html">
-              <div class="page-info">
-                <div class="context">
-                  <span>Next</span>
-                </div>
-                <div class="title">Data Formats</div>
-              </div>
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-            </a>
-          <a class="prev-page" href="hardware_build.html">
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-              <div class="page-info">
-                <div class="context">
-                  <span>Previous</span>
-                </div>
-                
-                <div class="title">Building a device</div>
-                
-              </div>
-            </a>
-        </div>
-        <div class="bottom-of-page">
-          <div class="left-details">
-            <div class="copyright">
-                Copyright &#169; 2021-2026, Magnus Persson
-            </div>
-            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
-            
-            <a href="https://github.com/pradyunsg/furo">Furo</a>
-            
-          </div>
-          <div class="right-details">
-            
-          </div>
-        </div>
-        
-      </footer>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
     </div>
-    <aside class="toc-drawer">
-      
-      
-      <div class="toc-sticky toc-scroll">
-        <div class="toc-title-container">
-          <span class="toc-title">
-            On this page
-          </span>
-        </div>
-        <div class="toc-tree-container">
-          <div class="toc-tree">
-            <ul>
-<li><a class="reference internal" href="#">Service Integration</a><ul>
-<li><a class="reference internal" href="#brewfather">Brewfather</a></li>
-<li><a class="reference internal" href="#fermentrack">Fermentrack</a></li>
-<li><a class="reference internal" href="#grainfather">Grainfather</a></li>
-<li><a class="reference internal" href="#ubidots">UBIdots</a></li>
-<li><a class="reference internal" href="#home-assistant">Home Assistant</a></li>
-<li><a class="reference internal" href="#brewer-s-friend">Brewer’s Friend</a></li>
-<li><a class="reference internal" href="#brewspy">Brewspy</a></li>
-<li><a class="reference internal" href="#thingspeak">Thingspeak</a></li>
-<li><a class="reference internal" href="#blynk-io">Blynk.io</a></li>
-<li><a class="reference internal" href="#brewpi-remix">BrewPi Remix</a></li>
-<li><a class="reference internal" href="#brewpiless">Brewpiless</a></li>
-<li><a class="reference internal" href="#brewblox">BrewBlox</a></li>
-<li><a class="reference internal" href="#bierbot-bricks">BierBot Bricks</a></li>
-<li><a class="reference internal" href="#craftbeerpi">CraftbeerPi</a></li>
-</ul>
-</li>
-</ul>
-
-          </div>
-        </div>
-      </div>
-      
-      
-    </aside>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2021-2026, Magnus Persson</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=1e3cc387"></script>
-    <script src="_static/doctools.js?v=888ff710"></script>
-    <script src="_static/sphinx_highlight.js?v=4825356b"></script>
-    <script src="_static/scripts/furo.js?v=5fa4622c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/design-tabs.js?v=36754332"></script>
-    </body>
+</footer>
+      <script src="_static/documentation_options.js?v=3c4615cf"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script></body>
 </html>

@@ -1,221 +1,75 @@
-<!doctype html>
-<html class="no-js" lang="en" data-content_root="">
-  <head><meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Format Templates" href="format-template.html" /><link rel="prev" title="Software Installation" href="installation.html" />
-
-    <!-- Generated with Sphinx 7.1.2 and Furo 2024.08.06 -->
-        <title>Configuration - Gravitymon v2.6.0</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=354aac6f" />
+<!DOCTYPE html>
+<html lang="en" data-accent-color="violet" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Configuration - Gravitymon v2.6.0</title><link rel="shortcut icon" href="_static/gravitymon_logo_s.png"/><link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Format Templates" href="format-template.html" /><link rel="prev" title="Software Installation" href="installation.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="_static/shibuya.css?v=2ceb65ce" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=302659d7" />
-    
-    
-
-
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=199fee78" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body {
-    --color-code-background: #f8f8f8;
-  --color-code-foreground: black;
-  
-  }
-  @media not print {
-    body[data-theme="dark"] {
-      --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-    }
-    @media (prefers-color-scheme: dark) {
-      body:not([data-theme="light"]) {
-        --color-code-background: #202020;
-  --color-code-foreground: #d0d0d0;
-  
-      }
-    }
-  }
-</style></head>
-  <body>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
     
-    <script>
-      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
-    </script>
-    
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-  <symbol id="svg-toc" viewBox="0 0 24 24">
-    <title>Contents</title>
-    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
-      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-menu" viewBox="0 0 24 24">
-    <title>Menu</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
-    <title>Expand</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
-      <polyline points="9 18 15 12 9 6"></polyline>
-    </svg>
-  </symbol>
-  <symbol id="svg-sun" viewBox="0 0 24 24">
-    <title>Light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon" viewBox="0 0 24 24">
-    <title>Dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-    </svg>
-  </symbol>
-  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
-    <title>Auto light/dark, in light mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
-      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
-      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
-      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
-      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
-      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
-      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
-      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
-      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
-      <circle cx="14.5" cy="9.55" r="3.6"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
-    <title>Auto light/dark, in dark mode</title>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
-      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
-      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
-      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
-      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
-      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
-      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
-      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
-      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
-      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
-      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
-    </svg>
-  </symbol>
-  <symbol id="svg-pencil" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
-      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-      <path d="M13.5 6.5l4 4" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-  <symbol id="svg-eye" viewBox="0 0 24 24">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-      <path
-        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
-      <path d="M20 21l2 -2l-2 -2" />
-      <path d="M17 17l-2 2l2 2" />
-    </svg>
-  </symbol>
-</svg>
-
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
-<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
-<label class="overlay sidebar-overlay" for="__navigation">
-  <div class="visually-hidden">Hide navigation sidebar</div>
-</label>
-<label class="overlay toc-overlay" for="__toc">
-  <div class="visually-hidden">Hide table of contents sidebar</div>
-</label>
-
-<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
-
-
-
-<div class="page">
-  <header class="mobile-header">
-    <div class="header-left">
-      <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
-      </label>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Configuration"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="index.html">
+      <img class="light-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <img class="dark-logo" src="_static/gravitymon_logo.png" alt="Gravitymon" height="28" loading="lazy" />
+      <strong>Gravitymon</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials"></div></div>
     </div>
-    <div class="header-center">
-      <a href="index.html"><div class="brand">Gravitymon v2.6.0</div></a>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
     </div>
-    <div class="header-right">
-      <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-        </button>
-      </div>
-      <label class="toc-overlay-icon toc-header-icon" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-      </label>
-    </div>
-  </header>
-  <aside class="sidebar-drawer">
-    <div class="sidebar-container">
-      
-      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
-  
-  <div class="sidebar-logo-container">
-    <img class="sidebar-logo" src="_static/gravitymon_logo.png" alt="Logo"/>
   </div>
-  
-  <span class="sidebar-brand-text">Gravitymon v2.6.0</span>
-  
-</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
-  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
-  <input type="hidden" name="check_keywords" value="yes">
-  <input type="hidden" name="area" value="default">
-</form>
-<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><p class="caption" role="heading" aria-level="3"><span class="caption-text">Contents:</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="functionality.html">Functionality</a></li>
 <li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro.html">Getting started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Software Installation</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="format-template.html">Format Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hardware_build.html">Building a device</a></li>
 <li class="toctree-l1"><a class="reference internal" href="services.html">Service Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="data.html">Data Formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gateway.html">Gateway</a></li>
 <li class="toctree-l1"><a class="reference internal" href="custom.html">Custom boards</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compiling.html">Compiling the software</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
@@ -223,49 +77,93 @@
 <li class="toctree-l1"><a class="reference internal" href="q_and_a.html">Q &amp; A</a></li>
 </ul>
 
-</div>
-</div>
-
+        </div>
       </div>
-      
     </div>
   </aside>
-  <div class="main">
-    <div class="content">
-      <div class="article-container">
-        <a href="#" class="back-to-top muted-link">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
-          </svg>
-          <span>Back to top</span>
-        </a>
-        <div class="content-icon-container">
-          
-
-<div class="theme-toggle-container theme-toggle-content">
-            <button class="theme-toggle">
-              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
-              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
-              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
-              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
-            </button>
-          </div>
-          <label class="toc-overlay-icon toc-content-icon" for="__toc">
-            <div class="visually-hidden">Toggle table of contents sidebar</div>
-            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
-          </label>
-        </div>
-        <article role="main" id="furo-main-content">
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#home-page">Home page</a></li>
+<li><a class="reference internal" href="#device">Device</a><ul>
+<li><a class="reference internal" href="#device-settings">Device - Settings</a><ul>
+<li><a class="reference internal" href="#device-hardware">Device - Hardware</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#device-gyro">Device - Gyro</a></li>
+<li><a class="reference internal" href="#device-wifi">Device - WIFI</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gravity">Gravity</a><ul>
+<li><a class="reference internal" href="#gravity-settings">Gravity - Settings</a></li>
+<li><a class="reference internal" href="#gravity-formula">Gravity - Formula</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#push-targets">Push targets</a><ul>
+<li><a class="reference internal" href="#push-settings">Push - Settings</a></li>
+<li><a class="reference internal" href="#push-wi-fi-direct">Push - Wi-Fi Direct</a><ul>
+<li><a class="reference internal" href="#push-http-post-1">Push - HTTP POST 1</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#push-http-post-2">Push - HTTP POST 2</a></li>
+<li><a class="reference internal" href="#push-http-get">Push - HTTP Get</a></li>
+<li><a class="reference internal" href="#push-influxdb-v2">Push - InfluxDB v2</a></li>
+<li><a class="reference internal" href="#push-mqtt">Push - MQTT</a></li>
+<li><a class="reference internal" href="#push-bluetooth">Push - Bluetooth</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#other">Other</a><ul>
+<li><a class="reference internal" href="#other-serial">Other - Serial</a></li>
+<li><a class="reference internal" href="#other-backup">Other - Backup</a></li>
+<li><a class="reference internal" href="#other-firmware">Other - Firmware</a></li>
+<li><a class="reference internal" href="#other-support">Other - Support</a></li>
+<li><a class="reference internal" href="#other-tools">Other - Tools</a></li>
+<li><a class="reference internal" href="#other-about">Other - About</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="index.html"><span itemprop="name">Gravitymon</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Configuration</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
           <section id="configuration">
-<span id="setting-up-device"></span><h1>Configuration<a class="headerlink" href="#configuration" title="Permalink to this heading">¶</a></h1>
+<span id="setting-up-device"></span><h1>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h1>
 <p>In the <code class="docutils literal notranslate"><span class="pre">measurement</span> <span class="pre">mode</span></code> the UI is not enabled and the device will go into deep sleep once the sensors has
 been read and data has been transmitted.</p>
 <p>The device can operate in modes and must be in <code class="docutils literal notranslate"><span class="pre">configuration</span> <span class="pre">mode</span></code> in order for the web
 server to be active. The device (esp) LED will flash slowly or show blue color when the device
 is in <code class="docutils literal notranslate"><span class="pre">configuration</span> <span class="pre">mode</span></code>.</p>
-<p>If the LED is constant or show white color then the device is in <code class="docutils literal notranslate"><span class="pre">wifi</span> <span class="pre">setup</span> <span class="pre">mode</span></code> where access is done through
-the Access Point provided by the software. It can also be triggered when pressing the reset button multiple times.
+<p>If the LED flashes fast or show red color then the device is in <code class="docutils literal notranslate"><span class="pre">wifi</span> <span class="pre">setup</span> <span class="pre">mode</span></code> where access is done through
+the Access Point provided by the software. The same indication is used if the device fails to connect to wifi in
+<code class="docutils literal notranslate"><span class="pre">configuration</span> <span class="pre">mode</span></code>. See <a class="reference internal" href="q_and_a.html#led-indication"><span class="std std-ref">What does the flashing led mean?</span></a> for all LED states. It can also be triggered when pressing the reset button multiple times.
 This mode is only used for configuring the wifi settings since sensors are not active in this mode. It can also
 be used as a failsafe mode if the sensors cause startup issues.</p>
 <p>One of the following conditions will place the device in <code class="docutils literal notranslate"><span class="pre">configuration</span> <span class="pre">mode</span></code>:</p>
@@ -285,13 +183,15 @@ reset button once.</p>
 <p>From v2.3 i have added a reporting feature to collect information on what targets are being used for
 this project. It will report data anonymously and no personal data is collected. The data being sent is
 shown in the table below.</p>
-<a class="reference internal image-reference" href="_images/ui-device-report.png"><img alt="Report device hardware" src="_images/ui-device-report.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-device-report.png"><img alt="Report device hardware" src="_images/ui-device-report.png" style="width: 400px;" />
+</a>
 <p>There is also a data collection feature related to the calibration and formula creations to see if that
 can be improved futher.</p>
 <section id="home-page">
-<h2>Home page<a class="headerlink" href="#home-page" title="Permalink to this heading">¶</a></h2>
+<h2>Home page<a class="headerlink" href="#home-page" title="Link to this heading">#</a></h2>
 <p>URL: (<a class="reference external" href="http://gravmon.local">http://gravmon.local</a>)</p>
-<a class="reference internal image-reference" href="_images/ui-home.png"><img alt="Home page" src="_images/ui-home.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-home.png"><img alt="Home page" src="_images/ui-home.png" style="width: 800px;" />
+</a>
 <p>Configuration is accessed by entering the URL for the device, this will be the mDNS name <em>device.local</em> or the IP address. The following chapter assumes the device name is <em>gravmon</em>.</p>
 <p>If the device is not fully configured or there are some hardware issues then these will be visible on the main page. If there are things to adress this will
 be indicated in the meny using a red dot.</p>
@@ -305,10 +205,11 @@ connection. It will show 0 if data has not been collected yet.</p>
 </div>
 </section>
 <section id="device">
-<h2>Device<a class="headerlink" href="#device" title="Permalink to this heading">¶</a></h2>
+<h2>Device<a class="headerlink" href="#device" title="Link to this heading">#</a></h2>
 <section id="device-settings">
-<h3>Device - Settings<a class="headerlink" href="#device-settings" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-device-settings.png"><img alt="Device Settings" src="_images/ui-device-settings.png" style="width: 800px;" /></a>
+<h3>Device - Settings<a class="headerlink" href="#device-settings" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-device-settings.png"><img alt="Device Settings" src="_images/ui-device-settings.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>MDNS:</strong></p>
 <p>This is unique name for the device. It will be used in pushing data as well as mDNS name on the network (&lt;name&gt;.local).
@@ -326,9 +227,9 @@ The limitation is 63 chars but using long names might break endpoints that data 
 code the update will be done during startup.</p>
 <p>If you have the previx <cite>https://</cite> then the device will use secure transfer without CA validation.</p>
 <p>Example; OTA URL (don’t forget trailing dash), the name of the file should be firmware.bin</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.1</span><span class="o">/</span><span class="n">firmware</span><span class="o">/</span><span class="n">gravmon</span><span class="o">/</span>
-<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.1</span><span class="o">/</span><span class="n">firmware</span><span class="o">/</span><span class="n">gravmon</span><span class="o">/</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.1</span><span class="o">/</span><span class="n">firmware</span><span class="o">/</span><span class="n">gravmon</span><span class="o">/</span>
+</span><span data-line="2"><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.1</span><span class="o">/</span><span class="n">firmware</span><span class="o">/</span><span class="n">gravmon</span><span class="o">/</span>
+</span></pre></div>
 </div>
 </li>
 <li><p><strong>User Interface:</strong></p>
@@ -361,10 +262,10 @@ download - the device itself doesn’t need internet access, only the browser yo
 <p>Opens a dialog and allows the user to see the data beeing sent and confirm sending it to the data collection service.</p>
 </li>
 </ul>
-</section>
 <section id="device-hardware">
-<h3>Device - Hardware<a class="headerlink" href="#device-hardware" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-device-hardware.png"><img alt="Device Hardware" src="_images/ui-device-hardware.png" style="width: 800px;" /></a>
+<h4>Device - Hardware<a class="headerlink" href="#device-hardware" title="Link to this heading">#</a></h4>
+<a class="reference internal image-reference" href="_images/ui-device-hardware.png"><img alt="Device Hardware" src="_images/ui-device-hardware.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Voltage factor:</strong></p>
 <p>Factor used to calculate the battery voltage. If you get a too low/high voltage you can adjust this value.</p>
@@ -386,7 +287,11 @@ feature enabled. This is useful when charging the device via a wireless charger 
 the charger it wakes up. This is an improved variant of the Storage sleep feature.</p>
 </li>
 <li><p><strong>Battery saving:</strong></p>
-<p>If this option is checked the sleep interval will be changed to 1 hour when battery drops below 20%. Default = on.</p>
+<p>If this option is checked the sleep interval will be changed to 1 hour when estimated battery charge drops below 30%. Default = on.</p>
+</li>
+<li><p><strong>Disable LED in gravity mode:</strong></p>
+<p>When enabled the LED is kept off while the device is in gravity mode (measuring and pushing data) to save battery. The LED is
+still used in configuration mode and wifi setup mode. Default = off. See <a class="reference internal" href="q_and_a.html#led-indication"><span class="std std-ref">What does the flashing led mean?</span></a>.</p>
 </li>
 <li><p><strong>DS18B20 Resolution:</strong></p>
 <p>Define the resolution used on the temp sensor. 9 bits is default and will give an accuracy of 0.5C and and provide longest batterylife. See data below from the datasheet.</p>
@@ -409,9 +314,11 @@ been running the value would be totally off.</p>
 </li>
 </ul>
 </section>
+</section>
 <section id="device-gyro">
-<h3>Device - Gyro<a class="headerlink" href="#device-gyro" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-device-gyro-6050.png"><img alt="Device Gyro MPU-6050" src="_images/ui-device-gyro-6050.png" style="width: 800px;" /></a>
+<h3>Device - Gyro<a class="headerlink" href="#device-gyro" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-device-gyro-6050.png"><img alt="Device Gyro MPU-6050" src="_images/ui-device-gyro-6050.png" style="width: 800px;" />
+</a>
 <p>When performing gyro calibration the device will now show an error if the calibration takes longer than 15 seconds for accelerometer
 or 15 seconds for the gyro.</p>
 <ul>
@@ -425,13 +332,48 @@ or 15 seconds for the gyro.</p>
 <p>When enabled this option will use the Y axis for the tilt calculation instead of the X axis. The ICM development boards uses this orientation.</p>
 </li>
 <li><p><strong>Calibration values:</strong></p>
-<p>These are calibration data for the gyro. Place the device flat on a table and press the button to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt.</p>
+<p>These are calibration data for the gyro, applies to MPU-6050/6500. Place the device flat on a table and press <strong>Calibrate gyro</strong> to save the default orientation values. Without this calibration we cannot calculate the correct angle/tilt. Use <strong>Clear gyro calibration</strong> to remove the values, this will also remove the axis calibration.</p>
+<p>The ICM-42670-P is calibrated from the factory so no calibration is needed, the page will show this instead of the values.</p>
+</li>
+<li><p><strong>Axis calibration:</strong></p>
+<p>The gyro is never mounted perfectly straight inside the case, and the device is round so there is no defined
+position when it is placed on a table. The result is that the angle depends on how the device is rolled, a
+sensor that is mounted 2.5 degrees off will show angles that differ 5 degrees between two positions that are
+half a turn apart. The axis calibration finds the long axis of the case as seen by the gyro and the bias
+of the accelerometer, the angle is then calculated for the case and not for the gyro so it will be
+the same regardless of how the device is rolled. This is optional and works with all gyro types.</p>
+<p>The device can also roll in the fermenter during fermentation, for example when krausen or CO2 bubbles stick to
+it or when the wort is moving. Without the axis calibration the reported angle then changes even though the
+real tilt is the same. In one test with four readings a quarter of a turn apart the variation went from 13.6 to
+0.9 degrees after the calibration.</p>
+<p>For the MPU-6050/6500, do the normal gyro calibration first, the axis calibration cannot be used before that.
+Running the gyro calibration again will remove the axis calibration. Press <strong>Calibrate gyro axis</strong> to start the
+guide, it has three steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Level positions:</strong> Place the device on a flat and level table, wait until it is still and press
+<strong>Take reading</strong>. Roll the device about a quarter of a turn around its long axis and take another reading.
+Repeat until there are at least 4 readings that cover a full turn (3 is the minimum).</p></li>
+<li><p><strong>Reverse direction (optional):</strong> Turn the device around so it points in the opposite direction and take a
+few more readings. A table that is not level will add its slope as a constant offset to the angle, with these
+readings the slope is measured and removed. This step can be skipped.</p></li>
+<li><p><strong>Result:</strong> The table shows the angle for each reading with and without the calibration. The variation in angle
+should be close to zero after the calibration. Press <strong>Done</strong> and then <strong>Save</strong> on the page to store it on
+the device.</p></li>
+</ol>
+<p>Use <strong>Clear gyro axis calibration</strong> to remove the axis calibration, the angle is then calculated as before.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The axis calibration changes the angles that the device reports, also the angle where the device floats at rest.
+It is recommended to create the gravity formula again after the axis calibration has been made, changed or
+cleared, otherwise the gravity can be off.</p>
+</div>
 </li>
 </ul>
 </section>
 <section id="device-wifi">
-<h3>Device - WIFI<a class="headerlink" href="#device-wifi" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-device-wifi.png"><img alt="Device WIFI" src="_images/ui-device-wifi.png" style="width: 800px;" /></a>
+<h3>Device - WIFI<a class="headerlink" href="#device-wifi" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-device-wifi.png"><img alt="Device WIFI" src="_images/ui-device-wifi.png" style="width: 800px;" />
+</a>
 <p>If you have hidden SSID for your network then use the webflasher to configure the wifi.</p>
 <ul>
 <li><p><strong>SSID #1:</strong></p>
@@ -459,10 +401,11 @@ or 15 seconds for the gyro.</p>
 </section>
 </section>
 <section id="gravity">
-<h2>Gravity<a class="headerlink" href="#gravity" title="Permalink to this heading">¶</a></h2>
+<h2>Gravity<a class="headerlink" href="#gravity" title="Link to this heading">#</a></h2>
 <section id="gravity-settings">
-<h3>Gravity - Settings<a class="headerlink" href="#gravity-settings" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-gravity-settings.png"><img alt="Gravity Settings" src="_images/ui-gravity-settings.png" style="width: 800px;" /></a>
+<h3>Gravity - Settings<a class="headerlink" href="#gravity-settings" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-gravity-settings.png"><img alt="Gravity Settings" src="_images/ui-gravity-settings.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Temperature adjust gravity:</strong></p>
 <p>Will apply a temperature calibration formula to the gravity as a second step after gravity has been calculated. It’s also possible to
@@ -472,9 +415,9 @@ build this into the gravity formula.</p>
 <p>This formula assumes that the calibration has been done at 20°C / 68°F.</p>
 <p>Formula used in temperature correction. The calibration temperature can be changed under advanced settings.</p>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gravity</span><span class="o">*</span><span class="p">((</span><span class="mf">1.00130346</span><span class="o">-</span><span class="mf">0.000134722124</span><span class="o">*</span><span class="n">temp</span><span class="o">+</span><span class="mf">0.00000204052596</span><span class="o">*</span><span class="n">temp</span><span class="o">^</span><span class="mi">2</span><span class="o">-</span><span class="mf">0.00000000232820948</span><span class="o">*</span><span class="n">temp</span><span class="o">^</span><span class="mi">3</span><span class="p">)</span><span class="o">/</span>
-<span class="p">(</span><span class="mf">1.00130346</span><span class="o">-</span><span class="mf">0.000134722124</span><span class="o">*</span><span class="n">cal</span><span class="o">+</span><span class="mf">0.00000204052596</span><span class="o">*</span><span class="n">cal</span><span class="o">^</span><span class="mi">2</span><span class="o">-</span><span class="mf">0.00000000232820948</span><span class="o">*</span><span class="n">cal</span><span class="o">^</span><span class="mi">3</span><span class="p">))</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">gravity</span><span class="o">*</span><span class="p">((</span><span class="mf">1.00130346</span><span class="o">-</span><span class="mf">0.000134722124</span><span class="o">*</span><span class="n">temp</span><span class="o">+</span><span class="mf">0.00000204052596</span><span class="o">*</span><span class="n">temp</span><span class="o">^</span><span class="mi">2</span><span class="o">-</span><span class="mf">0.00000000232820948</span><span class="o">*</span><span class="n">temp</span><span class="o">^</span><span class="mi">3</span><span class="p">)</span><span class="o">/</span>
+</span><span data-line="2"><span class="p">(</span><span class="mf">1.00130346</span><span class="o">-</span><span class="mf">0.000134722124</span><span class="o">*</span><span class="n">cal</span><span class="o">+</span><span class="mf">0.00000204052596</span><span class="o">*</span><span class="n">cal</span><span class="o">^</span><span class="mi">2</span><span class="o">-</span><span class="mf">0.00000000232820948</span><span class="o">*</span><span class="n">cal</span><span class="o">^</span><span class="mi">3</span><span class="p">))</span>
+</span></pre></div>
 </div>
 </li>
 <li><p><strong>Gravity calibration temp</strong></p>
@@ -493,8 +436,9 @@ movement. Too many reads will take time and affect battery life. 50 takes about 
 </ul>
 </section>
 <section id="gravity-formula">
-<h3>Gravity - Formula<a class="headerlink" href="#gravity-formula" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-gravity-formula.png"><img alt="Gravity Formula" src="_images/ui-gravity-formula.png" style="width: 800px;" /></a>
+<h3>Gravity - Formula<a class="headerlink" href="#gravity-formula" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-gravity-formula.png"><img alt="Gravity Formula" src="_images/ui-gravity-formula.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Gravity formula:</strong></p>
 <p>Gravity formula is syntax is the same as in the iSpindle, but the formula needs to be in SG since this is the internal format used. When choosing plato
@@ -519,22 +463,28 @@ how the formula performs in relation to your datapoints and what the deviation i
 <p>Will send you formula and calibration data points to my collection server anonymously to help improve the formula creation in future releases.</p>
 </li>
 </ul>
-<a class="reference internal image-reference" href="_images/ui-calibration-report.png"><img alt="Formula collection" src="_images/ui-calibration-report.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-calibration-report.png"><img alt="Formula collection" src="_images/ui-calibration-report.png" style="width: 400px;" />
+</a>
 <p>Here a graph is shown with your current formula compared with the entered data points.</p>
-<a class="reference internal image-reference" href="_images/ui-gravity-formula-current.png"><img alt="Gravity Current" src="_images/ui-gravity-formula-current.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-gravity-formula-current.png"><img alt="Gravity Current" src="_images/ui-gravity-formula-current.png" style="width: 800px;" />
+</a>
 <p>Here you can see the generated formulas. A drop down selector is available on the top to make it easy to select the formula you want.</p>
-<a class="reference internal image-reference" href="_images/ui-gravity-formula-formula.png"><img alt="Gravity Formula" src="_images/ui-gravity-formula-formula.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-gravity-formula-formula.png"><img alt="Gravity Formula" src="_images/ui-gravity-formula-formula.png" style="width: 800px;" />
+</a>
 <p>Table with calculated values per angle that has been used and the deviation from the entered data.</p>
-<a class="reference internal image-reference" href="_images/ui-gravity-formula-table.png"><img alt="Gravity Table" src="_images/ui-gravity-formula-table.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-gravity-formula-table.png"><img alt="Gravity Table" src="_images/ui-gravity-formula-table.png" style="width: 800px;" />
+</a>
 <p>Here a graph is shown with the created formulas. You can deselect a formula by selecting the color in the legend.</p>
-<a class="reference internal image-reference" href="_images/ui-gravity-formula-graph.png"><img alt="Gravity Graph" src="_images/ui-gravity-formula-graph.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="_images/ui-gravity-formula-graph.png"><img alt="Gravity Graph" src="_images/ui-gravity-formula-graph.png" style="width: 800px;" />
+</a>
 </section>
 </section>
 <section id="push-targets">
-<h2>Push targets<a class="headerlink" href="#push-targets" title="Permalink to this heading">¶</a></h2>
+<h2>Push targets<a class="headerlink" href="#push-targets" title="Link to this heading">#</a></h2>
 <section id="push-settings">
-<h3>Push - Settings<a class="headerlink" href="#push-settings" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-settings.png"><img alt="Push Settings" src="_images/ui-push-settings.png" style="width: 800px;" /></a>
+<h3>Push - Settings<a class="headerlink" href="#push-settings" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-settings.png"><img alt="Push Settings" src="_images/ui-push-settings.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Token 1:</strong></p>
 <p>The token is included in the iSpindle JSON format and will be used for both HTTP targets. If you
@@ -563,12 +513,13 @@ with the current interval.</p>
 </li>
 </ul>
 </section>
-<section id="push-wifi-direct">
-<h3>Push - Wifi Direct<a class="headerlink" href="#push-wifi-direct" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-wifi-direct.png"><img alt="Push Wifi Direct" src="_images/ui-push-wifi-direct.png" style="width: 800px;" /></a>
+<section id="push-wi-fi-direct">
+<h3>Push - Wi-Fi Direct<a class="headerlink" href="#push-wi-fi-direct" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-wifi-direct.png"><img alt="Push Wifi Direct" src="_images/ui-push-wifi-direct.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>WIFI Direct SSID:</strong></p>
-<p>This WIFI SSID will be used during gravity mode to send data to the GravityMon Gateway.</p>
+<p>This Wi-Fi SSID is used during gravity mode to send data to a configured receiver.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When WIFI Direct is enabled and the device can’t connect to the SSID then it will fallback to the standard SSID configured
@@ -576,16 +527,16 @@ and try to send data that way using the defined push settings.</p>
 </div>
 </li>
 <li><p><strong>WIFI Direct Password:</strong></p>
-<p>This WIFI Password will be used during gravity mode to send data to the GravityMon Gateway.</p>
+<p>This Wi-Fi password is used during gravity mode to connect to the receiver access point.</p>
 </li>
 <li><p><strong>Use WIFI Direct in gravity mode:</strong></p>
-<p>Enabling this feature will disable all other push target settings and data will be sent to the gateway in a pre-defined format (iSpindle format) when in <cite>gravity monitoring</cite> mode.</p>
+<p>Enabling this feature sends measurements to the receiver using the built-in iSpindle-compatible HTTP POST format. Other push targets are bypassed while connected to this access point.</p>
 </li>
 </ul>
-</section>
-<section id="push-http-post">
-<h3>Push - HTTP Post<a class="headerlink" href="#push-http-post" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-post.png"><img alt="Push using HTTP Post" src="_images/ui-push-post.png" style="width: 800px;" /></a>
+<section id="push-http-post-1">
+<h4>Push - HTTP POST 1<a class="headerlink" href="#push-http-post-1" title="Link to this heading">#</a></h4>
+<a class="reference internal image-reference" href="_images/ui-push-post.png"><img alt="Push using HTTP Post" src="_images/ui-push-post.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>HTTP URL:</strong></p>
 <p>Endpoint to send data via http. Default format used is <a class="reference internal" href="data.html#data-formats-ispindle"><span class="std std-ref">HTTP Post, iSpindle format</span></a>. You can customize the format below.</p>
@@ -599,9 +550,9 @@ that does not have a http server.</p>
 <p>You can define 2 http headers. Enter a value or just select one from the list.</p>
 <p>The input must have the format <strong>‘&lt;header&gt;: &lt;value&gt;’</strong> for it to work. The UI will accept any value so errors
 will not show until the device tries to push data.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span> <span class="n">application</span><span class="o">/</span><span class="n">json</span>
-<span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span> <span class="n">application</span><span class="o">/</span><span class="n">json</span>
+</span><span data-line="2"><span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
+</span></pre></div>
 </div>
 <p>Mozilla has a good guide on what headers are valid; <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers">HTTP Headers</a></p>
 </li>
@@ -619,9 +570,17 @@ from the list. For more information on this topic, see <a class="reference inter
 </li>
 </ul>
 </section>
+</section>
+<section id="push-http-post-2">
+<h3>Push - HTTP POST 2<a class="headerlink" href="#push-http-post-2" title="Link to this heading">#</a></h3>
+<p>HTTP POST 2 is a second, independent POST target. It has its own URL, headers, skip interval and data format,
+so the same measurement can be sent to a second service or endpoint. It uses the same template variables and
+format editor described above. Unlike HTTP POST 1, this target does not provide the <strong>Use TCP</strong> option.</p>
+</section>
 <section id="push-http-get">
-<h3>Push - HTTP Get<a class="headerlink" href="#push-http-get" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-get.png"><img alt="Push using HTTP Get" src="_images/ui-push-get.png" style="width: 800px;" /></a>
+<h3>Push - HTTP Get<a class="headerlink" href="#push-http-get" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-get.png"><img alt="Push using HTTP Get" src="_images/ui-push-get.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>HTTP URL:</strong></p>
 <p>Endpoint to send data via http. You can customize the format below.</p>
@@ -631,9 +590,9 @@ from the list. For more information on this topic, see <a class="reference inter
 <p>You can define 2 http headers. Enter a value or just select one from the list.</p>
 <p>The input must have the format <strong>‘&lt;header&gt;: &lt;value&gt;’</strong> for it to work. The UI will accept any value so errors
 will not show until the device tries to push data.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span> <span class="n">application</span><span class="o">/</span><span class="n">json</span>
-<span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
-</pre></div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span> <span class="n">application</span><span class="o">/</span><span class="n">json</span>
+</span><span data-line="2"><span class="n">X</span><span class="o">-</span><span class="n">Auth</span><span class="o">-</span><span class="n">Token</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">api</span><span class="o">-</span><span class="n">token</span><span class="o">&gt;</span>
+</span></pre></div>
 </div>
 <p>Mozilla has a good guide on what headers are valid; <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers">HTTP Headers</a></p>
 </li>
@@ -652,12 +611,13 @@ from the list. For more information on this topic, see <a class="reference inter
 </ul>
 </section>
 <section id="push-influxdb-v2">
-<h3>Push - InfluxDB v2<a class="headerlink" href="#push-influxdb-v2" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-influx.png"><img alt="Push using InfluxDB v2" src="_images/ui-push-influx.png" style="width: 800px;" /></a>
+<h3>Push - InfluxDB v2<a class="headerlink" href="#push-influxdb-v2" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-influx.png"><img alt="Push using InfluxDB v2" src="_images/ui-push-influx.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Server:</strong></p>
 <p>Endpoint to send data via http to InfluxDB. Format used <a class="reference internal" href="data.html#data-formats-influxdb2"><span class="std std-ref">HTTP Get</span></a>. You can customize the format using <a class="reference internal" href="format-template.html#format-template"><span class="std std-ref">Format Templates</span></a>.</p>
-<p>SSL is not supported for this target. Raise a issue on github if this is wanted.</p>
+<p>Use an <code class="docutils literal notranslate"><span class="pre">https://</span></code> URL to enable SSL. The device encrypts the connection but does not validate the server certificate against a CA.</p>
 </li>
 <li><p><strong>Organisation:</strong></p>
 <p>Name of organisation in Influx.</p>
@@ -683,8 +643,9 @@ from the list. For more information on this topic, see <a class="reference inter
 </ul>
 </section>
 <section id="push-mqtt">
-<h3>Push - MQTT<a class="headerlink" href="#push-mqtt" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-mqtt.png"><img alt="Push using MQTT" src="_images/ui-push-mqtt.png" style="width: 800px;" /></a>
+<h3>Push - MQTT<a class="headerlink" href="#push-mqtt" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-mqtt.png"><img alt="Push using MQTT" src="_images/ui-push-mqtt.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Server:</strong></p>
 <p>IP or name of server to send data to. Default format used <a class="reference internal" href="data.html#data-formats-mqtt"><span class="std std-ref">MQTT</span></a>. You can customize the format using <a class="reference internal" href="format-template.html#format-template"><span class="std std-ref">Format Templates</span></a>.</p>
@@ -713,8 +674,9 @@ from the list. For more information on this topic, see <a class="reference inter
 </ul>
 </section>
 <section id="push-bluetooth">
-<h3>Push - Bluetooth<a class="headerlink" href="#push-bluetooth" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-push-ble.png"><img alt="Push using Bluetooth" src="_images/ui-push-ble.png" style="width: 800px;" /></a>
+<h3>Push - Bluetooth<a class="headerlink" href="#push-bluetooth" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-push-ble.png"><img alt="Push using Bluetooth" src="_images/ui-push-ble.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>TILT color: (Only ESP32)</strong></p>
 <p>Select the TILT color that will be used to transmit data. Only valid if TILT format is chosen above.</p>
@@ -729,20 +691,25 @@ from the list. For more information on this topic, see <a class="reference inter
 <li><p><strong>RAPT v1</strong>: Beacon format used by the RAPT PILL.</p></li>
 <li><p><strong>RAPT v2</strong>: Beacon format used by the RAPT PILL.</p></li>
 </ul>
+<p><strong>Send BLE without a valid measurement</strong> can be enabled to advertise even when a gravity measurement is unavailable.
+RAPT v2 also includes the gravity velocity value when it is available. The old GravityMon Service option is not
+currently offered by the UI.</p>
 </li>
 </ul>
 </section>
 </section>
 <section id="other">
-<h2>Other<a class="headerlink" href="#other" title="Permalink to this heading">¶</a></h2>
+<h2>Other<a class="headerlink" href="#other" title="Link to this heading">#</a></h2>
 <section id="other-serial">
-<h3>Other - Serial<a class="headerlink" href="#other-serial" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-serial.png"><img alt="Serial console" src="_images/ui-other-serial.png" style="width: 800px;" /></a>
+<h3>Other - Serial<a class="headerlink" href="#other-serial" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-serial.png"><img alt="Serial console" src="_images/ui-other-serial.png" style="width: 800px;" />
+</a>
 <p>Connects to the device and shows the serial output, useful for debugging.</p>
 </section>
 <section id="other-backup">
-<h3>Other - Backup<a class="headerlink" href="#other-backup" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-backup.png"><img alt="Backup &amp; Restore" src="_images/ui-other-backup.png" style="width: 800px;" /></a>
+<h3>Other - Backup<a class="headerlink" href="#other-backup" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-backup.png"><img alt="Backup &amp; Restore" src="_images/ui-other-backup.png" style="width: 800px;" />
+</a>
 <p>Here you can download a file with all of the device settings and also restore data if needed. Each file is unique for a device which is determined by the field “id”.
 Modifying this field will allow you to create a template that can be used on any device. This field is stored in more than one place of the file and all needs to be
 changed for this to work.</p>
@@ -753,8 +720,9 @@ changed for this to work.</p>
 </div>
 </section>
 <section id="other-firmware">
-<h3>Other - Firmware<a class="headerlink" href="#other-firmware" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-firmware.png"><img alt="Firmware update" src="_images/ui-other-firmware.png" style="width: 800px;" /></a>
+<h3>Other - Firmware<a class="headerlink" href="#other-firmware" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-firmware.png"><img alt="Firmware update" src="_images/ui-other-firmware.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Upload Firmware</strong></p>
 <p>This option gives you the possibility to install an new version of the firmware (or any firmware that uses the standard flash layout).</p>
@@ -762,8 +730,9 @@ changed for this to work.</p>
 </ul>
 </section>
 <section id="other-support">
-<h3>Other - Support<a class="headerlink" href="#other-support" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-logs.png"><img alt="Support" src="_images/ui-other-logs.png" style="width: 800px;" /></a>
+<h3>Other - Support<a class="headerlink" href="#other-support" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-logs.png"><img alt="Support" src="_images/ui-other-logs.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>View device logs</strong></p>
 <p>Shows the log entires stored on the device, can also be used to delete the current logs.</p>
@@ -771,8 +740,9 @@ changed for this to work.</p>
 </ul>
 </section>
 <section id="other-tools">
-<h3>Other - Tools<a class="headerlink" href="#other-tools" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-tools.png"><img alt="Tools" src="_images/ui-other-tools.png" style="width: 800px;" /></a>
+<h3>Other - Tools<a class="headerlink" href="#other-tools" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-tools.png"><img alt="Tools" src="_images/ui-other-tools.png" style="width: 800px;" />
+</a>
 <ul>
 <li><p><strong>Calculate voltage factor</strong></p>
 <p>Can be used to calculate a new voltage factor based on measured voltage and current readings.</p>
@@ -805,118 +775,59 @@ as a language pack.</p>
 </ul>
 </section>
 <section id="other-about">
-<h3>Other - About<a class="headerlink" href="#other-about" title="Permalink to this heading">¶</a></h3>
-<a class="reference internal image-reference" href="_images/ui-other-about.png"><img alt="About" src="_images/ui-other-about.png" style="width: 800px;" /></a>
+<h3>Other - About<a class="headerlink" href="#other-about" title="Link to this heading">#</a></h3>
+<a class="reference internal image-reference" href="_images/ui-other-about.png"><img alt="About" src="_images/ui-other-about.png" style="width: 800px;" />
+</a>
 <p>Shows information about the software</p>
 </section>
 </section>
 </section>
 
-        </article>
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="installation.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Software Installation</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="format-template.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Format Templates</div>
       </div>
-      <footer>
-        
-        <div class="related-pages">
-          <a class="next-page" href="format-template.html">
-              <div class="page-info">
-                <div class="context">
-                  <span>Next</span>
-                </div>
-                <div class="title">Format Templates</div>
-              </div>
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-            </a>
-          <a class="prev-page" href="installation.html">
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-              <div class="page-info">
-                <div class="context">
-                  <span>Previous</span>
-                </div>
-                
-                <div class="title">Software Installation</div>
-                
-              </div>
-            </a>
-        </div>
-        <div class="bottom-of-page">
-          <div class="left-details">
-            <div class="copyright">
-                Copyright &#169; 2021-2026, Magnus Persson
-            </div>
-            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
-            
-            <a href="https://github.com/pradyunsg/furo">Furo</a>
-            
-          </div>
-          <div class="right-details">
-            
-          </div>
-        </div>
-        
-      </footer>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
     </div>
-    <aside class="toc-drawer">
-      
-      
-      <div class="toc-sticky toc-scroll">
-        <div class="toc-title-container">
-          <span class="toc-title">
-            On this page
-          </span>
-        </div>
-        <div class="toc-tree-container">
-          <div class="toc-tree">
-            <ul>
-<li><a class="reference internal" href="#">Configuration</a><ul>
-<li><a class="reference internal" href="#home-page">Home page</a></li>
-<li><a class="reference internal" href="#device">Device</a><ul>
-<li><a class="reference internal" href="#device-settings">Device - Settings</a></li>
-<li><a class="reference internal" href="#device-hardware">Device - Hardware</a></li>
-<li><a class="reference internal" href="#device-gyro">Device - Gyro</a></li>
-<li><a class="reference internal" href="#device-wifi">Device - WIFI</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#gravity">Gravity</a><ul>
-<li><a class="reference internal" href="#gravity-settings">Gravity - Settings</a></li>
-<li><a class="reference internal" href="#gravity-formula">Gravity - Formula</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#push-targets">Push targets</a><ul>
-<li><a class="reference internal" href="#push-settings">Push - Settings</a></li>
-<li><a class="reference internal" href="#push-wifi-direct">Push - Wifi Direct</a></li>
-<li><a class="reference internal" href="#push-http-post">Push - HTTP Post</a></li>
-<li><a class="reference internal" href="#push-http-get">Push - HTTP Get</a></li>
-<li><a class="reference internal" href="#push-influxdb-v2">Push - InfluxDB v2</a></li>
-<li><a class="reference internal" href="#push-mqtt">Push - MQTT</a></li>
-<li><a class="reference internal" href="#push-bluetooth">Push - Bluetooth</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#other">Other</a><ul>
-<li><a class="reference internal" href="#other-serial">Other - Serial</a></li>
-<li><a class="reference internal" href="#other-backup">Other - Backup</a></li>
-<li><a class="reference internal" href="#other-firmware">Other - Firmware</a></li>
-<li><a class="reference internal" href="#other-support">Other - Support</a></li>
-<li><a class="reference internal" href="#other-tools">Other - Tools</a></li>
-<li><a class="reference internal" href="#other-about">Other - About</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
-          </div>
-        </div>
-      </div>
-      
-      
-    </aside>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2021-2026, Magnus Persson</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://www.sphinx-doc.org/">Sphinx</a> and
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials"></div>
+    </div>
   </div>
-</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js?v=1e3cc387"></script>
-    <script src="_static/doctools.js?v=888ff710"></script>
-    <script src="_static/sphinx_highlight.js?v=4825356b"></script>
-    <script src="_static/scripts/furo.js?v=5fa4622c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/design-tabs.js?v=36754332"></script>
-    </body>
+</footer>
+      <script src="_static/documentation_options.js?v=3c4615cf"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script src="_static/shibuya.js?v=50760d75"></script></body>
 </html>

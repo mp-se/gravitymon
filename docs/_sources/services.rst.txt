@@ -5,6 +5,34 @@ Service Integration
 
 This chapter contains a list of targets and what configuration is needed to interact with them.
 
+BrewGraph
++++++++++
+
+`BrewGraph <https://www.brewgraph.com>`_ is a service for collecting and graphing your brewing data, made by the same author as GravityMon.
+It can be self hosted for free or used as a hosted service. The hosted version is a free beta that is currently invite-only, with a waitlist.
+
+Add a Gravitymon device in BrewGraph under **Devices** and copy the device token that is shown (it's only shown once).
+
+:bdg-primary:`Endpoint: HTTP POST`
+
+.. code-block::
+
+   http://ingest.brewgraph.com/ingest/gravitymon
+
+For the hosted version, select **BrewGraph gravity** under **Predefined URLs** to fill in this address. If you are self hosting, replace
+``ingest.brewgraph.com`` with the address of your own server.
+
+- Enter the device token in the **Token 1** field
+- Select **JSON data** under **Predefined headers**
+- Use the default format template, or select **GravityMon v2** under **Predefined formats**
+
+.. note::
+  The free plan on the hosted version accepts one reading every 900 seconds, so set the sleep interval to at least ``900``. Readings that are
+  sent more often are rejected with the HTTP error 429. There is no such limit when self hosting.
+
+Documentation on this can be found under `BrewGraph GravityMon setup <https://www.brewgraph.com/docs/devices/gravitymon.html>`_
+
+
 Brewfather
 ++++++++++
 
@@ -341,6 +369,34 @@ You need to enter the Token found in brewspy. The field is found under the field
 .. code-block::
 
    http://brew-spy.com/api/ispindel
+
+
+BeerCraft
++++++++++
+
+`BeerCraft <https://beercraft.app>`_ is homebrewing software for recipes, brew logs and inventory. Readings from Gravitymon
+are added to the fermentation chart of your batch. Receiving device data requires a BeerCraft Pro subscription (there is a free trial).
+
+In BeerCraft go to **Settings > Hydrometers**, select **Add a hydrometer**, choose **Other** and copy the address that is shown (it's only shown once).
+
+:bdg-primary:`Endpoint: HTTP POST`
+
+.. code-block::
+
+   https://api.beercraft.app/v1/ingest/<your-token>/
+
+Under the Gravitymon configuration menu **Push-Targets** select **HTTP-Post** and enter the address into the **HTTP URL** field.
+Select **BrewFatherCustom** under **Predefined formats** and **JSON data** under **Predefined headers**.
+
+.. note::
+  BeerCraft only accepts HTTPS, so keep the ``https://`` prefix.
+
+.. warning::
+  If you are using the ESP8266 you can't use the test feature from the web UI since this service requires SSL. Due to the
+  small RAM size on that board it's likely to crash when using SSL while the web server is running.
+
+  To test this set a short sleep interval and tilt the device so it goes into gravity mode. If you have issues you can
+  check the error log for any HTTP errors.
 
 
 Thingspeak
