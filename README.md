@@ -29,9 +29,9 @@ If you want to support my work you can do that through these options
 
 # Supporters
 
-Thanks to my corporate sponsor https://ckbrew.com 
+Thanks to my corporate sponsors https://ckbrew.com and https://www.pcbway.com
 
-![Ckbrew](cuckoo.png) 
+[<img src="cuckoo.png" alt="Ckbrew" width=200>](https://ckbrew.com) [<img src="pcbway.png" alt="PCBWay" width=250>](https://www.pcbway.com)
 
 Thanks to the following persons for supporting me and this project:
 
